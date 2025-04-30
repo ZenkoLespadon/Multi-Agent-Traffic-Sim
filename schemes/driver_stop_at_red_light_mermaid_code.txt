@@ -1,0 +1,28 @@
+flowchart TD
+    Start([Start])
+    
+    A1([Perceive traffic light ahead])
+    A2([Perceive icy road surface])
+
+    D1{Is the light red or turning red?}
+    A3([Release accelerator pedal])
+
+    D2{Is distance before red light sufficient?}
+    D3{Has the light turned green?}
+
+    A4([Brake until red light])
+    A5([Keep releasing pedal])
+
+    A6([Continue driving])
+
+    End([End])
+
+    Start --> A1 --> A2 --> D1
+    D1 -->|Yes| A3 --> D2
+    D2 -->|No| A4 --> D3
+    D2 -->|Yes| A5 --> D3
+
+    D3 -->|Yes| A6 --> End
+    D3 -->|No| D2
+
+    D1 -->|No| A6 --> End
