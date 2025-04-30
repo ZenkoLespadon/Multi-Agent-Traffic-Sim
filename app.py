@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ET
 import matplotlib.pyplot as plt
 
 # === OSM File ===
-OSM_FILE = "map_1_v4_cleaned_modified.osm"  # Replace with your path if needed
+OSM_FILE = "craiova_electroputere.osm"  # Replace with your path if needed
 
 # === Types recognized as "roads" ===
 ROUTE_TYPES = {
