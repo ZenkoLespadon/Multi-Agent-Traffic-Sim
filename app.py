@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ET
 import matplotlib.pyplot as plt
 
 # === OSM File ===
-OSM_FILE = "craiova_electroputere.osm"  # Replace with your path if needed
+OSM_FILE = "map_1_v4_cleaned_modified.osm"  # Replace with your path if needed
 
 # === Types recognized as "roads" ===
 ROUTE_TYPES = {
@@ -100,6 +100,22 @@ for item in signalized_crosswalks:
 xs = [lon for lat, lon in traffic_signals]
 ys = [lat for lat, lon in traffic_signals]
 plt.scatter(xs, ys, color='red', s=40, zorder=5)
+
+# === Collect and display green points (signalized crosswalks) ===
+green_points = []
+
+for item in signalized_crosswalks:
+    if isinstance(item, list):
+        for lat, lon in item:
+            green_points.append((lat, lon))
+    else:
+        green_points.append(item)
+
+# Print the list of green points
+print("Liste des points verts (signalized crosswalks) :")
+for point in green_points:
+    print(point)
+
 
 plt.title("OSM Map: roads, sidewalks, crosswalks, traffic signals")
 plt.axis('off')

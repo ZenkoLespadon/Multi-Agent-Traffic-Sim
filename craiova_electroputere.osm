@@ -36,6 +36,10 @@
   </node>
   <node id="-25721" action="modify" visible="true" lat="44.31304387987" lon="23.83486766918" />
   <node id="-25722" action="modify" visible="true" lat="44.31218465188" lon="23.83505538984" />
+  <node id="-25843" action="modify" visible="true" lat="44.31282132857" lon="23.83567251466">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+  </node>
   <node id="-25845" action="modify" visible="true" lat="44.31270102786" lon="23.83586861466">
     <tag k="direction" v="forward" />
     <tag k="highway" v="give_way" />
@@ -140,10 +144,18 @@
   <node id="309705216" action="delete" timestamp="2012-12-21T01:00:49Z" uid="868535" user="Babynahrung" visible="true" version="20" changeset="14349922" lat="44.3141675" lon="23.8357571" />
   <node id="309707446" timestamp="2013-06-04T10:56:38Z" uid="1276617" user="costinmap" visible="true" version="8" changeset="16417647" lat="44.3136348" lon="23.833583" />
   <node id="309707447" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="9" changeset="72443960" lat="44.3135399" lon="23.8335989" />
+  <node id="317729866" action="modify" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="31" changeset="105172064" lat="44.3133578" lon="23.8345035">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+  </node>
   <node id="317729992" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="14" changeset="72443960" lat="44.3136558" lon="23.8333323" />
   <node id="317729993" timestamp="2015-06-09T20:21:21Z" uid="2112541" user="ted3sco" visible="true" version="13" changeset="31854987" lat="44.3134801" lon="23.8334755" />
   <node id="317729994" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="13" changeset="72443960" lat="44.3133345" lon="23.8336817" />
   <node id="317729995" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="13" changeset="72443960" lat="44.3132476" lon="23.8342351" />
+  <node id="317729997" action="modify" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="15" changeset="105172064" lat="44.313167" lon="23.8345214">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+  </node>
   <node id="317729998" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="14" changeset="105172064" lat="44.3131099" lon="23.8346204" />
   <node id="317729999" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="15" changeset="105172064" lat="44.3130467" lon="23.8347175">
     <tag k="direction" v="forward" />
@@ -306,8 +318,18 @@
   </node>
   <node id="2077008774" action="modify" timestamp="2019-07-14T11:50:30Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="72230738" lat="44.31336150878" lon="23.83593979019" />
   <node id="2077008776" action="modify" timestamp="2015-06-09T20:21:23Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="31854987" lat="44.3130086257" lon="23.83510100981" />
+  <node id="2077016508" timestamp="2022-06-15T15:10:27Z" uid="2112541" user="ted3sco" visible="true" version="5" changeset="122423491" lat="44.3131874" lon="23.8347633">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+    <tag k="traffic_signals" v="pedestrian_crossing" />
+  </node>
   <node id="2077016509" action="delete" timestamp="2012-12-21T01:00:46Z" uid="868535" user="Babynahrung" visible="true" version="1" changeset="14349922" lat="44.3140874" lon="23.8358292" />
   <node id="2077016510" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="4" changeset="105172064" lat="44.3133269" lon="23.8342083" />
+  <node id="2077016511" timestamp="2022-06-15T15:10:27Z" uid="2112541" user="ted3sco" visible="true" version="5" changeset="122423491" lat="44.3131926" lon="23.8349337">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+    <tag k="traffic_signals" v="pedestrian_crossing" />
+  </node>
   <node id="2077016513" action="delete" timestamp="2012-12-21T01:00:46Z" uid="868535" user="Babynahrung" visible="true" version="1" changeset="14349922" lat="44.3143071" lon="23.8352523" />
   <node id="2077016514" action="delete" timestamp="2012-12-21T01:00:46Z" uid="868535" user="Babynahrung" visible="true" version="1" changeset="14349922" lat="44.314233" lon="23.8356389" />
   <node id="2077016515" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="105172064" lat="44.3144528" lon="23.8347383">
@@ -858,6 +880,10 @@
   <node id="6632081963" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="72443960" lat="44.3137817" lon="23.8335766" />
   <node id="6632081964" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="105172064" lat="44.3132739" lon="23.8343556" />
   <node id="6632081967" action="modify" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="72443960" lat="44.31252145509" lon="23.83492717847" />
+  <node id="6632081968" action="delete" timestamp="2022-06-15T15:10:27Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="122423491" lat="44.3119873" lon="23.8349932">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+  </node>
   <node id="6632081970" timestamp="2022-06-15T15:10:27Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="122423491" lat="44.3119818" lon="23.8350934">
     <tag k="railway" v="tram_crossing" />
   </node>
@@ -1386,11 +1412,6 @@
     <tag k="railway" v="tram_crossing" />
   </node>
   <way id="-786" action="modify" visible="true">
-    <nd ref="-25593" />
-    <nd ref="-25594" />
-    <nd ref="-25596" />
-    <nd ref="-25601" />
-    <nd ref="-25597" />
     <tag k="destination" v="Filiașil;Timișoara;Drobeta Târgu Severin;Târgu Jiu" />
     <tag k="highway" v="primary" />
     <tag k="lanes" v="2" />
@@ -1402,8 +1423,6 @@
     <tag k="surface_survey" v="2024SEP" />
   </way>
   <way id="-1310" action="modify" visible="true">
-    <nd ref="-25716" />
-    <nd ref="-25715" />
     <tag k="destination" v="Caracal;Alexandria;București" />
     <tag k="highway" v="primary" />
     <tag k="int_ref" v="E 70" />
@@ -1416,9 +1435,6 @@
     <tag k="surface_survey" v="2017DEC_" />
   </way>
   <way id="-1311" action="modify" visible="true">
-    <nd ref="-25715" />
-    <nd ref="-25717" />
-    <nd ref="-25718" />
     <tag k="destination" v="Caracal;Alexandria;București" />
     <tag k="highway" v="primary" />
     <tag k="int_ref" v="E 70" />
@@ -1431,10 +1447,6 @@
     <tag k="surface_survey" v="2017DEC_" />
   </way>
   <way id="-1312" action="modify" visible="true">
-    <nd ref="-25718" />
-    <nd ref="-25719" />
-    <nd ref="-25721" />
-    <nd ref="-25722" />
     <tag k="highway" v="primary" />
     <tag k="int_ref" v="E 70" />
     <tag k="lanes" v="2" />
@@ -1446,28 +1458,6 @@
     <tag k="surface_survey" v="2024SEP" />
   </way>
   <way id="-1409" action="modify" visible="true">
-    <nd ref="-26040" />
-    <nd ref="-26041" />
-    <nd ref="-26042" />
-    <nd ref="-26043" />
-    <nd ref="-26579" />
-    <nd ref="-26045" />
-    <nd ref="-26046" />
-    <nd ref="-26047" />
-    <nd ref="-26048" />
-    <nd ref="-26049" />
-    <nd ref="-26050" />
-    <nd ref="-26051" />
-    <nd ref="-26052" />
-    <nd ref="-26053" />
-    <nd ref="-26054" />
-    <nd ref="-26055" />
-    <nd ref="-26056" />
-    <nd ref="-26057" />
-    <nd ref="-26058" />
-    <nd ref="-26059" />
-    <nd ref="-26060" />
-    <nd ref="-26061" />
     <tag k="destination" v="Pitești;București" />
     <tag k="destination:int_ref" v="E 574" />
     <tag k="highway" v="primary_link" />
@@ -1478,25 +1468,6 @@
     <tag k="surface" v="asphalt" />
   </way>
   <way id="-1641" action="modify" visible="true">
-    <nd ref="-26282" />
-    <nd ref="-26283" />
-    <nd ref="-26284" />
-    <nd ref="-26285" />
-    <nd ref="-26286" />
-    <nd ref="-26287" />
-    <nd ref="-26288" />
-    <nd ref="-26289" />
-    <nd ref="-26290" />
-    <nd ref="-26291" />
-    <nd ref="-26292" />
-    <nd ref="-26293" />
-    <nd ref="-26294" />
-    <nd ref="-26295" />
-    <nd ref="-26296" />
-    <nd ref="-26746" />
-    <nd ref="-26298" />
-    <nd ref="-26299" />
-    <nd ref="-26300" />
     <tag k="cycleway:left" v="no" />
     <tag k="cycleway:right" v="track" />
     <tag k="destination" v="Caracal;Bechet;Calafat" />
@@ -1508,21 +1479,6 @@
     <tag k="surface" v="asphalt" />
   </way>
   <way id="-1793" action="modify" visible="true">
-    <nd ref="-26415" />
-    <nd ref="-26416" />
-    <nd ref="-26417" />
-    <nd ref="-26418" />
-    <nd ref="-26419" />
-    <nd ref="-26420" />
-    <nd ref="-26421" />
-    <nd ref="-26422" />
-    <nd ref="-26423" />
-    <nd ref="-26424" />
-    <nd ref="-26425" />
-    <nd ref="-26426" />
-    <nd ref="-26427" />
-    <nd ref="-26428" />
-    <nd ref="-26429" />
     <tag k="destination" v="Filiași;Timișoara;Drobeta Târgu Severin" />
     <tag k="highway" v="primary_link" />
     <tag k="is_in:city" v="Craiova" />
@@ -1535,18 +1491,6 @@
     <tag k="surface_survey" v="2020OCT_" />
   </way>
   <way id="-1828" action="modify" visible="true">
-    <nd ref="-26511" />
-    <nd ref="-26512" />
-    <nd ref="-26513" />
-    <nd ref="-26514" />
-    <nd ref="-26515" />
-    <nd ref="-26516" />
-    <nd ref="-26517" />
-    <nd ref="-26518" />
-    <nd ref="-26519" />
-    <nd ref="-26520" />
-    <nd ref="-26521" />
-    <nd ref="-26522" />
     <tag k="destination" v="București;Pitești" />
     <tag k="highway" v="primary_link" />
     <tag k="int_ref" v="E 70" />
@@ -1559,15 +1503,10 @@
     <tag k="surface_survey" v="2020OCT_" />
   </way>
   <way id="-1846" action="modify" visible="true">
-    <nd ref="-26539" />
-    <nd ref="-26542" />
-    <nd ref="-26543" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="28048817" timestamp="2024-10-14T10:47:19Z" uid="3921564" user="gdincu" visible="true" version="38" changeset="157870593">
-    <nd ref="307997267" />
-    <nd ref="7541991099" />
     <tag k="cycleway:left" v="no" />
     <tag k="cycleway:right" v="track" />
     <tag k="foot" v="yes" />
@@ -1585,8 +1524,6 @@
     <tag k="surface_survey" v="2022MAY_" />
   </way>
   <way id="28048826" timestamp="2022-05-25T11:17:09Z" uid="10938823" user="123cargo_user" visible="true" version="33" changeset="121470538">
-    <nd ref="307997245" />
-    <nd ref="1909170921" />
     <tag k="foot" v="yes" />
     <tag k="highway" v="primary" />
     <tag k="int_ref" v="E 574" />
@@ -1604,8 +1541,6 @@
     <tag k="turn:lanes" v="through|through|right" />
   </way>
   <way id="28048835" timestamp="2022-08-26T16:32:06Z" uid="2112541" user="ted3sco" visible="true" version="29" changeset="125415025">
-    <nd ref="265886029" />
-    <nd ref="7541991095" />
     <tag k="foot" v="yes" />
     <tag k="highway" v="primary" />
     <tag k="int_ref" v="E 574" />
@@ -1632,44 +1567,11 @@
     <tag k="surface_survey" v="2020OCT_" />
   </way>
   <way id="32243344" action="modify" timestamp="2024-10-10T10:50:06Z" uid="3921564" user="gdincu" visible="true" version="22" changeset="157709589">
-    <nd ref="6632081958" />
-    <nd ref="1276827469" />
-    <nd ref="2331656504" />
     <nd ref="1909171171" />
-    <nd ref="3584250229" />
-    <nd ref="2077018620" />
-    <nd ref="317729992" />
-    <nd ref="2077018621" />
-    <nd ref="317729993" />
-    <nd ref="3584250226" />
-    <nd ref="2077018623" />
-    <nd ref="317729994" />
-    <nd ref="2077018624" />
-    <nd ref="317729995" />
-    <nd ref="3547289238" />
-    <nd ref="317729997" />
-    <nd ref="317729998" />
-    <nd ref="317729999" />
-    <nd ref="3547289254" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="180481572" timestamp="2022-08-26T16:32:06Z" uid="2112541" user="ted3sco" visible="true" version="15" changeset="125415025">
-    <nd ref="1909171206" />
-    <nd ref="2077016541" />
-    <nd ref="1909171321" />
-    <nd ref="2077016521" />
-    <nd ref="1909170803" />
-    <nd ref="2077016534" />
-    <nd ref="1909171238" />
-    <nd ref="2077016520" />
-    <nd ref="1909170743" />
-    <nd ref="2077016544" />
-    <nd ref="1909171283" />
-    <nd ref="2077016515" />
-    <nd ref="1909170782" />
-    <nd ref="6129178853" />
-    <nd ref="6129178852" />
     <tag k="destination" v="Filiașil;Timișoara;Drobeta Târgu Severin;Târgu Jiu" />
     <tag k="highway" v="primary_link" />
     <tag k="lanes" v="2" />
@@ -1680,30 +1582,6 @@
     <tag k="surface_survey" v="2020OCT_" />
   </way>
   <way id="197184378" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="13" changeset="148644167">
-    <nd ref="3584250222" />
-    <nd ref="6632081938" />
-    <nd ref="6632081939" />
-    <nd ref="6632081940" />
-    <nd ref="6632081942" />
-    <nd ref="6632081936" />
-    <nd ref="6632081957" />
-    <nd ref="6632081953" />
-    <nd ref="6632081954" />
-    <nd ref="6632081943" />
-    <nd ref="6632081950" />
-    <nd ref="6632081948" />
-    <nd ref="6632081946" />
-    <nd ref="6632081945" />
-    <nd ref="8758087810" />
-    <nd ref="3584250223" />
-    <nd ref="2074790406" />
-    <nd ref="3584250224" />
-    <nd ref="2074790419" />
-    <nd ref="2074790376" />
-    <nd ref="6612849179" />
-    <nd ref="3584250225" />
-    <nd ref="2074790372" />
-    <nd ref="2074911206" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -1711,50 +1589,17 @@
     <tag k="voltage" v="600" />
   </way>
   <way id="197189412" action="modify" timestamp="2020-10-05T10:12:47Z" uid="2112541" user="ted3sco" visible="true" version="14" changeset="91977017">
-    <nd ref="1909170921" />
-    <nd ref="6775407157" />
-    <nd ref="2077008781" />
-    <nd ref="3584250231" />
-    <nd ref="1909170580" />
-    <nd ref="2074733670" />
-    <nd ref="2077008774" />
-    <nd ref="1909170913" />
-    <nd ref="2074733651" />
-    <nd ref="1909170869" />
     <nd ref="2074733685" />
-    <nd ref="6470892269" />
-    <nd ref="-26588" />
-    <nd ref="6470892249" />
-    <nd ref="-26615" />
-    <nd ref="-26639" />
-    <nd ref="-26628" />
-    <nd ref="-26645" />
-    <nd ref="-26651" />
-    <nd ref="1909171123" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
     <tag k="is_in:city" v="Craiova" />
   </way>
   <way id="197189413" action="modify" timestamp="2023-09-23T19:24:15Z" uid="2112541" user="ted3sco" visible="true" version="18" changeset="141658454">
-    <nd ref="2074733672" />
-    <nd ref="1909171314" />
-    <nd ref="2077008776" />
-    <nd ref="1909170794" />
     <nd ref="2077008772" />
-    <nd ref="1909171287" />
-    <nd ref="3584250270" />
-    <nd ref="1909171334" />
-    <nd ref="2077008775" />
-    <nd ref="3584250243" />
-    <nd ref="1909171312" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="197211772" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="5" changeset="148644167">
-    <nd ref="2074911209" />
-    <nd ref="6289399889" />
-    <nd ref="2074748864" />
-    <nd ref="2074766659" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -1762,88 +1607,11 @@
     <tag k="voltage" v="600" />
   </way>
   <way id="197462467" action="modify" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="10" changeset="105172064">
-    <nd ref="2077016542" />
-    <nd ref="2331656512" />
-    <nd ref="2074901663" />
-    <nd ref="2331656466" />
-    <nd ref="317729866" />
-    <nd ref="1909170863" />
-    <nd ref="8758087813" />
-    <nd ref="1909171219" />
-    <nd ref="2077016510" />
-    <nd ref="2331656507" />
-    <nd ref="2074766648" />
-    <nd ref="2077016516" />
-    <nd ref="1909170565" />
-    <nd ref="2331656473" />
-    <nd ref="2074766675" />
-    <nd ref="309707447" />
-    <nd ref="2331656455" />
-    <nd ref="309707446" />
-    <nd ref="3584250230" />
-    <nd ref="2331656458" />
     <nd ref="2074766665" />
-    <nd ref="265886029" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="224534821" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="20" changeset="148644167">
-    <nd ref="2074911206" />
-    <nd ref="3228300445" />
-    <nd ref="2074790413" />
-    <nd ref="6612849173" />
-    <nd ref="6632081971" />
-    <nd ref="2074790382" />
-    <nd ref="6289399886" />
-    <nd ref="3228300441" />
-    <nd ref="6612870136" />
-    <nd ref="6486816370" />
-    <nd ref="3228300438" />
-    <nd ref="7416651834" />
-    <nd ref="6486242808" />
-    <nd ref="6289399084" />
-    <nd ref="3228300434" />
-    <nd ref="6419487131" />
-    <nd ref="6419487135" />
-    <nd ref="6486313026" />
-    <nd ref="3228300430" />
-    <nd ref="6419090615" />
-    <nd ref="3228300415" />
-    <nd ref="6419090621" />
-    <nd ref="6419089560" />
-    <nd ref="2074790444" />
-    <nd ref="2074790378" />
-    <nd ref="2074790425" />
-    <nd ref="2074790375" />
-    <nd ref="2333601458" />
-    <nd ref="2074790393" />
-    <nd ref="2074790402" />
-    <nd ref="2074790446" />
-    <nd ref="2074790395" />
-    <nd ref="2074790380" />
-    <nd ref="2074790423" />
-    <nd ref="6612857672" />
-    <nd ref="2074790397" />
-    <nd ref="6612857667" />
-    <nd ref="2074790429" />
-    <nd ref="2333601449" />
-    <nd ref="6306648798" />
-    <nd ref="2074790398" />
-    <nd ref="6306647684" />
-    <nd ref="9319642288" />
-    <nd ref="2074790436" />
-    <nd ref="6612857646" />
-    <nd ref="10140544410" />
-    <nd ref="6306648800" />
-    <nd ref="10140544408" />
-    <nd ref="6624751859" />
-    <nd ref="6289399079" />
-    <nd ref="11730745598" />
-    <nd ref="2074790370" />
-    <nd ref="2074790384" />
-    <nd ref="2074790404" />
-    <nd ref="2074790417" />
-    <nd ref="6289399076" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -1856,22 +1624,6 @@
     <tag k="highway" v="footway" />
   </way>
   <way id="243303425" timestamp="2019-10-06T19:34:35Z" uid="2112541" user="ted3sco" visible="true" version="14" changeset="75349223">
-    <nd ref="2507293879" />
-    <nd ref="3526685541" />
-    <nd ref="4030196051" />
-    <nd ref="4030196054" />
-    <nd ref="4030196057" />
-    <nd ref="4030196058" />
-    <nd ref="4030196061" />
-    <nd ref="3526685538" />
-    <nd ref="2507293877" />
-    <nd ref="4030196062" />
-    <nd ref="2593803697" />
-    <nd ref="4030196063" />
-    <nd ref="4030196066" />
-    <nd ref="2593803699" />
-    <nd ref="4030196069" />
-    <nd ref="3547289235" />
     <tag k="highway" v="service" />
     <tag k="lanes" v="2" />
     <tag k="maxspeed" v="40" />
@@ -1879,74 +1631,6 @@
     <tag k="surface" v="asphalt" />
   </way>
   <way id="243303879" timestamp="2021-04-03T16:54:25Z" uid="2112541" user="ted3sco" visible="true" version="10" changeset="102244517">
-    <nd ref="2507003213" />
-    <nd ref="8587189897" />
-    <nd ref="8587189898" />
-    <nd ref="8587189901" />
-    <nd ref="8587189900" />
-    <nd ref="8587189877" />
-    <nd ref="8587189834" />
-    <nd ref="8587189878" />
-    <nd ref="8587189836" />
-    <nd ref="8587189876" />
-    <nd ref="8587189899" />
-    <nd ref="2593803829" />
-    <nd ref="6385912906" />
-    <nd ref="8587189837" />
-    <nd ref="2507298614" />
-    <nd ref="6612902185" />
-    <nd ref="8587189873" />
-    <nd ref="8589959628" />
-    <nd ref="8589959626" />
-    <nd ref="8589959622" />
-    <nd ref="8589959617" />
-    <nd ref="8587200481" />
-    <nd ref="8587189872" />
-    <nd ref="8587189874" />
-    <nd ref="8589945204" />
-    <nd ref="8589945194" />
-    <nd ref="8589945202" />
-    <nd ref="8587189875" />
-    <nd ref="8587189859" />
-    <nd ref="8587200441" />
-    <nd ref="8590054087" />
-    <nd ref="8590054095" />
-    <nd ref="2507298616" />
-    <nd ref="8590054094" />
-    <nd ref="8589945198" />
-    <nd ref="8587200477" />
-    <nd ref="8587189867" />
-    <nd ref="8587189871" />
-    <nd ref="8587189870" />
-    <nd ref="8587189866" />
-    <nd ref="8587189896" />
-    <nd ref="8587189891" />
-    <nd ref="8587189880" />
-    <nd ref="8587189889" />
-    <nd ref="8587189888" />
-    <nd ref="8587189881" />
-    <nd ref="8587189890" />
-    <nd ref="2507298618" />
-    <nd ref="3526685527" />
-    <nd ref="3526685528" />
-    <nd ref="8587189841" />
-    <nd ref="8587189885" />
-    <nd ref="3526685531" />
-    <nd ref="3526685532" />
-    <nd ref="3526685526" />
-    <nd ref="8587189840" />
-    <nd ref="3526685533" />
-    <nd ref="3526685530" />
-    <nd ref="3526685529" />
-    <nd ref="3526685525" />
-    <nd ref="3526685524" />
-    <nd ref="3526685523" />
-    <nd ref="3526685522" />
-    <nd ref="3526685521" />
-    <nd ref="3526685520" />
-    <nd ref="3526685519" />
-    <nd ref="3526685518" />
-    <nd ref="2507003213" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:housenumber" v="80" />
     <tag k="addr:street" v="Calea București" />
@@ -1956,16 +1640,6 @@
     <tag k="shop" v="mall" />
   </way>
   <way id="253456226" timestamp="2020-05-20T18:16:10Z" uid="2112541" user="ted3sco" visible="true" version="7" changeset="85513526">
-    <nd ref="4030196061" />
-    <nd ref="3526685538" />
-    <nd ref="7406400952" />
-    <nd ref="7406400953" />
-    <nd ref="7406400954" />
-    <nd ref="7406400955" />
-    <nd ref="7406400956" />
-    <nd ref="3526685540" />
-    <nd ref="3526685541" />
-    <nd ref="4030196061" />
     <tag k="access" v="yes" />
     <tag k="amenity" v="parking" />
     <tag k="capacity" v="100" />
@@ -1974,52 +1648,9 @@
     <tag k="supervised" v="yes" />
   </way>
   <way id="348676467" timestamp="2024-09-20T18:24:52Z" uid="2112541" user="ted3sco" visible="true" version="9" changeset="156881643">
-    <nd ref="9438402072" />
-    <nd ref="9438402071" />
-    <nd ref="3547289244" />
-    <nd ref="3547289245" />
-    <nd ref="3547289230" />
-    <nd ref="3547289248" />
-    <nd ref="3547289249" />
-    <nd ref="8884046702" />
-    <nd ref="2306683051" />
-    <nd ref="3526668717" />
-    <nd ref="8884046693" />
-    <nd ref="2593803182" />
-    <nd ref="8825785495" />
-    <nd ref="8825785496" />
-    <nd ref="2593803181" />
-    <nd ref="3547289247" />
-    <nd ref="3547289246" />
-    <nd ref="2507682072" />
-    <nd ref="6796015924" />
-    <nd ref="6796015925" />
-    <nd ref="3547289232" />
-    <nd ref="3547289233" />
-    <nd ref="7406400976" />
-    <nd ref="3547289255" />
-    <nd ref="3547289237" />
-    <nd ref="317729995" />
-    <nd ref="3547289238" />
-    <nd ref="3547289254" />
-    <nd ref="981881697" />
-    <nd ref="3547289239" />
-    <nd ref="2306683038" />
-    <nd ref="2593803827" />
-    <nd ref="2507293881" />
-    <nd ref="3547289242" />
-    <nd ref="3547289241" />
-    <nd ref="3547289252" />
-    <nd ref="3547289253" />
-    <nd ref="2507001558" />
-    <nd ref="9438402072" />
     <tag k="landuse" v="retail" />
   </way>
   <way id="352670228" timestamp="2024-10-14T10:47:19Z" uid="3921564" user="gdincu" visible="true" version="10" changeset="157870593">
-    <nd ref="3584250233" />
-    <nd ref="6289399894" />
-    <nd ref="6632081973" />
-    <nd ref="1909171206" />
     <tag k="cycleway:left" v="no" />
     <tag k="cycleway:right" v="track" />
     <tag k="foot" v="yes" />
@@ -2037,65 +1668,34 @@
     <tag k="surface_survey" v="2020OCT_" />
   </way>
   <way id="352670231" timestamp="2019-05-04T18:05:33Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="69885946">
-    <nd ref="3584250245" />
-    <nd ref="3584250246" />
-    <nd ref="3584250247" />
-    <nd ref="6448397014" />
-    <nd ref="3584250254" />
-    <nd ref="3584250248" />
-    <nd ref="3584250255" />
-    <nd ref="3584250249" />
-    <nd ref="3584250250" />
     <tag k="highway" v="service" />
   </way>
   <way id="352670232" timestamp="2015-06-09T20:21:20Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="31854987">
-    <nd ref="3584250251" />
-    <nd ref="3584250252" />
-    <nd ref="3584250253" />
-    <nd ref="3584250254" />
     <tag k="highway" v="service" />
   </way>
   <way id="352670233" timestamp="2015-06-09T20:21:20Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="31854987">
-    <nd ref="3584250255" />
-    <nd ref="3584250256" />
     <tag k="highway" v="service" />
     <tag k="service" v="parking_aisle" />
   </way>
   <way id="400474917" timestamp="2016-02-27T18:37:44Z" uid="1886394" user="DeeezNuuuts" visible="true" version="1" changeset="37486896">
-    <nd ref="4030196054" />
-    <nd ref="4030196053" />
-    <nd ref="4030196052" />
     <tag k="highway" v="service" />
     <tag k="lanes" v="2" />
     <tag k="service" v="parking_aisle" />
     <tag k="surface" v="asphalt" />
   </way>
   <way id="400474919" timestamp="2016-02-27T18:37:44Z" uid="1886394" user="DeeezNuuuts" visible="true" version="1" changeset="37486896">
-    <nd ref="4030196057" />
-    <nd ref="4030196056" />
-    <nd ref="4030196055" />
     <tag k="highway" v="service" />
     <tag k="lanes" v="2" />
     <tag k="service" v="parking_aisle" />
     <tag k="surface" v="asphalt" />
   </way>
   <way id="400474926" timestamp="2016-02-27T18:37:44Z" uid="1886394" user="DeeezNuuuts" visible="true" version="1" changeset="37486896">
-    <nd ref="4030196061" />
-    <nd ref="4030196060" />
-    <nd ref="4030196059" />
-    <nd ref="4030196055" />
-    <nd ref="4030196052" />
-    <nd ref="4030196049" />
-    <nd ref="4030196050" />
-    <nd ref="4030196051" />
     <tag k="highway" v="service" />
     <tag k="lanes" v="2" />
     <tag k="service" v="parking_aisle" />
     <tag k="surface" v="asphalt" />
   </way>
   <way id="422622855" timestamp="2024-10-14T10:47:19Z" uid="3921564" user="gdincu" visible="true" version="8" changeset="157870593">
-    <nd ref="1909171206" />
-    <nd ref="307997267" />
     <tag k="cycleway:left" v="no" />
     <tag k="cycleway:right" v="track" />
     <tag k="foot" v="yes" />
@@ -2148,25 +1748,6 @@
     <tag k="surface_survey" v="2024SEP" />
   </way>
   <way id="452908637" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="9" changeset="148644167">
-    <nd ref="3584250222" />
-    <nd ref="6632081937" />
-    <nd ref="6632081941" />
-    <nd ref="2331656503" />
-    <nd ref="6632081935" />
-    <nd ref="7541991094" />
-    <nd ref="6632081956" />
-    <nd ref="6632081952" />
-    <nd ref="6632081955" />
-    <nd ref="6632081944" />
-    <nd ref="6632081951" />
-    <nd ref="6632081949" />
-    <nd ref="6632081947" />
-    <nd ref="2074766647" />
-    <nd ref="6632081964" />
-    <nd ref="2331656493" />
-    <nd ref="8758087812" />
-    <nd ref="6717969732" />
-    <nd ref="2074766681" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -2174,27 +1755,9 @@
     <tag k="voltage" v="600" />
   </way>
   <way id="460394349" timestamp="2016-12-20T09:19:58Z" uid="1886394" user="DeeezNuuuts" visible="true" version="2" changeset="44536513">
-    <nd ref="4560650673" />
-    <nd ref="4560650672" />
-    <nd ref="4563205831" />
-    <nd ref="4563205830" />
-    <nd ref="4563205823" />
-    <nd ref="4563205839" />
-    <nd ref="4563205840" />
-    <nd ref="4563205838" />
-    <nd ref="4563205837" />
-    <nd ref="4563205836" />
-    <nd ref="4560650673" />
     <tag k="building" v="yes" />
   </way>
   <way id="460394350" timestamp="2021-02-15T16:21:17Z" uid="2112541" user="ted3sco" visible="true" version="4" changeset="99322008">
-    <nd ref="4560650679" />
-    <nd ref="4560650678" />
-    <nd ref="4560650677" />
-    <nd ref="4560650675" />
-    <nd ref="4560650674" />
-    <nd ref="4560650676" />
-    <nd ref="4560650679" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:country" v="RO" />
     <tag k="addr:housenumber" v="86" />
@@ -2204,15 +1767,6 @@
     <tag k="building:levels" v="3" />
   </way>
   <way id="460394352" timestamp="2021-02-15T16:21:17Z" uid="2112541" user="ted3sco" visible="true" version="4" changeset="99322008">
-    <nd ref="4560651199" />
-    <nd ref="4560651198" />
-    <nd ref="4560651197" />
-    <nd ref="4560651196" />
-    <nd ref="4560651195" />
-    <nd ref="4560651194" />
-    <nd ref="4560651193" />
-    <nd ref="4560651192" />
-    <nd ref="4560651199" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:country" v="RO" />
     <tag k="addr:housenumber" v="93" />
@@ -2223,15 +1777,6 @@
     <tag k="name" v="Bloc U12" />
   </way>
   <way id="460394353" timestamp="2021-02-15T16:21:17Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="99322008">
-    <nd ref="4560651207" />
-    <nd ref="4560651206" />
-    <nd ref="4560651205" />
-    <nd ref="4560651204" />
-    <nd ref="4560651203" />
-    <nd ref="4560651202" />
-    <nd ref="4560651201" />
-    <nd ref="4560651200" />
-    <nd ref="4560651207" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:country" v="RO" />
     <tag k="addr:housenumber" v="88" />
@@ -2242,15 +1787,6 @@
     <tag k="name" v="Bloc U10" />
   </way>
   <way id="460394354" timestamp="2021-02-15T16:21:17Z" uid="2112541" user="ted3sco" visible="true" version="4" changeset="99322008">
-    <nd ref="4560651215" />
-    <nd ref="4560651214" />
-    <nd ref="4560651213" />
-    <nd ref="4560651211" />
-    <nd ref="4560651209" />
-    <nd ref="4560651208" />
-    <nd ref="4560651210" />
-    <nd ref="4560651212" />
-    <nd ref="4560651215" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:country" v="RO" />
     <tag k="addr:housenumber" v="91" />
@@ -2261,13 +1797,6 @@
     <tag k="name" v="Bloc U11" />
   </way>
   <way id="460394355" timestamp="2021-02-15T16:21:17Z" uid="2112541" user="ted3sco" visible="true" version="4" changeset="99322008">
-    <nd ref="4560651221" />
-    <nd ref="4560651220" />
-    <nd ref="4560651219" />
-    <nd ref="4560651217" />
-    <nd ref="4560651216" />
-    <nd ref="4560651218" />
-    <nd ref="4560651221" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:country" v="RO" />
     <tag k="addr:housenumber" v="86" />
@@ -2277,29 +1806,6 @@
     <tag k="building:levels" v="2" />
   </way>
   <way id="460706074" timestamp="2021-02-15T16:21:17Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="99322008">
-    <nd ref="4563205836" />
-    <nd ref="4563205837" />
-    <nd ref="4563205838" />
-    <nd ref="4563205840" />
-    <nd ref="4563205839" />
-    <nd ref="4563205823" />
-    <nd ref="4563205830" />
-    <nd ref="4563205831" />
-    <nd ref="4563205832" />
-    <nd ref="3228300384" />
-    <nd ref="4563205833" />
-    <nd ref="4563205834" />
-    <nd ref="4563205835" />
-    <nd ref="4563205824" />
-    <nd ref="4563205825" />
-    <nd ref="4563205826" />
-    <nd ref="4563205827" />
-    <nd ref="4563205828" />
-    <nd ref="4563205829" />
-    <nd ref="4563205820" />
-    <nd ref="4563205821" />
-    <nd ref="4563205822" />
-    <nd ref="4563205836" />
     <tag k="addr:city" v="Craiova" />
     <tag k="addr:country" v="RO" />
     <tag k="addr:housenumber" v="88" />
@@ -2314,56 +1820,12 @@
     <tag k="website" v="http://www.helinstrading.com/" />
   </way>
   <way id="494073258" timestamp="2020-05-20T18:16:10Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="85513526">
-    <nd ref="4858916830" />
-    <nd ref="4858916831" />
-    <nd ref="6775407158" />
-    <nd ref="7541991102" />
-    <nd ref="6775407159" />
-    <nd ref="4858916832" />
-    <nd ref="4858916833" />
-    <nd ref="4858916834" />
-    <nd ref="4858916835" />
-    <nd ref="4858916836" />
-    <nd ref="4858916837" />
-    <nd ref="4858916838" />
-    <nd ref="4858916839" />
-    <nd ref="7541991101" />
-    <nd ref="4858916830" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="494073259" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="4" changeset="105172064">
-    <nd ref="4858916840" />
-    <nd ref="4858916852" />
-    <nd ref="7541991098" />
-    <nd ref="4858916841" />
-    <nd ref="4858916842" />
-    <nd ref="4858916843" />
-    <nd ref="4858916844" />
-    <nd ref="4858916845" />
-    <nd ref="8758087804" />
-    <nd ref="4858916846" />
-    <nd ref="8758087805" />
-    <nd ref="4858916847" />
-    <nd ref="4858916848" />
-    <nd ref="4858916849" />
-    <nd ref="4858916850" />
-    <nd ref="4858916851" />
-    <nd ref="6775407154" />
-    <nd ref="4858916840" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="494073261" timestamp="2022-07-10T16:35:49Z" uid="1886394" user="DeeezNuuuts" visible="true" version="6" changeset="123439305">
-    <nd ref="4858916841" />
-    <nd ref="4858916830" />
-    <nd ref="307997245" />
-    <nd ref="7541991099" />
-    <nd ref="7541991100" />
-    <nd ref="4858916855" />
-    <nd ref="7541991097" />
-    <nd ref="7541991096" />
-    <nd ref="7541991095" />
-    <nd ref="7541991098" />
-    <nd ref="4858916841" />
     <tag k="bridge" v="yes" />
     <tag k="bridge:structure" v="beam" />
     <tag k="layer" v="1" />
@@ -2371,36 +1833,6 @@
     <tag k="name" v="Pasaj Electroputere" />
   </way>
   <way id="671617425" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="4" changeset="148644167">
-    <nd ref="2074766659" />
-    <nd ref="2074748876" />
-    <nd ref="2074748859" />
-    <nd ref="2074748850" />
-    <nd ref="2074748865" />
-    <nd ref="2074748867" />
-    <nd ref="2074748866" />
-    <nd ref="6717969730" />
-    <nd ref="2074748870" />
-    <nd ref="2074748871" />
-    <nd ref="2074748863" />
-    <nd ref="2074748853" />
-    <nd ref="2074748857" />
-    <nd ref="2074748877" />
-    <nd ref="2074748849" />
-    <nd ref="2331656468" />
-    <nd ref="2331656471" />
-    <nd ref="2331656496" />
-    <nd ref="2074748869" />
-    <nd ref="3293308063" />
-    <nd ref="2074748878" />
-    <nd ref="8758087800" />
-    <nd ref="2074766670" />
-    <nd ref="2078021248" />
-    <nd ref="8758087777" />
-    <nd ref="2074766652" />
-    <nd ref="2078021249" />
-    <nd ref="2074766657" />
-    <nd ref="2078021266" />
-    <nd ref="4458478560" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -2408,66 +1840,10 @@
     <tag k="voltage" v="600" />
   </way>
   <way id="687834534" timestamp="2019-05-04T18:05:27Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="69885946">
-    <nd ref="6448397014" />
-    <nd ref="6448397015" />
     <tag k="highway" v="service" />
     <tag k="service" v="parking_aisle" />
   </way>
   <way id="704279881" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="10" changeset="148644167">
-    <nd ref="2074708885" />
-    <nd ref="6306648802" />
-    <nd ref="2074708930" />
-    <nd ref="2074708867" />
-    <nd ref="11730745599" />
-    <nd ref="6289399080" />
-    <nd ref="6624751858" />
-    <nd ref="10140544407" />
-    <nd ref="6306648801" />
-    <nd ref="10140544411" />
-    <nd ref="6612857647" />
-    <nd ref="2074708879" />
-    <nd ref="6306648785" />
-    <nd ref="2333601453" />
-    <nd ref="6306648799" />
-    <nd ref="2074708920" />
-    <nd ref="2074708932" />
-    <nd ref="6612857666" />
-    <nd ref="2074708894" />
-    <nd ref="6612857673" />
-    <nd ref="2333601446" />
-    <nd ref="2074708890" />
-    <nd ref="2074708925" />
-    <nd ref="2074708906" />
-    <nd ref="2333601438" />
-    <nd ref="2333601441" />
-    <nd ref="2074708895" />
-    <nd ref="2333601447" />
-    <nd ref="2074708843" />
-    <nd ref="2074708881" />
-    <nd ref="2074708904" />
-    <nd ref="6419089561" />
-    <nd ref="6419090620" />
-    <nd ref="3228300414" />
-    <nd ref="6419090614" />
-    <nd ref="3228300429" />
-    <nd ref="6486313027" />
-    <nd ref="6419487134" />
-    <nd ref="6419487132" />
-    <nd ref="6289399082" />
-    <nd ref="6289399083" />
-    <nd ref="6486242809" />
-    <nd ref="7416651835" />
-    <nd ref="3228300437" />
-    <nd ref="6486816369" />
-    <nd ref="6289399887" />
-    <nd ref="6612870135" />
-    <nd ref="3228300440" />
-    <nd ref="2074748851" />
-    <nd ref="6632081970" />
-    <nd ref="6612849172" />
-    <nd ref="2333601456" />
-    <nd ref="3228300446" />
-    <nd ref="2074911209" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -2475,8 +1851,6 @@
     <tag k="voltage" v="600" />
   </way>
   <way id="704282847" timestamp="2019-07-14T11:50:30Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="72230738">
-    <nd ref="6612849170" />
-    <nd ref="6612849171" />
     <tag k="departures_board" v="no" />
     <tag k="network" v="RAT Craiova" />
     <tag k="operator" v="RAT Craiova" />
@@ -2486,35 +1860,22 @@
     <tag k="tram" v="yes" />
   </way>
   <way id="704282849" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="105172064">
-    <nd ref="2077016511" />
-    <nd ref="8758087814" />
-    <nd ref="6612849178" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="704282850" timestamp="2019-07-14T11:50:30Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="72230738">
-    <nd ref="6612849178" />
     <nd ref="2074733685" />
     <tag k="crossing" v="marked" />
     <tag k="footway" v="crossing" />
     <tag k="highway" v="footway" />
   </way>
   <way id="704282851" timestamp="2019-07-14T11:50:30Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="72230738">
-    <nd ref="6612849178" />
     <nd ref="2077008772" />
     <tag k="crossing" v="marked" />
     <tag k="footway" v="crossing" />
     <tag k="highway" v="footway" />
   </way>
   <way id="704282852" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="105172064">
-    <nd ref="6612849180" />
-    <nd ref="6612849181" />
-    <nd ref="8758087811" />
-    <nd ref="6612849182" />
-    <nd ref="7406400896" />
-    <nd ref="6612849183" />
-    <nd ref="6612849184" />
-    <nd ref="6612849180" />
     <tag k="area" v="yes" />
     <tag k="departures_board" v="yes" />
     <tag k="network" v="RAT Craiova" />
@@ -2525,17 +1886,9 @@
     <tag k="tram" v="yes" />
   </way>
   <way id="705818943" timestamp="2019-07-19T19:28:44Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="72443960">
-    <nd ref="6632081959" />
-    <nd ref="6632081960" />
-    <nd ref="6632081961" />
-    <nd ref="6632081962" />
-    <nd ref="6632081963" />
-    <nd ref="6632081959" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="714693091" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="2" changeset="83604026">
-    <nd ref="4030196062" />
-    <nd ref="7406401055" />
     <tag k="crossing" v="marked" />
     <tag k="footway" v="crossing" />
     <tag k="highway" v="footway" />
@@ -2543,18 +1896,11 @@
     <tag k="surface" v="concrete" />
   </way>
   <way id="714693092" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="2" changeset="83604026">
-    <nd ref="317729866" />
-    <nd ref="6717969732" />
     <tag k="crossing" v="marked" />
     <tag k="footway" v="crossing" />
     <tag k="highway" v="footway" />
   </way>
   <way id="714693093" action="modify" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="105172064">
-    <nd ref="2077016511" />
-    <nd ref="6612849170" />
-    <nd ref="2074748864" />
-    <nd ref="2077016508" />
-    <nd ref="7406400896" />
     <tag k="crossing" v="traffic_signals" />
     <tag k="footway" v="crossing" />
     <tag k="highway" v="footway" />
@@ -2563,8 +1909,6 @@
     <tag k="tactile_paving" v="no" />
   </way>
   <way id="718913480" timestamp="2020-10-05T10:12:47Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="91977017">
-    <nd ref="1909170921" />
-    <nd ref="1909171312" />
     <tag k="destination" v="Pitești" />
     <tag k="destination:int_ref" v="E 574" />
     <tag k="foot" v="yes" />
@@ -2583,78 +1927,32 @@
     <tag k="surface_survey" v="2020OCT_" />
   </way>
   <way id="722314773" timestamp="2022-11-19T16:04:32Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="129129704">
-    <nd ref="10202185154" />
-    <nd ref="10202185157" />
-    <nd ref="10202185156" />
-    <nd ref="6775426927" />
-    <nd ref="6448397036" />
-    <nd ref="6775426928" />
-    <nd ref="6775407168" />
-    <nd ref="6775407172" />
-    <nd ref="6775407173" />
-    <nd ref="6775407174" />
-    <nd ref="6775426903" />
-    <nd ref="6775407175" />
-    <nd ref="6775407176" />
-    <nd ref="6775407177" />
-    <nd ref="6775426926" />
-    <nd ref="6775407178" />
-    <nd ref="6775407179" />
-    <nd ref="6775426896" />
-    <nd ref="6775407180" />
-    <nd ref="6775407181" />
-    <nd ref="6775407182" />
-    <nd ref="6775407183" />
-    <nd ref="6775407184" />
-    <nd ref="6775426885" />
-    <nd ref="6775426886" />
-    <nd ref="3228302967" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
     <tag k="surface" v="asphalt" />
     <tag k="width" v="2" />
   </way>
   <way id="722314774" timestamp="2022-03-10T18:08:41Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="118334238">
-    <nd ref="6775426887" />
-    <nd ref="6775426888" />
-    <nd ref="6775426889" />
-    <nd ref="6775426890" />
-    <nd ref="6775426887" />
     <tag k="amenity" v="parking" />
     <tag k="parking" v="street_side" />
     <tag k="surface" v="asphalt" />
   </way>
   <way id="722314775" timestamp="2019-09-05T18:21:23Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="74147161">
-    <nd ref="6775426886" />
-    <nd ref="6775426891" />
-    <nd ref="6775426892" />
     <tag k="highway" v="footway" />
     <tag k="surface" v="paved" />
   </way>
   <way id="722314776" timestamp="2019-09-05T18:21:23Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="74147161">
-    <nd ref="6775426892" />
-    <nd ref="6775426901" />
-    <nd ref="6775426893" />
     <tag k="highway" v="footway" />
     <tag k="surface" v="paved" />
   </way>
   <way id="792232933" timestamp="2020-05-20T18:16:10Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="85513526">
     <nd ref="1909171171" />
-    <nd ref="6632081936" />
-    <nd ref="7541991094" />
     <nd ref="2074766665" />
     <tag k="crossing" v="marked" />
     <tag k="footway" v="crossing" />
     <tag k="highway" v="footway" />
   </way>
   <way id="792232936" timestamp="2024-03-14T14:18:42Z" uid="16131251" user="Cătălin Topală" visible="true" version="4" changeset="148644167">
-    <nd ref="2074766681" />
-    <nd ref="2074766671" />
-    <nd ref="2074766669" />
-    <nd ref="2331656492" />
-    <nd ref="2331656483" />
-    <nd ref="8758087809" />
-    <nd ref="2074766659" />
     <tag k="electrified" v="contact_line" />
     <tag k="frequency" v="0" />
     <tag k="gauge" v="1435" />
@@ -2662,118 +1960,34 @@
     <tag k="voltage" v="600" />
   </way>
   <way id="792232937" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="105172064">
-    <nd ref="6717969732" />
-    <nd ref="8758087811" />
-    <nd ref="7406400898" />
-    <nd ref="6612849184" />
-    <nd ref="3584250223" />
-    <nd ref="317729997" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="792232940" timestamp="2021-05-23T15:22:42Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="105172064">
-    <nd ref="7406400898" />
-    <nd ref="7406400896" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="792232945" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="1" changeset="83604026">
-    <nd ref="7406400938" />
-    <nd ref="7406400939" />
-    <nd ref="7406400940" />
-    <nd ref="7406400941" />
-    <nd ref="7406400942" />
-    <nd ref="7406400938" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="792232946" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="1" changeset="83604026">
-    <nd ref="7406400943" />
-    <nd ref="7406400944" />
-    <nd ref="7406400945" />
-    <nd ref="7406400943" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="792232947" timestamp="2020-05-20T18:16:10Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="85513526">
-    <nd ref="7406400946" />
-    <nd ref="7406400947" />
-    <nd ref="7406400948" />
-    <nd ref="3526685538" />
-    <nd ref="7406400952" />
-    <nd ref="7406400953" />
-    <nd ref="7406400954" />
-    <nd ref="7406400955" />
-    <nd ref="7406400956" />
-    <nd ref="7406400957" />
-    <nd ref="7406400958" />
-    <nd ref="7406400959" />
-    <nd ref="7406400960" />
-    <nd ref="7406400961" />
-    <nd ref="7406400962" />
-    <nd ref="7406400946" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="792232948" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="1" changeset="83604026">
-    <nd ref="7406400963" />
-    <nd ref="7406400964" />
-    <nd ref="7406400965" />
-    <nd ref="7406400966" />
-    <nd ref="7406400967" />
-    <nd ref="7406400968" />
-    <nd ref="2593803693" />
-    <nd ref="7406400969" />
-    <nd ref="7406400970" />
-    <nd ref="7406400971" />
-    <nd ref="7406400972" />
-    <nd ref="7406400973" />
-    <nd ref="7406400974" />
-    <nd ref="7406400975" />
-    <nd ref="7406400976" />
-    <nd ref="7406400977" />
-    <nd ref="7406400978" />
-    <nd ref="2593807165" />
-    <nd ref="7406400979" />
-    <nd ref="7406400980" />
-    <nd ref="7406400981" />
-    <nd ref="7406400982" />
-    <nd ref="7406400983" />
-    <nd ref="7406400984" />
-    <nd ref="7406400985" />
-    <nd ref="7406400986" />
-    <nd ref="7406400987" />
-    <nd ref="7406400988" />
-    <nd ref="7406400989" />
-    <nd ref="7406400990" />
-    <nd ref="7406400991" />
-    <nd ref="7406400992" />
-    <nd ref="7406400993" />
-    <nd ref="7406400994" />
-    <nd ref="7406400995" />
-    <nd ref="7406400996" />
-    <nd ref="7406400997" />
-    <nd ref="7406400998" />
-    <nd ref="7406400999" />
-    <nd ref="7406400963" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="792232953" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="1" changeset="83604026">
-    <nd ref="7406401055" />
-    <nd ref="2077018624" />
     <tag k="highway" v="steps" />
     <tag k="incline" v="up" />
     <tag k="surface" v="concrete" />
   </way>
   <way id="792232967" timestamp="2020-04-15T16:59:36Z" uid="11015062" user="Design your City" visible="true" version="1" changeset="83604026">
-    <nd ref="7406401117" />
-    <nd ref="7406401118" />
-    <nd ref="7406401119" />
-    <nd ref="7406401120" />
-    <nd ref="7406401121" />
-    <nd ref="7406401117" />
     <tag k="landuse" v="grass" />
   </way>
   <way id="806497419" timestamp="2022-05-25T11:17:09Z" uid="10938823" user="123cargo_user" visible="true" version="2" changeset="121470538">
-    <nd ref="7541991095" />
-    <nd ref="307997245" />
     <tag k="bridge" v="yes" />
     <tag k="foot" v="yes" />
     <tag k="highway" v="primary" />
@@ -2791,8 +2005,6 @@
     <tag k="surface_survey" v="2022MAY_" />
   </way>
   <way id="806497420" timestamp="2024-10-14T10:47:19Z" uid="3921564" user="gdincu" visible="true" version="3" changeset="157870593">
-    <nd ref="7541991099" />
-    <nd ref="7541991096" />
     <tag k="bridge" v="yes" />
     <tag k="cycleway:left" v="no" />
     <tag k="cycleway:right" v="track" />
@@ -2812,156 +2024,16 @@
     <tag k="surface_survey" v="2022MAY_" />
   </way>
   <way id="925276851" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="102242692">
-    <nd ref="8587200421" />
-    <nd ref="8587189903" />
-    <nd ref="8587189858" />
-    <nd ref="8587200434" />
-    <nd ref="8587200465" />
-    <nd ref="8587189854" />
-    <nd ref="8587200448" />
-    <nd ref="8587200431" />
-    <nd ref="8587189822" />
-    <nd ref="8587200433" />
-    <nd ref="8587200418" />
-    <nd ref="8587200450" />
-    <nd ref="8589945209" />
-    <nd ref="8587200468" />
-    <nd ref="8587189861" />
-    <nd ref="8587200487" />
-    <nd ref="8589945213" />
-    <nd ref="8589945214" />
-    <nd ref="8589959654" />
-    <nd ref="8589945208" />
-    <nd ref="8589959653" />
-    <nd ref="8587189916" />
-    <nd ref="8589959648" />
-    <nd ref="8589959649" />
-    <nd ref="8589959646" />
-    <nd ref="8587200432" />
-    <nd ref="8589959643" />
-    <nd ref="8589959640" />
-    <nd ref="8589959639" />
-    <nd ref="8587189912" />
-    <nd ref="8587189860" />
-    <nd ref="8587189911" />
-    <nd ref="8587189832" />
-    <nd ref="8587200482" />
-    <nd ref="8589959658" />
-    <nd ref="8589959661" />
-    <nd ref="8589959656" />
-    <nd ref="8589959662" />
-    <nd ref="8587189838" />
-    <nd ref="8587189839" />
-    <nd ref="8587200449" />
-    <nd ref="8587189833" />
-    <nd ref="8587200484" />
-    <nd ref="8587189862" />
-    <nd ref="8587200478" />
-    <nd ref="8587189913" />
-    <nd ref="8587200430" />
-    <nd ref="8587200421" />
-  </way>
+    </way>
   <way id="925276856" timestamp="2021-04-03T16:54:25Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="102244517">
-    <nd ref="8587189896" />
-    <nd ref="8587189895" />
-    <nd ref="8587189845" />
-    <nd ref="8587189846" />
-    <nd ref="8587189844" />
-    <nd ref="8587189882" />
-    <nd ref="8587189831" />
-    <nd ref="8587189830" />
-    <nd ref="8587189829" />
-    <nd ref="8587189828" />
-    <nd ref="8587189827" />
-    <nd ref="8587189908" />
-    <nd ref="8587200440" />
-    <nd ref="8589959668" />
-    <nd ref="8587200423" />
-    <nd ref="8589959667" />
-    <nd ref="8587189835" />
-    <nd ref="8589959666" />
-    <nd ref="8587200454" />
-    <nd ref="8587189864" />
-    <nd ref="8587200436" />
-    <nd ref="8587189863" />
-    <nd ref="8589945207" />
-    <nd ref="8587189865" />
-    <nd ref="8589959630" />
-    <nd ref="8589959633" />
-    <nd ref="8589959631" />
-    <nd ref="8587200473" />
-    <nd ref="8589959635" />
-    <nd ref="8587200474" />
-    <nd ref="8587189905" />
-    <nd ref="8589959664" />
-    <nd ref="6385912906" />
-    <nd ref="8587189837" />
-    <nd ref="2507298614" />
-    <nd ref="6612902185" />
-    <nd ref="8587189873" />
-    <nd ref="8589945196" />
-    <nd ref="8589959629" />
-    <nd ref="8587200462" />
-    <nd ref="8587200483" />
-    <nd ref="8589945206" />
-    <nd ref="8587200460" />
-    <nd ref="8589959619" />
-    <nd ref="8589959623" />
-    <nd ref="8587200479" />
-    <nd ref="8589959618" />
-    <nd ref="8587189909" />
-    <nd ref="8587200426" />
-    <nd ref="8587200481" />
-    <nd ref="8587189872" />
-    <nd ref="8587189874" />
-    <nd ref="8587200428" />
-    <nd ref="8589945205" />
-    <nd ref="8589945195" />
-    <nd ref="8589945203" />
-    <nd ref="8587200446" />
-    <nd ref="8587200456" />
-    <nd ref="8590054088" />
-    <nd ref="8587200475" />
-    <nd ref="8587200444" />
-    <nd ref="8587200458" />
-    <nd ref="8589945197" />
-    <nd ref="8587200477" />
-    <nd ref="8587189867" />
-    <nd ref="8587189871" />
-    <nd ref="8587189868" />
-    <nd ref="8587189869" />
-    <nd ref="8587189870" />
-    <nd ref="8587189866" />
-    <nd ref="8587189896" />
-  </way>
+    </way>
   <way id="925276874" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="102242692">
-    <nd ref="8589945206" />
-    <nd ref="8587200483" />
-    <nd ref="8587200462" />
-    <nd ref="8589959629" />
-    <nd ref="8589959627" />
-    <nd ref="8589959628" />
-    <nd ref="8589959626" />
-    <nd ref="8589959625" />
-    <nd ref="8589945206" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
     <tag k="name" v="Kenvelo" />
     <tag k="shop" v="clothes" />
   </way>
   <way id="925276887" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="102242692">
-    <nd ref="8587200448" />
-    <nd ref="8587200431" />
-    <nd ref="8587189915" />
-    <nd ref="8587200433" />
-    <nd ref="8587200418" />
-    <nd ref="8587200490" />
-    <nd ref="8587200466" />
-    <nd ref="8587200417" />
-    <nd ref="8587200488" />
-    <nd ref="8587189855" />
-    <nd ref="8587189856" />
-    <nd ref="8587200448" />
     <tag k="brand" v="LC Waikiki" />
     <tag k="brand:wikidata" v="Q3205965" />
     <tag k="brand:wikipedia" v="fr:LC Waikiki" />
@@ -2971,23 +2043,6 @@
     <tag k="shop" v="clothes" />
   </way>
   <way id="925276891" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="2" changeset="102242692">
-    <nd ref="8589945207" />
-    <nd ref="8587189863" />
-    <nd ref="8587200436" />
-    <nd ref="8587189876" />
-    <nd ref="2593803829" />
-    <nd ref="6385912906" />
-    <nd ref="8589959664" />
-    <nd ref="8587189905" />
-    <nd ref="8587200474" />
-    <nd ref="8587200455" />
-    <nd ref="8589959634" />
-    <nd ref="8587200472" />
-    <nd ref="8589959632" />
-    <nd ref="8587200438" />
-    <nd ref="8587200422" />
-    <nd ref="8587200443" />
-    <nd ref="8589945207" />
     <tag k="brand" v="Reserved" />
     <tag k="brand:wikidata" v="Q21809354" />
     <tag k="brand:wikipedia" v="en:Reserved" />
@@ -2997,42 +2052,18 @@
     <tag k="shop" v="clothes" />
   </way>
   <way id="925587811" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="102242692">
-    <nd ref="8589959625" />
-    <nd ref="8589959624" />
-    <nd ref="8587200460" />
-    <nd ref="8589945206" />
-    <nd ref="8589959625" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
   </way>
   <way id="925587816" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="102242692">
-    <nd ref="8587189915" />
-    <nd ref="8587200433" />
-    <nd ref="8587189822" />
-    <nd ref="8587200431" />
-    <nd ref="8587189915" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
   </way>
   <way id="925587820" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="102242692">
-    <nd ref="8589959619" />
-    <nd ref="8587200460" />
-    <nd ref="8589959624" />
-    <nd ref="8589959625" />
-    <nd ref="8589959626" />
-    <nd ref="8589959622" />
-    <nd ref="8589959621" />
-    <nd ref="8589959619" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
   </way>
   <way id="925587821" timestamp="2023-06-22T15:03:25Z" uid="69259" user="DnaX" visible="true" version="2" changeset="137651654">
-    <nd ref="8589959629" />
-    <nd ref="8589945196" />
-    <nd ref="8587189873" />
-    <nd ref="8589959628" />
-    <nd ref="8589959627" />
-    <nd ref="8589959629" />
     <tag k="amenity" v="cafe" />
     <tag k="brand" v="Starbucks" />
     <tag k="brand:wikidata" v="Q37158" />
@@ -3045,21 +2076,10 @@
     <tag k="takeaway" v="yes" />
   </way>
   <way id="925587823" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="102242692">
-    <nd ref="8589959631" />
-    <nd ref="8589959633" />
-    <nd ref="8589959632" />
-    <nd ref="8587200472" />
-    <nd ref="8589959631" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
   </way>
   <way id="925587824" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="102242692">
-    <nd ref="8587200472" />
-    <nd ref="8589959634" />
-    <nd ref="8589959635" />
-    <nd ref="8587200473" />
-    <nd ref="8589959631" />
-    <nd ref="8587200472" />
     <tag k="clothes" v="women" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
@@ -3067,86 +2087,22 @@
     <tag k="shop" v="clothes" />
   </way>
   <way id="925587825" timestamp="2021-04-03T16:07:26Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="102242692">
-    <nd ref="8589959634" />
-    <nd ref="8587200455" />
-    <nd ref="8587200474" />
-    <nd ref="8589959635" />
-    <nd ref="8589959634" />
     <tag k="indoor" v="room" />
     <tag k="level" v="0" />
     <tag k="name" v="Salamander" />
     <tag k="shop" v="shoes" />
   </way>
   <way id="953147548" timestamp="2022-11-19T16:45:34Z" uid="2112541" user="ted3sco" visible="true" version="3" changeset="129131133">
-    <nd ref="8822174397" />
-    <nd ref="8818952042" />
-    <nd ref="8818952043" />
-    <nd ref="8822174416" />
-    <nd ref="8822174415" />
-    <nd ref="8822174413" />
-    <nd ref="8822174412" />
-    <nd ref="8822174411" />
-    <nd ref="8822174403" />
-    <nd ref="8822174402" />
-    <nd ref="8822174395" />
-    <nd ref="8822174401" />
-    <nd ref="8822174400" />
-    <nd ref="8822174399" />
-    <nd ref="8822174396" />
-    <nd ref="8822174398" />
-    <nd ref="7088200389" />
-    <nd ref="10202185159" />
-    <nd ref="7088200390" />
-    <nd ref="7088200391" />
-    <nd ref="7088200392" />
-    <nd ref="7088200393" />
-    <nd ref="8822174397" />
     <tag k="landuse" v="residential" />
   </way>
   <way id="953147549" timestamp="2023-11-22T23:44:21Z" uid="11601527" user="BlueButterfly" visible="true" version="2" changeset="144346642">
-    <nd ref="8822174409" />
-    <nd ref="8822174410" />
-    <nd ref="8822174414" />
-    <nd ref="8822221817" />
-    <nd ref="8822221818" />
-    <nd ref="8822221863" />
-    <nd ref="8822221873" />
-    <nd ref="2306633331" />
-    <nd ref="3526710495" />
-    <nd ref="3526710496" />
-    <nd ref="6448397013" />
-    <nd ref="3526710497" />
-    <nd ref="6345764822" />
-    <nd ref="6345764820" />
-    <nd ref="11369746332" />
-    <nd ref="6345764816" />
-    <nd ref="3526710498" />
-    <nd ref="3526696492" />
-    <nd ref="4030196047" />
-    <nd ref="4030196048" />
-    <nd ref="2074733663" />
-    <nd ref="8822174408" />
-    <nd ref="8822174407" />
-    <nd ref="8822174406" />
-    <nd ref="8822174405" />
-    <nd ref="8822174404" />
-    <nd ref="8822174409" />
     <tag k="landuse" v="residential" />
   </way>
   <way id="1210355464" action="modify" timestamp="2024-10-10T10:50:06Z" uid="3921564" user="gdincu" visible="true" version="3" changeset="157709589">
-    <nd ref="3547289254" />
-    <nd ref="6632081967" />
-    <nd ref="981881697" />
-    <nd ref="-26701" />
-    <nd ref="9820160037" />
-    <nd ref="6612849177" />
-    <nd ref="6329767070" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
   <way id="1210417461" action="modify" timestamp="2023-09-23T20:22:21Z" uid="2112541" user="ted3sco" visible="true" version="1" changeset="141660103">
-    <nd ref="2077016527" />
-    <nd ref="2077016542" />
     <tag k="footway" v="sidewalk" />
     <tag k="highway" v="footway" />
   </way>
