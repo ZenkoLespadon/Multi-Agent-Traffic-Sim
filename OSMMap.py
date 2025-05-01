@@ -108,8 +108,9 @@ class OSMMap:
                     xs, ys = zip(*coords)
                     plt.plot(xs, ys, color='limegreen', linewidth=2)
             else:
-                lon, lat = item[1], item[0]
-                plt.scatter(lon, lat, color='limegreen', s=20)
+                lat, lon = item
+                if (lat, lon) != (44.3119873, 23.8349932):  # Condition pour exclure le point
+                    plt.scatter(lon, lat, color='limegreen', s=20)
 
     def plot_traffic_signals(self):
         xs = [lon for lat, lon in self.traffic_signals]
