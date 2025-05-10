@@ -1,71 +1,149 @@
-# app.py
-
 import streamlit as st
 import time
 import io
 import random
+import math
 from PIL import Image, ImageDraw
 
 from Car import Car
 from OSMMap import OSMMap
 
-# 1) Charger et mettre en cache la carte (PNG du fond)
+osm_file = "craiova_electroputere.osm"
+
+# 1) Chargement et cache de la carte OSM
 @st.cache_resource
 def load_map(osm_file: str) -> OSMMap:
     return OSMMap(osm_file)
 
-osm_map = load_map("craiova_electroputere.osm")
-bg_bytes = osm_map.get_background()
+osm_map = load_map(osm_file)
 
-# 2) Filtrer les routes valides (>=2 nœuds)
+# 2) Génération et cache du fond PIL (routes, trottoirs, passages, feux)
+@st.cache_resource
+def build_background(_osm_map: OSMMap) -> bytes:
+    osm_map = _osm_map  # éviter hashing
+    W, H = osm_map._width, osm_map._height
+    img = Image.new("RGB", (W, H), (255, 255, 255))
+    draw = ImageDraw.Draw(img)
+
+    # Routes
+    for nds in osm_map.routes:
+        pts = [
+            osm_map.geo_to_pixel(*osm_map.nodes[n][:2])
+            for n in nds if n in osm_map.nodes
+        ]
+        if len(pts) >= 2:
+            draw.line(pts, fill="black", width=2)
+
+    # Trottoirs
+    for nds in osm_map.sidewalks:
+        pts = [
+            osm_map.geo_to_pixel(*osm_map.nodes[n][:2])
+            for n in nds if n in osm_map.nodes
+        ]
+        if len(pts) >= 2:
+            draw.line(pts, fill="purple", width=2)
+
+    # Passages piétons (lignes)
+    for coords in osm_map.crosswalks:
+        if isinstance(coords, list) and len(coords) >= 2:
+            pts = [osm_map.geo_to_pixel(lat, lon) for lat, lon in coords]
+            draw.line(pts, fill="deepskyblue", width=3)
+    for coords in osm_map.signalized_crosswalks:
+        if isinstance(coords, list) and len(coords) >= 2:
+            pts = [osm_map.geo_to_pixel(lat, lon) for lat, lon in coords]
+            draw.line(pts, fill="limegreen", width=3)
+
+    # Passages piétons (points) 50% plus gros
+    base_r = 3
+    r_cross = int(round(base_r * 1.5))
+    for item in osm_map.crosswalks:
+        if not isinstance(item, list):
+            x, y = osm_map.geo_to_pixel(*item)
+            draw.ellipse((x-r_cross, y-r_cross, x+r_cross, y+r_cross),
+                         fill="deepskyblue")
+    for item in osm_map.signalized_crosswalks:
+        if not isinstance(item, list):
+            x, y = osm_map.geo_to_pixel(*item)
+            draw.ellipse((x-r_cross, y-r_cross, x+r_cross, y+r_cross),
+                         fill="limegreen")
+
+    # Feux de circulation (points rouges +100%)
+    r_signal = int(round(base_r * 2.0))
+    for lat, lon in osm_map.traffic_signals:
+        x, y = osm_map.geo_to_pixel(lat, lon)
+        draw.ellipse((x-r_signal, y-r_signal, x+r_signal, y+r_signal),
+                     fill="red")
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+bg_bytes = build_background(osm_map)
+
+# 3) Filtrer les routes valides
 valid_routes = [
     route for route in osm_map.routes
     if sum(1 for n in route if n in osm_map.nodes) >= 2
 ]
 n_routes = len(valid_routes)
 
-# 3) Créer 500 voitures (une seule fois)
-NUM_CARS = 10000
+# 4) Initialisation des voitures
+NUM_CARS = 1
+
 if "cars" not in st.session_state:
     cars = []
     for i in range(NUM_CARS):
         route = valid_routes[i % n_routes]
-        # vitesse légèrement aléatoire
         speed = 0.00002 * random.uniform(0.5, 1.5)
         car = Car(route, osm_map.nodes, speed=speed)
-        # position de départ aléatoire sur la route
         car.position = random.random() * car.total
         cars.append(car)
     st.session_state.cars = cars
 
-# 4) Placeholders pour l’image et le chrono
+# 5) Placeholders
 img_ph  = st.empty()
 time_ph = st.empty()
 
-# 5) Boucle d’animation
+# 6) Boucle d'animation
 while True:
     t0 = time.perf_counter()
 
-    # 5a) Avancer chaque voiture
+    # (a) Avancer
     for car in st.session_state.cars:
         car.step()
-    positions = [car.get_pos() for car in st.session_state.cars]
+    cars = st.session_state.cars
 
-    # 5b) Dessiner les voitures sur le fond
+    # (b) Dessin
     frame = Image.open(io.BytesIO(bg_bytes))
     draw  = ImageDraw.Draw(frame)
-    r = 3  # rayon en pixels
-    for lat, lon in positions:
+    # demi-largeur et demi-hauteur en px
+    w, h = 4, 6
+    for car in cars:
+        lat, lon = car.get_pos()
         x, y = osm_map.geo_to_pixel(lat, lon)
-        draw.ellipse((x-r, y-r, x+r, y+r), fill="blue")
+        # vecteur direction
+        dlat, dlon = car.get_heading_vector()
+        x2, y2 = osm_map.geo_to_pixel(lat + dlat, lon + dlon)
+        vx, vy = x2 - x, y2 - y
+        norm = math.hypot(vx, vy) or 1.0
+        ux, uy = vx / norm, vy / norm
+        # perpendiculaire
+        px, py = -uy, ux
+        # coins du rectangle
+        corners = [
+            (x + ux*h + px*w, y + uy*h + py*w),
+            (x + ux*h - px*w, y + uy*h - py*w),
+            (x - ux*h - px*w, y - uy*h - py*w),
+            (x - ux*h + px*w, y - uy*h + py*w),
+        ]
+        draw.polygon(corners, fill="blue")
 
-    # 5c) Afficher l’image
+    # (c) Afficher
     img_ph.image(frame)
 
-    # 5d) Mesurer et afficher le temps
+    # (d) Chrono
     t1 = time.perf_counter()
-    elapsed_ms = (t1 - t0) * 1000
-    time_ph.markdown(f"**Temps par itération : {elapsed_ms:.1f} ms**")
+    time_ph.markdown(f"**Temps par itération : {(t1 - t0)*1000:.1f} ms**")
 
-    # 5e) Pause pour ~10 FPS
-    time.sleep(0.1)
+    # (e) ~10 FPS
+    time.sleep(0.05)

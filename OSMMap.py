@@ -1,5 +1,3 @@
-# OSMMap.py
-
 import xml.etree.ElementTree as ET
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
@@ -70,7 +68,11 @@ class OSMMap:
         Trace une fois le fond (routes, trottoirs, passages, feux)
         en Matplotlib, mémorise limites & taille, et stocke un PNG en mémoire.
         """
+        # Création de la figure et de l'axe
         fig, ax = plt.subplots(figsize=(12, 10), dpi=100)
+
+        # Étendre l'axe sur toute la figure pour supprimer marges
+        ax.set_position([0, 0, 1, 1])
 
         # 1) Routes
         segments = [
@@ -115,16 +117,15 @@ class OSMMap:
             ys = [lat for lat, lon in self.traffic_signals]
             ax.scatter(xs, ys, s=40, marker='X', color='red', zorder=10)
 
-        # retirer axes
+        # Retirer les axes
         ax.axis('off')
-        plt.tight_layout()
 
-        # mémoriser limites & dimensions
-        self._xlim = ax.get_xlim()
-        self._ylim = ax.get_ylim()
+        # Forcer le rendu pour obtenir la taille exacte du canvas
+        fig.canvas.draw()
         self._width, self._height = fig.canvas.get_width_height()
+        self._xlim, self._ylim = ax.get_xlim(), ax.get_ylim()
 
-        # sauvegarder PNG en mémoire
+        # Sauvegarder le PNG en mémoire
         buf = io.BytesIO()
         fig.savefig(buf, format='png', dpi=100)
         plt.close(fig)
