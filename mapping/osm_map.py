@@ -86,7 +86,7 @@ class OSMMap:
 
     def _build_background(self):
         """
-        Draw static map layers (roads, sidewalks, crossings, signals)
+        Draw static mapping layers (roads, sidewalks, crossings, signals)
         with Matplotlib, then store PNG, extents, and pixel dims.
         """
         fig, ax = plt.subplots(figsize=(12, 10), dpi=100)
@@ -157,7 +157,7 @@ class OSMMap:
 
     def _compute_scale(self):
         """
-        Compute meters-per-pixel scale from the map's bounding box.
+        Compute meters-per-pixel scale from the mapping's bounding box.
         """
         lon_min, lon_max = self._xlim
         lat_min, lat_max = self._ylim

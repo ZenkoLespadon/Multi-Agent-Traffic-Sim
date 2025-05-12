@@ -1,5 +1,5 @@
 import numpy as np
-from car import Car
+from agents.car import Car
 
 def init_cars(osm_map, num: int = 50, speed_kmh: float = 50) -> list[Car]:
     """

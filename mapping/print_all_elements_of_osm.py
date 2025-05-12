@@ -1,7 +1,7 @@
 import xml.etree.ElementTree as ET
 
 # === Paramètre ===
-OSM_FILE = "map 1 v3.osm"
+OSM_FILE = "mapping 1 v3.osm"
 
 # === Chargement ===
 tree = ET.parse(OSM_FILE)

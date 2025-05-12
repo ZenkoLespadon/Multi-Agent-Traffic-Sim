@@ -1,6 +1,6 @@
 import numpy as np
-from osm_map import haversine
-from agent import Agent
+from mapping.osm_map import haversine
+from agents.agent import Agent
 
 class Car(Agent):
     """
