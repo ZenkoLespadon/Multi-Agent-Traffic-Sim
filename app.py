@@ -17,7 +17,7 @@ bg_bytes = osm_map.get_background()
 
 if "cars" not in st.session_state:
     # initialize 50 cars at 40 km/h
-    st.session_state.cars = init_cars(osm_map, num=50, speed_kmh=40)
+    st.session_state.cars = init_cars(osm_map, num=50, speed_kmh=100)
 
 img_ph  = st.empty()
 time_ph = st.empty()
