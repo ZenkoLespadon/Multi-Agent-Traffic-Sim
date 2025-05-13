@@ -1,26 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <osm version='0.6' generator='JOSM'>
   <bounds minlat='44.31256' minlon='23.833281' maxlat='44.31379' maxlon='23.836456' origin='openstreetmap-cgimap 2.0.1 (2557179 spike-08.openstreetmap.org)' />
-  <node id='-25422' action='modify' visible='true' lat='44.31375798151' lon='23.83370780038'>
-    <tag k='direction' v='forward' />
-    <tag k='highway' v='give_way' />
-  </node>
-  <node id='-25522' action='modify' visible='true' lat='44.31375403743' lon='23.83370435529'>
-    <tag k='direction' v='forward' />
-    <tag k='highway' v='give_way' />
-  </node>
-  <node id='-25593' action='modify' visible='true' lat='44.31218175086' lon='23.83509624079' />
-  <node id='-25594' action='modify' visible='true' lat='44.31315950867' lon='23.83489337343'>
+  <node id='-25593' action='modify' visible='true' lat='44.31218175086' lon='23.835103729' />
+  <node id='-25594' action='modify' visible='true' lat='44.31315950867' lon='23.83490086164'>
     <tag k='highway' v='traffic_signals' />
   </node>
-  <node id='-25596' action='modify' visible='true' lat='44.31336950867' lon='23.83482957343' />
-  <node id='-25597' action='modify' visible='true' lat='44.31406490864' lon='23.83467897343' />
-  <node id='-25601' action='modify' visible='true' lat='44.31366243509' lon='23.83476613574' />
-  <node id='-25715' action='modify' visible='true' lat='44.3136050798' lon='23.83471416918'>
-    <tag k='highway' v='traffic_signals' />
-    <tag k='traffic_signals:direction' v='forward' />
-  </node>
-  <node id='-25716' action='modify' visible='true' lat='44.31406397975' lon='23.83460406918' />
+  <node id='-25597' action='modify' visible='true' lat='44.31406490864' lon='23.83468646164' />
+  <node id='-25601' action='modify' visible='true' lat='44.31366243509' lon='23.83477362395' />
+  <node id='-25716' action='modify' visible='true' lat='44.31406402541' lon='23.83460432446' />
   <node id='-25717' action='modify' visible='true' lat='44.31345547982' lon='23.83475586918'>
     <tag k='railway' v='tram_level_crossing' />
   </node>
@@ -36,7 +23,10 @@
   </node>
   <node id='-25721' action='modify' visible='true' lat='44.31304387987' lon='23.83486766918' />
   <node id='-25722' action='modify' visible='true' lat='44.31218465188' lon='23.83505538984' />
-  <node id='-26040' action='modify' visible='true' lat='44.31360527939' lon='23.8347129894' />
+  <node id='-26040' action='modify' visible='true' lat='44.31360517284' lon='23.83471432962'>
+    <tag k='highway' v='traffic_signals' />
+    <tag k='traffic_signals:direction' v='forward' />
+  </node>
   <node id='-26041' action='modify' visible='true' lat='44.31352877939' lon='23.8346988894' />
   <node id='-26042' action='modify' visible='true' lat='44.31346351717' lon='23.83468503549' />
   <node id='-26043' action='modify' visible='true' lat='44.31340928573' lon='23.83463267004' />
@@ -54,11 +44,7 @@
   <node id='-26056' action='modify' visible='true' lat='44.3135473293' lon='23.83354539791' />
   <node id='-26057' action='modify' visible='true' lat='44.3136055047' lon='23.83354126379' />
   <node id='-26058' action='modify' visible='true' lat='44.31371495319' lon='23.83357295867' />
-  <node id='-26059' action='modify' visible='true' lat='44.31376721231' lon='23.83361292178'>
-    <tag k='direction' v='forward' />
-    <tag k='highway' v='give_way' />
-  </node>
-  <node id='-26061' action='modify' visible='true' lat='44.31384214983' lon='23.83396294348' />
+  <node id='-26061' action='modify' visible='true' lat='44.31380026006' lon='23.83365762884' />
   <node id='-26282' action='modify' visible='true' lat='44.31391592849' lon='23.83296865351' />
   <node id='-26283' action='modify' visible='true' lat='44.31388242849' lon='23.83309745351' />
   <node id='-26284' action='modify' visible='true' lat='44.3138571285' lon='23.83315995351' />
@@ -79,49 +65,54 @@
     <tag k='highway' v='give_way' />
   </node>
   <node id='-26300' action='modify' visible='true' lat='44.31295982861' lon='23.83488695351' />
-  <node id='-26415' action='modify' visible='true' lat='44.31360846277' lon='23.83583018523' />
-  <node id='-26416' action='modify' visible='true' lat='44.3135719799' lon='23.83592251379' />
-  <node id='-26418' action='modify' visible='true' lat='44.31347337743' lon='23.83601484235' />
-  <node id='-26419' action='modify' visible='true' lat='44.31340238354' lon='23.8360093302' />
-  <node id='-26420' action='modify' visible='true' lat='44.31335111013' lon='23.83595972082' />
-  <node id='-26421' action='modify' visible='true' lat='44.31332744546' lon='23.83590873341' />
-  <node id='-26422' action='modify' visible='true' lat='44.3133077249' lon='23.83585223385' />
-  <node id='-26423' action='modify' visible='true' lat='44.31326138155' lon='23.83559316267' />
-  <node id='-26424' action='modify' visible='true' lat='44.31320221977' lon='23.83527483584' />
-  <node id='-26426' action='modify' visible='true' lat='44.31324954919' lon='23.83501438662' />
-  <node id='-26427' action='modify' visible='true' lat='44.31325152125' lon='23.83497993567'>
+  <node id='-26416' action='modify' visible='true' lat='44.3135734564' lon='23.83594027701' />
+  <node id='-26418' action='modify' visible='true' lat='44.31347485393' lon='23.83603260557' />
+  <node id='-26419' action='modify' visible='true' lat='44.31340386004' lon='23.83602709342' />
+  <node id='-26420' action='modify' visible='true' lat='44.31335258663' lon='23.83597748404' />
+  <node id='-26421' action='modify' visible='true' lat='44.31332892197' lon='23.83592649663' />
+  <node id='-26422' action='modify' visible='true' lat='44.31330920141' lon='23.83586999707' />
+  <node id='-26423' action='modify' visible='true' lat='44.31326285806' lon='23.83561092589' />
+  <node id='-26424' action='modify' visible='true' lat='44.31320369628' lon='23.83529259906' />
+  <node id='-26426' action='modify' visible='true' lat='44.3132510257' lon='23.83503214984' />
+  <node id='-26427' action='modify' visible='true' lat='44.31325786871' lon='23.83500110262'>
     <tag k='direction' v='forward' />
     <tag k='highway' v='give_way' />
   </node>
-  <node id='-26428' action='modify' visible='true' lat='44.31326532566' lon='23.8349413506' />
-  <node id='-26429' action='modify' visible='true' lat='44.31335899282' lon='23.83483266301' />
-  <node id='-26511' action='modify' visible='true' lat='44.3127858643' lon='23.83497123949' />
-  <node id='-26512' action='modify' visible='true' lat='44.31292656429' lon='23.83501823949' />
-  <node id='-26513' action='modify' visible='true' lat='44.31301290168' lon='23.83506537404' />
-  <node id='-26514' action='modify' visible='true' lat='44.313052343' lon='23.83510120303' />
-  <node id='-26516' action='modify' visible='true' lat='44.31318151313' lon='23.8353850789' />
-  <node id='-26517' action='modify' visible='true' lat='44.31330376427' lon='23.83595463949' />
-  <node id='-26518' action='modify' visible='true' lat='44.31336336427' lon='23.83635943949' />
-  <node id='-26519' action='modify' visible='true' lat='44.31338966427' lon='23.83650343949'>
+  <node id='-26428' action='modify' visible='true' lat='44.31328677306' lon='23.83495162561' />
+  <node id='-26429' action='modify' visible='true' lat='44.31336538213' lon='23.83483771542' />
+  <node id='-26511' action='modify' visible='true' lat='44.31279355133' lon='23.83497589835' />
+  <node id='-26512' action='modify' visible='true' lat='44.3129342513' lon='23.83502289835' />
+  <node id='-26513' action='modify' visible='true' lat='44.31302058868' lon='23.8350700329' />
+  <node id='-26514' action='modify' visible='true' lat='44.31306002999' lon='23.83510586189' />
+  <node id='-26516' action='modify' visible='true' lat='44.31318920011' lon='23.83538973776' />
+  <node id='-26517' action='modify' visible='true' lat='44.31331145123' lon='23.83595929835' />
+  <node id='-26518' action='modify' visible='true' lat='44.31337105122' lon='23.83636409835' />
+  <node id='-26519' action='modify' visible='true' lat='44.31339735122' lon='23.83650809835'>
     <tag k='direction' v='forward' />
     <tag k='highway' v='give_way' />
   </node>
-  <node id='-26521' action='modify' visible='true' lat='44.31341436427' lon='23.83662293949' />
-  <node id='-26522' action='modify' visible='true' lat='44.31345686427' lon='23.83685173949' />
-  <node id='-26539' action='modify' visible='true' lat='44.31218421598' lon='23.83513000273' />
-  <node id='-26542' action='modify' visible='true' lat='44.312427352' lon='23.83508795559' />
-  <node id='-26543' action='modify' visible='true' lat='44.312774693' lon='23.83501728181' />
+  <node id='-26521' action='modify' visible='true' lat='44.31342205122' lon='23.83662759835' />
+  <node id='-26539' action='modify' visible='true' lat='44.31217677242' lon='23.83512423766' />
+  <node id='-26542' action='modify' visible='true' lat='44.31241990847' lon='23.83508219052' />
   <node id='-26579' action='modify' visible='true' lat='44.31335850484' lon='23.8345775492' />
-  <node id='-26588' action='modify' visible='true' lat='44.31327962259' lon='23.83502885671' />
-  <node id='-26615' action='modify' visible='true' lat='44.31337477479' lon='23.83489036319' />
-  <node id='-26628' action='modify' visible='true' lat='44.31371593922' lon='23.83480492482' />
-  <node id='-26639' action='modify' visible='true' lat='44.31354437122' lon='23.83484075381' />
-  <node id='-26645' action='modify' visible='true' lat='44.3138924368' lon='23.83476909582' />
-  <node id='-26651' action='modify' visible='true' lat='44.31398413645' lon='23.83474980329' />
+  <node id='-26588' action='modify' visible='true' lat='44.31329423543' lon='23.83504383313' />
+  <node id='-26615' action='modify' visible='true' lat='44.31338938761' lon='23.83490533961' />
+  <node id='-26628' action='modify' visible='true' lat='44.31373055196' lon='23.83481990124' />
+  <node id='-26639' action='modify' visible='true' lat='44.313558984' lon='23.83485573023' />
+  <node id='-26645' action='modify' visible='true' lat='44.31390704949' lon='23.83478407224' />
+  <node id='-26651' action='modify' visible='true' lat='44.31399874912' lon='23.83476477971' />
   <node id='-26746' action='modify' visible='true' lat='44.31318644279' lon='23.83455412256' />
   <node id='-26896' action='modify' visible='true' lat='44.31266937222' lon='23.83489181464' />
   <node id='-26906' action='modify' visible='true' lat='44.31260871168' lon='23.83490275349' />
-  <node id='265886029' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='75' changeset='74147161' lat='44.3138096' lon='23.8339059' />
+  <node id='-27013' action='modify' visible='true' lat='44.3132809999' lon='23.83486028209' />
+  <node id='-27028' action='modify' visible='true' lat='44.31326968196' lon='23.83497761994' />
+  <node id='-27075' action='modify' visible='true' lat='44.31381885472' lon='23.83388479687' />
+  <node id='-27096' action='modify' visible='true' lat='44.3132869586' lon='23.83561881898' />
+  <node id='-27109' action='modify' visible='true' lat='44.31330887786' lon='23.8357386303' />
+  <node id='-27123' action='modify' visible='true' lat='44.31332202942' lon='23.83581078939' />
+  <node id='-27140' action='modify' visible='true' lat='44.31352222492' lon='23.83601501324' />
+  <node id='-27154' action='modify' visible='true' lat='44.31356996' lon='23.83588839445' />
+  <node id='265886029' action='modify' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='75' changeset='74147161' lat='44.31377331175' lon='23.83385688628' />
   <node id='307997245' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='32' changeset='85513526' lat='44.3136813' lon='23.8350348' />
   <node id='307997267' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='36' changeset='85513526' lat='44.3137425' lon='23.8353922' />
   <node id='309705211' action='delete' timestamp='2012-12-21T01:00:49Z' uid='868535' user='Babynahrung' visible='true' version='20' changeset='14349922' lat='44.3142746' lon='23.834912' />
@@ -150,16 +141,16 @@
   <node id='981881697' action='modify' timestamp='2015-05-18T19:08:26Z' uid='2112541' user='ted3sco' visible='true' version='8' changeset='31264343' lat='44.31238953699' lon='23.83495901493' />
   <node id='1276827469' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='105172064' lat='44.3138751' lon='23.8330343' />
   <node id='1909170565' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='105172064' lat='44.3134077' lon='23.8337722' />
-  <node id='1909170580' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31343780874' lon='23.83599839019' />
+  <node id='1909170580' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31345242154' lon='23.83601336661' />
   <node id='1909170743' action='delete' timestamp='2012-09-10T21:54:16Z' uid='567719' user='zaphod_beeblebrox' visible='true' version='1' changeset='13063078' lat='44.314345' lon='23.8353539' />
-  <node id='1909170794' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31305172571' lon='23.83513600981' />
+  <node id='1909170794' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31303662571' lon='23.83513600981' />
   <node id='1909170803' action='delete' timestamp='2012-09-10T21:54:17Z' uid='567719' user='zaphod_beeblebrox' visible='true' version='1' changeset='13063078' lat='44.3140648' lon='23.8359547' />
   <node id='1909170863' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='7' changeset='105172064' lat='44.3133345' lon='23.8344428' />
-  <node id='1909170869' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31323240884' lon='23.83533279019' />
-  <node id='1909170913' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31333620879' lon='23.83588139019' />
-  <node id='1909170921' action='modify' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='74147161' lat='44.31361480866' lon='23.83579069019' />
+  <node id='1909170869' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31324409912' lon='23.83537703869' />
+  <node id='1909170913' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31335082162' lon='23.83589636661' />
+  <node id='1909170921' action='modify' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='74147161' lat='44.31359581359' lon='23.83590240814' />
   <node id='1909171049' action='delete' timestamp='2012-09-10T21:54:20Z' uid='567719' user='zaphod_beeblebrox' visible='true' version='1' changeset='13063078' lat='44.3139996' lon='23.8358367' />
-  <node id='1909171123' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='7' changeset='105172064' lat='44.31407141931' lon='23.83472819384' />
+  <node id='1909171123' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='7' changeset='105172064' lat='44.31408603196' lon='23.83474317026' />
   <node id='1909171129' action='delete' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='6' changeset='72230738' lat='44.31328230881' lon='23.83503049019'>
     <tag k='direction' v='forward' />
     <tag k='highway' v='give_way' />
@@ -173,11 +164,11 @@
   <node id='1909171227' action='delete' timestamp='2015-06-09T20:21:22Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='31854987' lat='44.3138439' lon='23.835729' />
   <node id='1909171238' action='delete' timestamp='2012-09-10T21:54:25Z' uid='567719' user='zaphod_beeblebrox' visible='true' version='1' changeset='13063078' lat='44.3142529' lon='23.8357187' />
   <node id='1909171283' action='delete' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='105172064' lat='44.3143993' lon='23.8348945' />
-  <node id='1909171287' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31317262573' lon='23.83542830981' />
-  <node id='1909171312' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31344522577' lon='23.83689740981' />
-  <node id='1909171314' action='modify' timestamp='2015-06-09T20:21:23Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='31854987' lat='44.31291492569' lon='23.83506390981' />
+  <node id='1909171287' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31315411609' lon='23.83543035205' />
+  <node id='1909171312' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31345496764' lon='23.83678100222' />
+  <node id='1909171314' action='modify' timestamp='2015-06-09T20:21:23Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='31854987' lat='44.31289933856' lon='23.83505574086' />
   <node id='1909171321' action='delete' timestamp='2012-09-10T21:54:28Z' uid='567719' user='zaphod_beeblebrox' visible='true' version='1' changeset='13063078' lat='44.313823' lon='23.8361157' />
-  <node id='1909171334' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31335172575' lon='23.83640510981' />
+  <node id='1909171334' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31333321617' lon='23.83640715205' />
   <node id='2074708843' timestamp='2019-07-14T11:20:37Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230168' lat='44.2996266' lon='23.8320134' />
   <node id='2074708867' timestamp='2022-10-30T18:43:02Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='128259091' lat='44.2937134' lon='23.8445576' />
   <node id='2074708879' timestamp='2012-12-19T15:44:47Z' uid='868535' user='Babynahrung' visible='true' version='1' changeset='14332146' lat='44.297268' lon='23.8372765' />
@@ -206,11 +197,11 @@
   <node id='2074708925' timestamp='2019-07-14T11:20:37Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230168' lat='44.2993993' lon='23.832185' />
   <node id='2074708930' timestamp='2013-06-05T20:22:07Z' uid='1276617' user='costinmap' visible='true' version='2' changeset='16437149' lat='44.2934959' lon='23.844892' />
   <node id='2074708932' timestamp='2019-07-14T11:20:37Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230168' lat='44.2987366' lon='23.8342832' />
-  <node id='2074733651' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31332990879' lon='23.83585299019' />
+  <node id='2074733651' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31333965068' lon='23.83586796661' />
   <node id='2074733663' action='delete' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='6' changeset='72230738' lat='44.3121815' lon='23.8351565' />
-  <node id='2074733670' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31339490876' lon='23.83597879019' />
-  <node id='2074733672' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='72230738' lat='44.31277422566' lon='23.83501690981' />
-  <node id='2074733685' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='105172064' lat='44.31324150883' lon='23.83521329019'>
+  <node id='2074733670' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31340952158' lon='23.83599376661' />
+  <node id='2074733672' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='72230738' lat='44.31277114631' lon='23.83500879376' />
+  <node id='2074733685' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='105172064' lat='44.31325612168' lon='23.83522826661'>
     <tag k='crossing' v='marked' />
     <tag k='highway' v='crossing' />
   </node>
@@ -298,12 +289,12 @@
   <node id='2074901663' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='105172064' lat='44.3134624' lon='23.8346052' />
   <node id='2074911206' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.3127962' lon='23.8349142' />
   <node id='2074911209' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.3127998' lon='23.8349465' />
-  <node id='2077008772' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31311342572' lon='23.83524490981'>
+  <node id='2077008772' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='72230738' lat='44.31309491606' lon='23.83524695205'>
     <tag k='crossing' v='marked' />
     <tag k='highway' v='crossing' />
   </node>
-  <node id='2077008774' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.31336150878' lon='23.83593979019' />
-  <node id='2077008776' action='modify' timestamp='2015-06-09T20:21:23Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='31854987' lat='44.3130086257' lon='23.83510100981' />
+  <node id='2077008774' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='72230738' lat='44.3133761216' lon='23.83595476661' />
+  <node id='2077008776' action='modify' timestamp='2015-06-09T20:21:23Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='31854987' lat='44.31299449988' lon='23.83509624459' />
   <node id='2077016508' timestamp='2022-06-15T15:10:27Z' uid='2112541' user='ted3sco' visible='true' version='5' changeset='122423491' lat='44.3131874' lon='23.8347633'>
     <tag k='crossing' v='traffic_signals' />
     <tag k='highway' v='crossing' />
@@ -350,7 +341,7 @@
   <node id='2306683038' action='delete' timestamp='2015-05-26T12:46:53Z' uid='2112541' user='ted3sco' visible='true' version='8' changeset='31471255' lat='44.3114757' lon='23.8338958' />
   <node id='2306683051' action='delete' timestamp='2019-04-05T19:03:15Z' uid='2112541' user='ted3sco' visible='true' version='8' changeset='68934275' lat='44.3137976' lon='23.8271682' />
   <node id='2331656455' timestamp='2013-06-04T10:56:33Z' uid='1276617' user='costinmap' visible='true' version='1' changeset='16417647' lat='44.313583' lon='23.8335778' />
-  <node id='2331656458' timestamp='2015-06-09T20:21:21Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='31854987' lat='44.3137437' lon='23.8336462'>
+  <node id='2331656458' action='delete' timestamp='2015-06-09T20:21:21Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='31854987' lat='44.3137437' lon='23.8336462'>
     <tag k='direction' v='forward' />
     <tag k='highway' v='give_way' />
   </node>
@@ -484,9 +475,9 @@
   <node id='3584250226' timestamp='2015-06-09T20:21:18Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.3134299' lon='23.8335253' />
   <node id='3584250229' timestamp='2019-07-19T19:28:44Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72443960' lat='44.3137809' lon='23.83321' />
   <node id='3584250230' timestamp='2015-06-09T20:21:18Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.3137019' lon='23.8336065' />
-  <node id='3584250231' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31348190872' lon='23.83598599019' />
+  <node id='3584250231' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31352087616' lon='23.83598803243' />
   <node id='3584250233' timestamp='2019-02-19T18:26:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='67362855' lat='44.3135317' lon='23.8375166' />
-  <node id='3584250243' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31340272576' lon='23.83666860981' />
+  <node id='3584250243' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31341295473' lon='23.83681633172' />
   <node id='3584250245' action='delete' timestamp='2019-05-20T19:22:16Z' uid='9461087' user='birdlawyer' visible='true' version='3' changeset='70453539' lat='44.3129125' lon='23.8375162' />
   <node id='3584250246' action='delete' timestamp='2015-06-09T20:21:18Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.3129336' lon='23.8372685' />
   <node id='3584250247' action='delete' timestamp='2015-06-09T20:21:19Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.312926' lon='23.8371429' />
@@ -499,7 +490,7 @@
   <node id='3584250254' action='delete' timestamp='2015-06-09T20:21:19Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.3125855' lon='23.8360275' />
   <node id='3584250255' action='delete' timestamp='2015-06-09T20:21:19Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.312536' lon='23.8358375' />
   <node id='3584250256' action='delete' timestamp='2015-06-09T20:21:19Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='31854987' lat='44.312869' lon='23.8358475' />
-  <node id='3584250270' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31329212574' lon='23.83600030981' />
+  <node id='3584250270' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31327361614' lon='23.83600235205' />
   <node id='4030196048' action='delete' timestamp='2019-05-15T23:26:31Z' uid='9461087' user='birdlawyer' visible='true' version='2' changeset='70296511' lat='44.3120146' lon='23.8372319'>
     <tag k='direction' v='forward' />
     <tag k='highway' v='stop' />
@@ -781,8 +772,8 @@
   <node id='6448397014' action='delete' timestamp='2019-05-04T18:05:26Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='69885946' lat='44.3126551' lon='23.8362554' />
   <node id='6448397015' action='delete' timestamp='2019-05-04T18:05:26Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='69885946' lat='44.3130128' lon='23.8362768' />
   <node id='6448397036' action='delete' timestamp='2022-11-19T16:04:32Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='129129704' lat='44.3152567' lon='23.8344657' />
-  <node id='6470892249' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31329819263' lon='23.83497172943' />
-  <node id='6470892269' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31326880882' lon='23.83506569019' />
+  <node id='6470892249' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31331280547' lon='23.83498670585' />
+  <node id='6470892269' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='72230738' lat='44.31328342167' lon='23.83508066661' />
   <node id='6486242808' timestamp='2019-05-20T17:09:36Z' uid='9461087' user='birdlawyer' visible='true' version='1' changeset='70449405' lat='44.306825' lon='23.8337744' />
   <node id='6486242809' timestamp='2019-05-20T17:09:36Z' uid='9461087' user='birdlawyer' visible='true' version='1' changeset='70449405' lat='44.3068194' lon='23.8338177' />
   <node id='6486313026' timestamp='2019-05-20T17:47:08Z' uid='9461087' user='birdlawyer' visible='true' version='1' changeset='70450690' lat='44.3036601' lon='23.8329686' />
@@ -898,7 +889,7 @@
     <tag k='railway' v='tram_crossing' />
   </node>
   <node id='6775407154' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='74147161' lat='44.3137469' lon='23.8337676' />
-  <node id='6775407157' action='modify' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='74147161' lat='44.31356950868' lon='23.83589139019' />
+  <node id='6775407157' action='modify' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='74147161' lat='44.31358655691' lon='23.83574094529' />
   <node id='6775407158' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='85513526' lat='44.3135534' lon='23.8355679' />
   <node id='6775407159' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='85513526' lat='44.3134909' lon='23.835853' />
   <node id='6775407168' action='delete' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='74147161' lat='44.3147901' lon='23.8346017' />
@@ -1027,7 +1018,7 @@
     <tag k='crossing' v='marked' />
     <tag k='railway' v='tram_crossing' />
   </node>
-  <node id='7541991095' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='85513526' lat='44.3137707' lon='23.8342936' />
+  <node id='7541991095' action='modify' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='85513526' lat='44.31377995472' lon='23.83427249687' />
   <node id='7541991096' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='85513526' lat='44.3138861' lon='23.8343175' />
   <node id='7541991097' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='85513526' lat='44.3139512' lon='23.8343311' />
   <node id='7541991098' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='85513526' lat='44.3137051' lon='23.83428' />
@@ -1395,8 +1386,10 @@
   </node>
   <way id='-786' action='modify' visible='true'>
     <nd ref='-25593' />
+    <nd ref='-26511' />
     <nd ref='-25594' />
-    <nd ref='-25596' />
+    <nd ref='-27013' />
+    <nd ref='-26429' />
     <nd ref='-25601' />
     <nd ref='-25597' />
     <tag k='destination' v='Filiașil;Timișoara;Drobeta Târgu Severin;Târgu Jiu' />
@@ -1411,7 +1404,7 @@
   </way>
   <way id='-1310' action='modify' visible='true'>
     <nd ref='-25716' />
-    <nd ref='-25715' />
+    <nd ref='-26040' />
     <tag k='destination' v='Caracal;Alexandria;București' />
     <tag k='highway' v='primary' />
     <tag k='int_ref' v='E 70' />
@@ -1424,7 +1417,7 @@
     <tag k='surface_survey' v='2017DEC_' />
   </way>
   <way id='-1311' action='modify' visible='true'>
-    <nd ref='-25715' />
+    <nd ref='-26040' />
     <nd ref='-25717' />
     <nd ref='-25718' />
     <tag k='destination' v='Caracal;Alexandria;București' />
@@ -1473,7 +1466,6 @@
     <nd ref='-26056' />
     <nd ref='-26057' />
     <nd ref='-26058' />
-    <nd ref='-26059' />
     <nd ref='-26061' />
     <tag k='destination' v='Pitești;București' />
     <tag k='destination:int_ref' v='E 574' />
@@ -1514,8 +1506,9 @@
     <tag k='surface' v='asphalt' />
   </way>
   <way id='-1793' action='modify' visible='true'>
-    <nd ref='-26415' />
+    <nd ref='1909170921' />
     <nd ref='-26416' />
+    <nd ref='-27140' />
     <nd ref='-26418' />
     <nd ref='-26419' />
     <nd ref='-26420' />
@@ -1525,6 +1518,7 @@
     <nd ref='-26424' />
     <nd ref='-26426' />
     <nd ref='-26427' />
+    <nd ref='-27028' />
     <nd ref='-26428' />
     <nd ref='-26429' />
     <tag k='destination' v='Filiași;Timișoara;Drobeta Târgu Severin' />
@@ -1548,7 +1542,7 @@
     <nd ref='-26518' />
     <nd ref='-26519' />
     <nd ref='-26521' />
-    <nd ref='-26522' />
+    <nd ref='1909171312' />
     <tag k='destination' v='București;Pitești' />
     <tag k='highway' v='primary_link' />
     <tag k='int_ref' v='E 70' />
@@ -1563,7 +1557,7 @@
   <way id='-1846' action='modify' visible='true'>
     <nd ref='-26539' />
     <nd ref='-26542' />
-    <nd ref='-26543' />
+    <nd ref='2074733672' />
     <tag k='footway' v='sidewalk' />
     <tag k='highway' v='footway' />
   </way>
@@ -1605,8 +1599,8 @@
     <tag k='surface_survey' v='2022MAY_' />
     <tag k='turn:lanes' v='through|through|right' />
   </way>
-  <way id='28048835' timestamp='2022-08-26T16:32:06Z' uid='2112541' user='ted3sco' visible='true' version='29' changeset='125415025'>
-    <nd ref='265886029' />
+  <way id='28048835' action='modify' timestamp='2022-08-26T16:32:06Z' uid='2112541' user='ted3sco' visible='true' version='29' changeset='125415025'>
+    <nd ref='-27075' />
     <nd ref='7541991095' />
     <tag k='foot' v='yes' />
     <tag k='highway' v='primary' />
@@ -1687,14 +1681,17 @@
     <tag k='voltage' v='600' />
   </way>
   <way id='197189412' action='modify' timestamp='2020-10-05T10:12:47Z' uid='2112541' user='ted3sco' visible='true' version='14' changeset='91977017'>
-    <nd ref='1909170921' />
     <nd ref='6775407157' />
+    <nd ref='-27154' />
     <nd ref='3584250231' />
     <nd ref='1909170580' />
     <nd ref='2074733670' />
     <nd ref='2077008774' />
     <nd ref='1909170913' />
     <nd ref='2074733651' />
+    <nd ref='-27123' />
+    <nd ref='-27109' />
+    <nd ref='-27096' />
     <nd ref='1909170869' />
     <nd ref='2074733685' />
     <nd ref='6470892269' />
@@ -1720,7 +1717,6 @@
     <nd ref='3584250270' />
     <nd ref='1909171334' />
     <nd ref='3584250243' />
-    <nd ref='1909171312' />
     <tag k='footway' v='sidewalk' />
     <tag k='highway' v='footway' />
   </way>
@@ -1755,7 +1751,6 @@
     <nd ref='2331656455' />
     <nd ref='309707446' />
     <nd ref='3584250230' />
-    <nd ref='2331656458' />
     <nd ref='2074766665' />
     <nd ref='265886029' />
     <tag k='footway' v='sidewalk' />
