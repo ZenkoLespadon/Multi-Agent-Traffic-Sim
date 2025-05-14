@@ -1,23 +1,27 @@
+# main.py
 import streamlit as st
 import time
 
-import mapping.osm_map   as osm_map_module
-from agents.simulation  import Simulation
-from rendering.renderer import Renderer
+from mapping.map_loader   import MapLoader
+from mapping.map_renderer import MapRenderer
+from agents.simulation    import Simulation
+from rendering.renderer   import Renderer
 
 osm_file = "data/craiova_electroputere.osm"
 
 @st.cache_resource
-def load_map(path: str) -> osm_map_module.OSMMap:
-    return osm_map_module.OSMMap(path)
+def load_loader(path: str) -> MapLoader:
+    return MapLoader(path)
 
-osm_map  = load_map(osm_file)
-bg_bytes = osm_map.get_background()
+# charger et renderer la carte
+map_data     = load_loader(osm_file)
+map_renderer = MapRenderer(map_data)
+bg_bytes     = map_renderer.get_background()
 
-# Initialize Simulation and Renderer instances once
+# initialiser simulation et renderer Streamlit
 if "simulation" not in st.session_state:
     st.session_state.simulation = Simulation(
-        osm_map,
+        map_data,
         nb_car=500,
         speed_kmh=50
     )
@@ -25,7 +29,7 @@ if "simulation" not in st.session_state:
 
 if "renderer" not in st.session_state:
     st.session_state.renderer = Renderer(
-        osm_map,
+        map_renderer,
         vehicle_half_width=5,
         vehicle_half_length=8,
         vehicle_color="blue"
@@ -38,11 +42,10 @@ dt      = 0.1
 while True:
     t0 = time.perf_counter()
 
-    # advance & filter cars
-    st.session_state.cars = st.session_state.simulation.step_all(
-        dt
-    )
+    # avancer la simulation
+    st.session_state.cars = st.session_state.simulation.step_all(dt)
 
+    # dessiner et afficher
     frame = st.session_state.renderer.draw_vehicles(
         bg_bytes,
         st.session_state.cars
