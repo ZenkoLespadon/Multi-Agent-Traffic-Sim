@@ -15,7 +15,7 @@ osm_map  = load_map(osm_file)
 bg_bytes = osm_map.get_background()
 
 if "cars" not in st.session_state:
-    st.session_state.cars = init_cars(osm_map, nb_car=1000, speed_kmh=40)
+    st.session_state.cars = init_cars(osm_map, nb_car=50, speed_kmh=50)
 
 img_ph  = st.empty()
 time_ph = st.empty()
@@ -23,7 +23,8 @@ dt = 0.1
 
 while True:
     t0 = time.perf_counter()
-    step_all(st.session_state.cars, dt)
+    st.session_state.cars = step_all(st.session_state.cars, dt)
+
     frame = draw_vehicles(bg_bytes, st.session_state.cars, osm_map)
     img_ph.image(frame)
     elapsed_ms = (time.perf_counter() - t0) * 1000

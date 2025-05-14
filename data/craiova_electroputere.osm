@@ -21,7 +21,6 @@
   <node id='-25719' action='modify' visible='true' lat='44.31323277985' lon='23.83481636918'>
     <tag k='highway' v='traffic_signals' />
   </node>
-  <node id='-25721' action='modify' visible='true' lat='44.31304387987' lon='23.83486766918' />
   <node id='-25722' action='modify' visible='true' lat='44.31218465188' lon='23.83505538984' />
   <node id='-26040' action='modify' visible='true' lat='44.31360517284' lon='23.83471432962'>
     <tag k='highway' v='traffic_signals' />
@@ -1434,7 +1433,7 @@
   <way id='-1312' action='modify' visible='true'>
     <nd ref='-25718' />
     <nd ref='-25719' />
-    <nd ref='-25721' />
+    <nd ref='-26300' />
     <nd ref='-25722' />
     <tag k='highway' v='primary' />
     <tag k='int_ref' v='E 70' />
