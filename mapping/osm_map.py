@@ -30,12 +30,14 @@ class OSMMap:
             'unclassified','residential','service','living_street',
             'primary_link','secondary_link','tertiary_link'
         }
-        self.nodes = {}              # node_id -> (lat, lon, tags)
-        self.routes = []             # lists of node IDs to be merged
-        self.sidewalks = []          # lists of node IDs
-        self.crosswalks = []         # lists of (lat, lon)
-        self.signalized_crosswalks = []
-        self.traffic_signals = []    # list of (lat, lon)
+        self.nodes = {}                       # node_id -> (lat, lon, tags)
+        self.routes = []                      # lists of node IDs to be merged
+        self.sidewalks = []                   # lists of node IDs
+        self.crosswalks = []                  # lists of (lat, lon)
+        self.signalized_crosswalks = []       # lists of (lat, lon)
+        self.traffic_signals = []             # list of (lat, lon)
+        self.yield_signs = []                 # list of (lat, lon) for give_way
+        self._ways = []                       # temporary storage of (nds, tags) for adjacency
 
         self._parse_osm(osm_file)
         self._merge_routes()
@@ -60,8 +62,12 @@ class OSMMap:
                     self.signalized_crosswalks.append((lat, lon))
                 else:
                     self.crosswalks.append((lat, lon))
+
             if tags.get('highway') == 'traffic_signals':
                 self.traffic_signals.append((lat, lon))
+
+            if tags.get('highway') == 'give_way':
+                self.yield_signs.append((lat, lon))
 
         # Extract ways
         for way in root.findall('way'):
@@ -70,7 +76,7 @@ class OSMMap:
             h = tags.get('highway')
 
             if h in self.route_types:
-                # preliminary route segment
+                self._ways.append((nds, tags))
                 self.routes.append(nds)
 
             if tags.get('footway') == 'sidewalk':
@@ -120,30 +126,32 @@ class OSMMap:
         Cars can only follow the order of nodes in each merged route.
         """
         self.dir_adj = {}
-        for path in self.routes:
-            for u, v in zip(path, path[1:]):
+        for nds, tags in self._ways:
+            oneway = tags.get('oneway') in ('yes','true','1')
+            for u, v in zip(nds, nds[1:]):
                 if u in self.nodes and v in self.nodes:
                     self.dir_adj.setdefault(u, set()).add(v)
-        # ensure every node appears in dir_adj (even if no successors)
+                    if not oneway:
+                        self.dir_adj.setdefault(v, set()).add(u)
         for nid in self.nodes:
             self.dir_adj.setdefault(nid, set())
 
     def _build_background(self):
         """
-        Draw static layers (routes, sidewalks, crossings, signals)
+        Draw static layers (routes, sidewalks, crossings, signals, yields)
         with Matplotlib, then store PNG bytes, extents, and pixel dims.
         """
         fig, ax = plt.subplots(figsize=(12, 10), dpi=100)
-        ax.set_position([0, 0, 1, 1])  # full canvas
+        ax.set_position([0, 0, 1, 1])
 
-        # Routes in black
+        # 1) Routes in black
         route_segs = [
             [(self.nodes[n][1], self.nodes[n][0]) for n in path if n in self.nodes]
             for path in self.routes
         ]
         ax.add_collection(LineCollection(route_segs, colors='black', linewidths=1.5))
 
-        # Sidewalks in dashed purple
+        # 2) Sidewalks in dashed purple
         sw_segs = [
             [(self.nodes[n][1], self.nodes[n][0]) for n in nds if n in self.nodes]
             for nds in self.sidewalks if len(nds) >= 2
@@ -153,7 +161,7 @@ class OSMMap:
                                          linewidths=1.5,
                                          linestyles='dashed'))
 
-        # Crosswalk lines
+        # 3) Crosswalk lines
         for coords, color in ((self.crosswalks, 'deepskyblue'),
                               (self.signalized_crosswalks, 'limegreen')):
             segs = [
@@ -162,7 +170,7 @@ class OSMMap:
             ]
             ax.add_collection(LineCollection(segs, colors=color, linewidths=2))
 
-        # Crosswalk points (50% larger)
+        # 4) Crosswalk points (50% larger)
         pts1 = [(lon, lat) for item in self.crosswalks
                 if isinstance(item, tuple) for lat, lon in [item]]
         if pts1:
@@ -175,11 +183,21 @@ class OSMMap:
             xs, ys = zip(*pts2)
             ax.scatter(xs, ys, s=30, color='limegreen', zorder=5)
 
-        # Traffic signals as red circles (+100%)
+        # 5) Traffic signals as red circles (+100% size)
         ts = [(lon, lat) for lat, lon in self.traffic_signals]
         if ts:
             xs, ys = zip(*ts)
             ax.scatter(xs, ys, s=80, color='red', marker='o', zorder=10)
+
+        # 6) Yield signs as red triangles
+        ys_x = [(lon, lat) for lat, lon in self.yield_signs]
+        if ys_x:
+            xs, ys2 = zip(*ys_x)
+            ax.scatter(xs, ys2,
+                       s=60,
+                       marker='^',
+                       color='red',
+                       zorder=12)
 
         ax.axis('off')
         fig.canvas.draw()
