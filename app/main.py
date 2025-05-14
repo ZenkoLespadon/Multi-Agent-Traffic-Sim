@@ -3,7 +3,7 @@ import time
 
 from agents.simulation import init_cars, step_all
 from mapping.osm_map   import OSMMap
-from mapping.renderer import draw_vehicles
+from rendering.renderer import draw_vehicles
 
 osm_file = "data/craiova_electroputere.osm"
 
@@ -15,7 +15,7 @@ osm_map  = load_map(osm_file)
 bg_bytes = osm_map.get_background()
 
 if "cars" not in st.session_state:
-    st.session_state.cars = init_cars(osm_map, num=50, speed_kmh=40)
+    st.session_state.cars = init_cars(osm_map, nb_car=1000, speed_kmh=40)
 
 img_ph  = st.empty()
 time_ph = st.empty()

@@ -1,27 +1,15 @@
 import numpy as np
-from agents.car import Car
 
-def init_cars(osm_map, num: int = 50, speed_kmh: float = 50) -> list[Car]:
-    """
-    Initialize a list of Car instances on valid routes,
-    each with a random starting position.
-    """
-    valid_routes = [
-        r for r in osm_map.routes
-        if sum(1 for n in r if n in osm_map.nodes) >= 2
-    ]
-    cars = []
-    for i in range(num):
-        route = valid_routes[i % len(valid_routes)]
-        car = Car(route, osm_map.nodes, speed_kmh)
-        # assign a random start position in meters
-        car.position_m = np.random.random() * car.total_m
-        cars.append(car)
+from agents.car_agent import Car
+
+
+def init_cars(osm_map, nb_car, speed_kmh):
+    cars = [Car(osm_map, speed_kmh=speed_kmh) for _ in range(nb_car)]
     return cars
 
 def step_all(cars: list[Car], dt: float):
     """
-    Advance all cars by dt seconds.
+    Advance all cars by dt seconds, using their speed_m_s.
     """
     for car in cars:
         car.step(dt)
