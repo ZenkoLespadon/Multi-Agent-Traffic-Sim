@@ -1,6 +1,9 @@
 import xml.etree.ElementTree as ET
 import math
 
+import networkx as nx
+
+
 class MapLoader:
     """
     Parse an OSM file: nodes, ways, merge routes, build directed adjacency,
@@ -24,6 +27,7 @@ class MapLoader:
         self._parse_osm(osm_file)
         self._merge_routes()
         self._build_directed_adjacency()
+        self._build_sidewalk_graph()
 
     @staticmethod
     def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -106,3 +110,15 @@ class MapLoader:
                     self.dir_adj.setdefault(u, set()).add(v)
         for nid in self.nodes:
             self.dir_adj.setdefault(nid, set())
+
+
+    def _build_sidewalk_graph(self):
+        G = nx.Graph()
+        for seq in self.sidewalks:
+            for u, v in zip(seq, seq[1:]):
+                if u in self.nodes and v in self.nodes:
+                    lat1, lon1 = self.nodes[u][:2]
+                    lat2, lon2 = self.nodes[v][:2]
+                    length = self.haversine(lat1, lon1, lat2, lon2)
+                    G.add_edge(u, v, weight=length)
+        self.sidewalk_graph = G
