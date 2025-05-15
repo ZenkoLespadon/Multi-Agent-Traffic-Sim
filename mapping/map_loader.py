@@ -111,14 +111,66 @@ class MapLoader:
         for nid in self.nodes:
             self.dir_adj.setdefault(nid, set())
 
-
     def _build_sidewalk_graph(self):
+        import networkx as nx
         G = nx.Graph()
+
+        # — existing sidewalk segments —
         for seq in self.sidewalks:
-            for u, v in zip(seq, seq[1:]):
-                if u in self.nodes and v in self.nodes:
-                    lat1, lon1 = self.nodes[u][:2]
-                    lat2, lon2 = self.nodes[v][:2]
-                    length = self.haversine(lat1, lon1, lat2, lon2)
-                    G.add_edge(u, v, weight=length)
+            u_v_pairs = zip(seq, seq[1:])
+            for u, v in u_v_pairs:
+                if u not in self.nodes or v not in self.nodes:
+                    continue
+                lat1, lon1 = self.nodes[u][:2]
+                lat2, lon2 = self.nodes[v][:2]
+                length = self.haversine(lat1, lon1, lat2, lon2)
+                G.add_edge(u, v, weight=length)
+
+        # — uncontrolled crosswalks (blue) —
+        for seg in self.crosswalks:
+            # ne garder que les listes de points d'au moins 2 éléments
+            if not (isinstance(seg, list) and len(seg) >= 2):
+                continue
+            first_pt, last_pt = seg[0], seg[-1]
+            # chaque point doit être (lat, lon)
+            if not (isinstance(first_pt, (list, tuple)) and isinstance(last_pt, (list, tuple))):
+                continue
+
+            lat1, lon1 = first_pt
+            lat2, lon2 = last_pt
+            u = self._find_nearest_node(lat1, lon1)
+            v = self._find_nearest_node(lat2, lon2)
+            if u not in self.nodes or v not in self.nodes:
+                continue
+
+            length = self.haversine(lat1, lon1, lat2, lon2)
+            G.add_edge(u, v, weight=length)
+
+        # — signalized crosswalks (green) —
+        for seg in self.signalized_crosswalks:
+            if not (isinstance(seg, list) and len(seg) >= 2):
+                continue
+            first_pt, last_pt = seg[0], seg[-1]
+            if not (isinstance(first_pt, (list, tuple)) and isinstance(last_pt, (list, tuple))):
+                continue
+
+            lat1, lon1 = first_pt
+            lat2, lon2 = last_pt
+            u = self._find_nearest_node(lat1, lon1)
+            v = self._find_nearest_node(lat2, lon2)
+            if u not in self.nodes or v not in self.nodes:
+                continue
+
+            length = self.haversine(lat1, lon1, lat2, lon2)
+            G.add_edge(u, v, weight=length)
+
         self.sidewalk_graph = G
+
+    def _find_nearest_node(self, lat, lon):
+        """Return the node ID whose (lat, lon) is closest to the given point."""
+        closest_id, min_dist = None, float('inf')
+        for node_id, (nlat, nlon, *_) in self.nodes.items():
+            d = self.haversine(lat, lon, nlat, nlon)
+            if d < min_dist:
+                closest_id, min_dist = node_id, d
+        return closest_id
