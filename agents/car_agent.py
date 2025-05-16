@@ -1,70 +1,94 @@
-# car_agent.py
 import random
+import math
+from typing import Tuple
+
 from agents.agent import Agent
 
+
 class Car(Agent):
-    """Vehicle walking along directed edges. Bans any turn whose heading forms an angle >= 90° with incoming."""
+    """Vehicle moving along directed edges with respawn at start of routes."""
     def __init__(self, osm_map, speed_kmh: float = 50):
-        self.map       = osm_map
-        self.speed_m_s = speed_kmh * 1000 / 3600
-        self.pos_m     = 0.0
-        self.alive     = True
+        super().__init__()
+        self.osm_map = osm_map
+        self.speed_m_s = speed_kmh * 1000 / 3600.0
+        self.pos_m = 0.0
+        self.alive = True
 
-        valid_us = [u for u, succ in self.map.dir_adj.items() if succ]
+        # initial random segment
+        valid_us = [u for u, succ in self.osm_map.dir_adj.items() if succ]
         if not valid_us:
-            raise ValueError("No directed edges available")
+            raise ValueError("No directed edges available in osm_map.dir_adj")
         self.u = random.choice(valid_us)
-        self.v = random.choice(list(self.map.dir_adj[self.u]))
-        self._update_seg_length()
+        self.v = random.choice([w for w in self.osm_map.dir_adj[self.u] if w != self.u])
+        self.seg_length = self._edge_length(self.u, self.v)
 
-    def _update_seg_length(self):
-        lat_u, lon_u, _ = self.map.nodes[self.u]
-        lat_v, lon_v, _ = self.map.nodes[self.v]
-        self.seg_length = self.map.haversine(lat_u, lon_u, lat_v, lon_v)
+        # routes for respawn logic
+        self.available_routes = getattr(self.osm_map, 'routes', [])
+        if not self.available_routes:
+            raise ValueError("osm_map must define .routes for respawn logic")
+        self._choose_new_route()
 
-    def step(self, dt: float):
-        if not self.alive:
-            return
+    def _edge_length(self, u, v) -> float:
+        """Calcule la distance en mètres entre deux nœuds via la formule de Haversine."""
+        lat1, lon1 = self.osm_map.nodes[u][:2]
+        lat2, lon2 = self.osm_map.nodes[v][:2]
+        phi1, phi2 = math.radians(lat1), math.radians(lat2)
+        d_phi = math.radians(lat2 - lat1)
+        d_lambda = math.radians(lon2 - lon1)
+        a = math.sin(d_phi/2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda/2)**2
+        return 6371000 * 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
 
+    def _choose_new_route(self) -> None:
+        """Sélectionne aléatoirement une route et positionne la voiture au début."""
+        route = random.choice(self.available_routes)
+        if len(route) < 2:
+            raise ValueError("Each route must contain at least two node IDs")
+        self.route = route
+        self.u, self.v = route[0], route[1]
+        self.seg_length = self._edge_length(self.u, self.v)
+        self.pos_m = 0.0
+        self.alive = True
+
+    def respawn(self) -> None:
+        """Réinitialise la voiture au début d'une nouvelle route."""
+        self._choose_new_route()
+
+    def step(self, dt: float) -> None:
+        """Avance la voiture de dt secondes, respawn si aucun successeur valide."""
         rem = self.pos_m + self.speed_m_s * dt
-        lat_u, lon_u, _ = self.map.nodes[self.u]
-        lat_v, lon_v, _ = self.map.nodes[self.v]
-        in_dx = lat_v - lat_u
-        in_dy = lon_v - lon_u
-
         while rem >= self.seg_length:
             rem -= self.seg_length
-            succ = self.map.dir_adj.get(self.v, set()) - {self.u}
-            filt = []
-            for w in succ:
-                lat_w, lon_w, _ = self.map.nodes[w]
-                out_dx = lat_w - lat_v
-                out_dy = lon_w - lon_v
-                if (in_dx * out_dx + in_dy * out_dy) > 0:
-                    filt.append(w)
-            if not filt:
-                self.alive = False
+            successors = [w for w in self.osm_map.dir_adj[self.v] if w != self.u]
+            vec_old = (
+                self.osm_map.nodes[self.v][0] - self.osm_map.nodes[self.u][0],
+                self.osm_map.nodes[self.v][1] - self.osm_map.nodes[self.u][1]
+            )
+            filtered = []
+            for w in successors:
+                vec_new = (
+                    self.osm_map.nodes[w][0] - self.osm_map.nodes[self.v][0],
+                    self.osm_map.nodes[w][1] - self.osm_map.nodes[self.v][1]
+                )
+                if vec_old[0]*vec_new[0] + vec_old[1]*vec_new[1] > 0:
+                    filtered.append(w)
+            if not filtered:
+                self.respawn()
                 return
-
-            self.u, self.v = self.v, random.choice(filt)
-            lat_u, lon_u = lat_v, lon_v
-            lat_v, lon_v, _ = self.map.nodes[self.v]
-            in_dx = lat_v - lat_u
-            in_dy = lon_v - lon_u
-            self._update_seg_length()
-
+            self.u, self.v = self.v, random.choice(filtered)
+            self.seg_length = self._edge_length(self.u, self.v)
         self.pos_m = rem
 
-    def get_pos(self) -> tuple[float, float]:
+    def get_pos(self) -> Tuple[float, float]:
+        """Interpole lat/lon pour la position courante."""
         if self.seg_length <= 0:
-            return self.map.nodes[self.u][:2]
-        t = self.pos_m / self.seg_length
-        lat1, lon1, _ = self.map.nodes[self.u]
-        lat2, lon2, _ = self.map.nodes[self.v]
-        return ((1-t)*lat1 + t*lat2,
-                (1-t)*lon1 + t*lon2)
+            return tuple(self.osm_map.nodes[self.u][:2])
+        frac = self.pos_m / self.seg_length
+        lat_u, lon_u = self.osm_map.nodes[self.u][:2]
+        lat_v, lon_v = self.osm_map.nodes[self.v][:2]
+        return (lat_u + frac*(lat_v - lat_u), lon_u + frac*(lon_v - lon_u))
 
-    def get_heading_vector(self, delta_m: float = None) -> tuple[float, float]:
-        lat1, lon1, _ = self.map.nodes[self.u]
-        lat2, lon2, _ = self.map.nodes[self.v]
-        return (lat2 - lat1, lon2 - lon1)
+    def get_heading_vector(self) -> Tuple[float, float]:
+        """Renvoie le vecteur directeur du segment actuel."""
+        lat_u, lon_u = self.osm_map.nodes[self.u][:2]
+        lat_v, lon_v = self.osm_map.nodes[self.v][:2]
+        return (lat_v - lat_u, lon_v - lon_u)
