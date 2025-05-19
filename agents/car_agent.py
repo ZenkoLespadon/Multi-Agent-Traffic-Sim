@@ -39,15 +39,22 @@ class Car(Agent):
         return 6371000 * 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
 
     def _choose_new_route(self) -> None:
-        """Sélectionne aléatoirement une route et positionne la voiture au début."""
-        route = random.choice(self.available_routes)
+        """Pick a random route starting at a true route-start node."""
+        # ne garder que les routes dont le premier nœud a in-degree == 0
+        valid = [r for r in self.available_routes
+                 if r and r[0] in getattr(self.osm_map, 'route_starts', ())]
+        # si aucune, revenir à l’ensemble complet
+        choices = valid or self.available_routes
+
+        route = random.choice(choices)
         if len(route) < 2:
-            raise ValueError("Each route must contain at least two node IDs")
-        self.route = route
-        self.u, self.v = route[0], route[1]
+            raise ValueError("Chaque route doit contenir au moins deux nœuds")
+        self.route      = route
+        self.u, self.v  = route[0], route[1]
         self.seg_length = self._edge_length(self.u, self.v)
-        self.pos_m = 0.0
-        self.alive = True
+        self.pos_m      = 0.0
+        self.alive      = True
+
 
     def respawn(self) -> None:
         """Réinitialise la voiture au début d'une nouvelle route."""

@@ -111,6 +111,16 @@ class MapLoader:
         for nid in self.nodes:
             self.dir_adj.setdefault(nid, set())
 
+        # construire in_adj pour connaître l'in-degree
+        self.in_adj = {nid: set() for nid in self.nodes}
+        for u, vs in self.dir_adj.items():
+            for v in vs:
+                self.in_adj[v].add(u)
+
+        # liste des nœuds « démarrant » une route
+        self.route_starts = {nid for nid, preds in self.in_adj.items() if not preds}
+
+
     def _build_sidewalk_graph(self):
         import networkx as nx
         G = nx.Graph()
