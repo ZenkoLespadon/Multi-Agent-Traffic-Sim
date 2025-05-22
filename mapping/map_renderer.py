@@ -1,14 +1,13 @@
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 import io
-from mapping.map_loader import MapLoader
 
 class MapRenderer:
     """
     Build a static map background from MapLoader, compute scale,
     and provide coordinate conversions.
     """
-    def __init__(self, data: MapLoader, figsize=(12,10), dpi=100):
+    def __init__(self, data, figsize=(12,10), dpi=100):
         self.data = data
         self.figsize = figsize
         self.dpi = dpi

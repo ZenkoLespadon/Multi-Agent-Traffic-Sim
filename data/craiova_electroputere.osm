@@ -79,18 +79,18 @@
   </node>
   <node id='-26428' action='modify' visible='true' lat='44.31328677306' lon='23.83495162561' />
   <node id='-26429' action='modify' visible='true' lat='44.31336538213' lon='23.83483771542' />
-  <node id='-26511' action='modify' visible='true' lat='44.31279355133' lon='23.83497589835' />
-  <node id='-26512' action='modify' visible='true' lat='44.3129342513' lon='23.83502289835' />
-  <node id='-26513' action='modify' visible='true' lat='44.31302058868' lon='23.8350700329' />
-  <node id='-26514' action='modify' visible='true' lat='44.31306002999' lon='23.83510586189' />
-  <node id='-26516' action='modify' visible='true' lat='44.31318920011' lon='23.83538973776' />
-  <node id='-26517' action='modify' visible='true' lat='44.31331145123' lon='23.83595929835' />
-  <node id='-26518' action='modify' visible='true' lat='44.31337105122' lon='23.83636409835' />
-  <node id='-26519' action='modify' visible='true' lat='44.31339735122' lon='23.83650809835'>
+  <node id='-26511' action='modify' visible='true' lat='44.31279024925' lon='23.83497873824' />
+  <node id='-26512' action='modify' visible='true' lat='44.31293094923' lon='23.83502573824' />
+  <node id='-26513' action='modify' visible='true' lat='44.31301728662' lon='23.83507287279' />
+  <node id='-26514' action='modify' visible='true' lat='44.31305672793' lon='23.83510870178' />
+  <node id='-26516' action='modify' visible='true' lat='44.31318589805' lon='23.83539257765' />
+  <node id='-26517' action='modify' visible='true' lat='44.31330814918' lon='23.83596213824' />
+  <node id='-26518' action='modify' visible='true' lat='44.31336774918' lon='23.83636693824' />
+  <node id='-26519' action='modify' visible='true' lat='44.31339404918' lon='23.83651093824'>
     <tag k='direction' v='forward' />
     <tag k='highway' v='give_way' />
   </node>
-  <node id='-26521' action='modify' visible='true' lat='44.31342205122' lon='23.83662759835' />
+  <node id='-26521' action='modify' visible='true' lat='44.31344846755' lon='23.83678201751' />
   <node id='-26539' action='modify' visible='true' lat='44.31217677242' lon='23.83512423766' />
   <node id='-26542' action='modify' visible='true' lat='44.31241990847' lon='23.83508219052' />
   <node id='-26579' action='modify' visible='true' lat='44.31335850484' lon='23.8345775492' />
@@ -1498,7 +1498,6 @@
     <nd ref='-26518' />
     <nd ref='-26519' />
     <nd ref='-26521' />
-    <nd ref='1909171312' />
     <tag k='destination' v='București;Pitești' />
     <tag k='highway' v='primary_link' />
     <tag k='int_ref' v='E 70' />

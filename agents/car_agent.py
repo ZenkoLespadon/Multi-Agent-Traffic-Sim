@@ -1,101 +1,81 @@
 import random
-import math
-from typing import Tuple
 
-from agents.agent import Agent
+from mesa import Agent
 
 
-class Car(Agent):
-    """Vehicle moving along directed edges with respawn at start of routes."""
-    def __init__(self, osm_map, speed_kmh: float = 50):
-        super().__init__()
-        self.osm_map = osm_map
-        self.speed_m_s = speed_kmh * 1000 / 3600.0
-        self.pos_m = 0.0
+class CarAgent(Agent):
+    """Agent voiture sur le graphe routier"""
+    def __init__(self, model, speed_kmh=50):
+        super().__init__(model)
+        self.osm_map = model.osm_map
+        self.speed_m_s = speed_kmh * 1000/3600
+        start = random.choice(list(self.osm_map.road_graph.nodes))
+        succ = list(self.osm_map.road_graph.successors(start))
+        if not succ:
+            self.alive = False
+            return
+        end = random.choice(succ)
+        self.current_edge = (start, end)
+        length = self.osm_map.road_graph[start][end]['weight']
+        self.dist_on_edge = random.random() * length
         self.alive = True
+        self._update_position()
 
-        # initial random segment
-        valid_us = [u for u, succ in self.osm_map.dir_adj.items() if succ]
-        if not valid_us:
-            raise ValueError("No directed edges available in osm_map.dir_adj")
-        self.u = random.choice(valid_us)
-        self.v = random.choice([w for w in self.osm_map.dir_adj[self.u] if w != self.u])
-        self.seg_length = self._edge_length(self.u, self.v)
+    def _respawn(self):
+        """
+        Respawn the car only at a source node (in_degree==0) of the directed road graph.
+        """
+        G = self.osm_map.road_graph
 
-        # routes for respawn logic
-        self.available_routes = getattr(self.osm_map, 'routes', [])
-        if not self.available_routes:
-            raise ValueError("osm_map must define .routes for respawn logic")
-        self._choose_new_route()
+        # 1. Find all source nodes (no incoming edges) that actually have outgoing edges
+        sources = [
+            node for node in G.nodes
+            if G.in_degree(node) == 0 and G.out_degree(node) > 0
+        ]
+        if not sources:
+            # nowhere valid to spawn
+            self.alive = False
+            return
 
-    def _edge_length(self, u, v) -> float:
-        """Calcule la distance en mètres entre deux nœuds via la formule de Haversine."""
+        # 2. Pick a random source and one of its successors
+        start = random.choice(sources)
+        succ = list(G.successors(start))
+        end = random.choice(succ)
+
+        # 3. Place car exactly at the very start of that edge
+        self.current_edge = (start, end)
+        self.dist_on_edge = 0.0
+        self.alive = True
+        self._update_position()
+
+    def _update_position(self):
+        u, v = self.current_edge
+        length = self.osm_map.road_graph[u][v]['weight']
+        frac = self.dist_on_edge / length
         lat1, lon1 = self.osm_map.nodes[u][:2]
         lat2, lon2 = self.osm_map.nodes[v][:2]
-        phi1, phi2 = math.radians(lat1), math.radians(lat2)
-        d_phi = math.radians(lat2 - lat1)
-        d_lambda = math.radians(lon2 - lon1)
-        a = math.sin(d_phi/2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda/2)**2
-        return 6371000 * 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
+        self.lat = lat1 + (lat2 - lat1) * frac
+        self.lon = lon1 + (lon2 - lon1) * frac
 
-    def _choose_new_route(self) -> None:
-        """Pick a random route starting at a true route-start node."""
-        # ne garder que les routes dont le premier nœud a in-degree == 0
-        valid = [r for r in self.available_routes
-                 if r and r[0] in getattr(self.osm_map, 'route_starts', ())]
-        # si aucune, revenir à l’ensemble complet
-        choices = valid or self.available_routes
-
-        route = random.choice(choices)
-        if len(route) < 2:
-            raise ValueError("Chaque route doit contenir au moins deux nœuds")
-        self.route      = route
-        self.u, self.v  = route[0], route[1]
-        self.seg_length = self._edge_length(self.u, self.v)
-        self.pos_m      = 0.0
-        self.alive      = True
-
-
-    def respawn(self) -> None:
-        """Réinitialise la voiture au début d'une nouvelle route."""
-        self._choose_new_route()
-
-    def step(self, dt: float) -> None:
-        """Avance la voiture de dt secondes, respawn si aucun successeur valide."""
-        rem = self.pos_m + self.speed_m_s * dt
-        while rem >= self.seg_length:
-            rem -= self.seg_length
-            successors = [w for w in self.osm_map.dir_adj[self.v] if w != self.u]
-            vec_old = (
-                self.osm_map.nodes[self.v][0] - self.osm_map.nodes[self.u][0],
-                self.osm_map.nodes[self.v][1] - self.osm_map.nodes[self.u][1]
-            )
-            filtered = []
-            for w in successors:
-                vec_new = (
-                    self.osm_map.nodes[w][0] - self.osm_map.nodes[self.v][0],
-                    self.osm_map.nodes[w][1] - self.osm_map.nodes[self.v][1]
-                )
-                if vec_old[0]*vec_new[0] + vec_old[1]*vec_new[1] > 0:
-                    filtered.append(w)
-            if not filtered:
-                self.respawn()
-                return
-            self.u, self.v = self.v, random.choice(filtered)
-            self.seg_length = self._edge_length(self.u, self.v)
-        self.pos_m = rem
-
-    def get_pos(self) -> Tuple[float, float]:
-        """Interpole lat/lon pour la position courante."""
-        if self.seg_length <= 0:
-            return tuple(self.osm_map.nodes[self.u][:2])
-        frac = self.pos_m / self.seg_length
-        lat_u, lon_u = self.osm_map.nodes[self.u][:2]
-        lat_v, lon_v = self.osm_map.nodes[self.v][:2]
-        return (lat_u + frac*(lat_v - lat_u), lon_u + frac*(lon_v - lon_u))
-
-    def get_heading_vector(self) -> Tuple[float, float]:
-        """Renvoie le vecteur directeur du segment actuel."""
-        lat_u, lon_u = self.osm_map.nodes[self.u][:2]
-        lat_v, lon_v = self.osm_map.nodes[self.v][:2]
-        return (lat_v - lat_u, lon_v - lon_u)
+    def step(self):
+        if not getattr(self, 'alive', False):
+            return
+        remain = self.speed_m_s * self.model.dt
+        G = self.osm_map.road_graph
+        while remain > 0:
+            u, v = self.current_edge
+            edge_len = G[u][v]['weight']
+            left = edge_len - self.dist_on_edge
+            if remain < left:
+                self.dist_on_edge += remain
+                remain = 0
+            else:
+                remain -= left
+                succ = list(G.successors(v))
+                if not succ:
+                    self._respawn()
+                    continue
+                w = random.choice(succ)
+                self.current_edge = (v, w)
+                self.dist_on_edge = 0.0
+            self._update_position()

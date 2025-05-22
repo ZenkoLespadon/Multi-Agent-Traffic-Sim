@@ -1,40 +1,40 @@
 # rendering/renderer.py
+
 import io
-from PIL import Image, ImageDraw  # Import Image and ImageDraw
-from rendering.car_view import CarView
+from PIL import Image, ImageDraw
 from rendering.pedestrian_view import PedestrianView
+from rendering.car_view import CarView
 
 class Renderer:
-    """Draws the full simulation frame: background + all vehicles and pedestrians."""
-    def __init__(
-        self,
-        osm_map,
-        vehicle_half_width: int = 5,
-        vehicle_half_length: int = 8,
-        vehicle_color: str = "blue",
-        pedestrian_color: str = "#FFA500"
-    ):
-        self.osm_map = osm_map
-        self.car_view = CarView(
-            osm_map,
-            half_width=vehicle_half_width,
-            half_length=vehicle_half_length,
-            color=vehicle_color
-        )
+    """
+    Renders simulation frames by overlaying pedestrian and vehicle views on the map background.
+    """
+
+    def __init__(self, map_renderer,
+                 pedestrian_color: str = "#FFA500", pedestrian_radius: int = 4,
+                 vehicle_color: str = "blue", vehicle_width_m: float = 4.2,
+                 vehicle_length_m: float = 1.8):
+        self.map_renderer = map_renderer
         self.pedestrian_view = PedestrianView(
-            osm_map,
+            map_renderer, color=pedestrian_color, radius=pedestrian_radius
+        )
+        self.vehicle_view = CarView(
+            map_renderer, color=vehicle_color,
+            width_m=vehicle_width_m, length_m=vehicle_length_m
         )
 
-    def draw_vehicles_and_pedestrians(self, bg_bytes: bytes, cars: list, pedestrians: list) -> bytes:
-        """Overlay all cars and pedestrians onto the background PNG and return new PNG bytes."""
-        img = Image.open(io.BytesIO(bg_bytes))  # Use Image from PIL
+    def draw(self, background_bytes: bytes, pedestrians: list, cars: list) -> bytes:
+        """
+        Draw all agents on the background and return new PNG bytes.
+        """
+        img = Image.open(io.BytesIO(background_bytes))
         draw = ImageDraw.Draw(img)
 
-        for car in cars:
-            self.car_view.draw(draw, car)
+        for p in pedestrians:
+            self.pedestrian_view.draw(draw, p)
 
-        for pedestrian in pedestrians:
-            self.pedestrian_view.draw(draw, pedestrian)
+        for c in cars:
+            self.vehicle_view.draw(draw, c)
 
         buf = io.BytesIO()
         img.save(buf, format="PNG")

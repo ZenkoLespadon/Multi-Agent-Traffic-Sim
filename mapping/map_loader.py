@@ -1,8 +1,6 @@
 import xml.etree.ElementTree as ET
 import math
-
 import networkx as nx
-
 
 class MapLoader:
     """
@@ -28,6 +26,7 @@ class MapLoader:
         self._merge_routes()
         self._build_directed_adjacency()
         self._build_sidewalk_graph()
+        self._build_road_graph()
 
     @staticmethod
     def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -61,7 +60,7 @@ class MapLoader:
             if tags.get('highway') == 'traffic_signals':
                 self.traffic_signals.append((lat, lon))
 
-            # give-way signs (cédez-le-passage)
+            # give-way signs (cÃ©dez-le-passage)
             if tags.get('traffic_sign') == 'give_way' or tags.get('highway') == 'give_way':
                 self.yield_signs.append((lat, lon))
 
@@ -125,10 +124,9 @@ class MapLoader:
         import networkx as nx
         G = nx.Graph()
 
-        # — existing sidewalk segments —
+        # sidewalks
         for seq in self.sidewalks:
-            u_v_pairs = zip(seq, seq[1:])
-            for u, v in u_v_pairs:
+            for u, v in zip(seq, seq[1:]):
                 if u not in self.nodes or v not in self.nodes:
                     continue
                 lat1, lon1 = self.nodes[u][:2]
@@ -136,51 +134,42 @@ class MapLoader:
                 length = self.haversine(lat1, lon1, lat2, lon2)
                 G.add_edge(u, v, weight=length)
 
-        # — uncontrolled crosswalks (blue) —
-        for seg in self.crosswalks:
-            # ne garder que les listes de points d'au moins 2 éléments
-            if not (isinstance(seg, list) and len(seg) >= 2):
-                continue
-            first_pt, last_pt = seg[0], seg[-1]
-            # chaque point doit être (lat, lon)
-            if not (isinstance(first_pt, (list, tuple)) and isinstance(last_pt, (list, tuple))):
-                continue
-
-            lat1, lon1 = first_pt
-            lat2, lon2 = last_pt
-            u = self._find_nearest_node(lat1, lon1)
-            v = self._find_nearest_node(lat2, lon2)
-            if u not in self.nodes or v not in self.nodes:
-                continue
-
-            length = self.haversine(lat1, lon1, lat2, lon2)
-            G.add_edge(u, v, weight=length)
-
-        # — signalized crosswalks (green) —
-        for seg in self.signalized_crosswalks:
-            if not (isinstance(seg, list) and len(seg) >= 2):
-                continue
-            first_pt, last_pt = seg[0], seg[-1]
-            if not (isinstance(first_pt, (list, tuple)) and isinstance(last_pt, (list, tuple))):
-                continue
-
-            lat1, lon1 = first_pt
-            lat2, lon2 = last_pt
-            u = self._find_nearest_node(lat1, lon1)
-            v = self._find_nearest_node(lat2, lon2)
-            if u not in self.nodes or v not in self.nodes:
-                continue
-
-            length = self.haversine(lat1, lon1, lat2, lon2)
-            G.add_edge(u, v, weight=length)
+        # crossings & signalized
+        for segs in (self.crosswalks, self.signalized_crosswalks):
+            for seg in segs:
+                if not (isinstance(seg, list) and len(seg) >= 2):
+                    continue
+                first_pt, last_pt = seg[0], seg[-1]
+                if not (isinstance(first_pt, (list, tuple)) and isinstance(last_pt, (list, tuple))):
+                    continue
+                lat1, lon1 = first_pt
+                lat2, lon2 = last_pt
+                u = self._find_nearest_node(lat1, lon1)
+                v = self._find_nearest_node(lat2, lon2)
+                if u not in self.nodes or v not in self.nodes:
+                    continue
+                length = self.haversine(lat1, lon1, lat2, lon2)
+                G.add_edge(u, v, weight=length)
 
         self.sidewalk_graph = G
 
     def _find_nearest_node(self, lat, lon):
-        """Return the node ID whose (lat, lon) is closest to the given point."""
         closest_id, min_dist = None, float('inf')
-        for node_id, (nlat, nlon, *_) in self.nodes.items():
+        for node_id, (nlat, nlon, *_ ) in self.nodes.items():
             d = self.haversine(lat, lon, nlat, nlon)
             if d < min_dist:
                 closest_id, min_dist = node_id, d
         return closest_id
+
+    def _build_road_graph(self):
+        """
+        Construit un graphe dirigé pondéré (en mètres) à partir de self.dir_adj.
+        """
+        G = nx.DiGraph()
+        for u, vs in self.dir_adj.items():
+            for v in vs:
+                lat1, lon1 = self.nodes[u][:2]
+                lat2, lon2 = self.nodes[v][:2]
+                length = self.haversine(lat1, lon1, lat2, lon2)
+                G.add_edge(u, v, weight=length)
+        self.road_graph = G

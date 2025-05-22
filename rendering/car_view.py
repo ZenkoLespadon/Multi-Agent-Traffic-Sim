@@ -1,30 +1,52 @@
-# car_view.py
 import math
-from PIL import ImageDraw
 
 class CarView:
-    """Responsible for drawing a single Car on a PIL ImageDraw context."""
-    def __init__(self, osm_map, half_width: int = 4, half_length: int = 6, color: str = "blue"):
-        self.osm_map     = osm_map
-        self.half_width  = half_width
-        self.half_length = half_length
-        self.color       = color
+    """
+    Draws vehicles with real-world dimensions on the map,
+    oriented along the road direction.
+    """
+    def __init__(self, map_renderer, color: str = "#0000FF",
+                 width_m: float = 4.2, length_m: float = 1.8):
+        """
+        :param map_renderer: instance of MapRenderer (provides geo_to_pixel, m_per_px, and data)
+        :param color: fill color for the vehicle
+        :param width_m: vehicle width in meters
+        :param length_m: vehicle length in meters
+        """
+        self.map_renderer = map_renderer
+        self.color = color
+        self.width_m = width_m
+        self.length_m = length_m
 
-    def draw(self, draw: ImageDraw.Draw, car) -> None:
-        """Draw the car as an oriented rectangle."""
-        lat, lon = car.get_pos()
-        x, y     = self.osm_map.geo_to_pixel(lat, lon)
-        dx, dy   = car.get_heading_vector()
-        x2, y2   = self.osm_map.geo_to_pixel(lat + dx, lon + dy)
-        vx, vy   = x2 - x, y2 - y
-        norm     = math.hypot(vx, vy) or 1.0
-        ux, uy   = vx / norm, vy / norm
-        px, py   = -uy, ux
-        w, h     = self.half_width, self.half_length
-        corners = [
-            (x + ux*h + px*w, y + uy*h + py*w),
-            (x + ux*h - px*w, y + uy*h - py*w),
-            (x - ux*h - px*w, y - uy*h - py*w),
-            (x - ux*h + px*w, y - uy*h + py*w),
-        ]
-        draw.polygon(corners, fill=self.color)
+    def draw(self, draw, vehicle):
+        # Center position of the vehicle in pixels
+        x, y = self.map_renderer.geo_to_pixel(vehicle.lat, vehicle.lon)
+
+        # Compute vehicle dimensions in pixels
+        w_px = self.width_m / self.map_renderer.m_per_px
+        h_px = self.length_m / self.map_renderer.m_per_px
+
+        # Determine road orientation from the vehicle's current edge
+        u, v = vehicle.current_edge
+        lat_u, lon_u = self.map_renderer.data.nodes[u][:2]
+        lat_v, lon_v = self.map_renderer.data.nodes[v][:2]
+        x_u, y_u = self.map_renderer.geo_to_pixel(lat_u, lon_u)
+        x_v, y_v = self.map_renderer.geo_to_pixel(lat_v, lon_v)
+        angle = math.atan2(y_v - y_u, x_v - x_u)
+
+        # Define rectangle corners relative to center
+        half_w, half_h = w_px / 2, h_px / 2
+        corners = [(-half_w, -half_h), (half_w, -half_h),
+                   (half_w, half_h), (-half_w, half_h)]
+
+        # Rotate and translate corners
+        rotated = []
+        cos_a = math.cos(angle)
+        sin_a = math.sin(angle)
+        for dx, dy in corners:
+            rx = dx * cos_a - dy * sin_a
+            ry = dx * sin_a + dy * cos_a
+            rotated.append((x + rx, y + ry))
+
+        # Draw the oriented vehicle
+        draw.polygon(rotated, fill=self.color)
