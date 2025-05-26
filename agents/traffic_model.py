@@ -1,28 +1,45 @@
-from mesa import Model
+# agents/traffic_model.py
 
-from agents.car_agent import CarAgent
+from collections import defaultdict
+from mesa import Model
 from agents.pedestrian_agent import PedestrianAgent
+from agents.car_agent import CarAgent
 from mapping.map_loader import MapLoader
 
-
 class TrafficModel(Model):
-    """Modèle Mesa pour piétons et voitures"""
+    """Mesa model for pedestrians, cars, and a red/green traffic light system stored in the environment."""
     def __init__(self, osm_file, num_peds=50, num_cars=20, min_car_gap=30, dt=0.1, seed=None):
-        super().__init__(seed=seed)  # appel obligatoire
-        self.osm_map   = MapLoader(osm_file)
-        self.dt        = dt
-        self.min_gap   = min_car_gap
-        self.num_peds  = num_peds
-        self.num_cars  = num_cars
-        # création agents
+        super().__init__(seed=seed)
+        self.osm_map = MapLoader(osm_file)
+        self.dt = dt
+        self.min_gap = min_car_gap
+        self.num_peds = num_peds
+        self.num_cars = num_cars
+
+        # initialize traffic lights: map node_id -> state and timer
+        self.signals = {}
+        green_dur = 30.0
+        red_dur = 30.0
+        for lat, lon in self.osm_map.traffic_signals:
+            node = self.osm_map._find_nearest_node(lat, lon)
+            self.signals[node] = {
+                "state": "green",
+                "timer": 0.0,
+                "green_duration": green_dur,
+                "red_duration": red_dur
+            }
+
+        # create pedestrian agents
         for _ in range(self.num_peds):
             PedestrianAgent(self)
+
+        # create car agents with spacing constraint
         cars = []
         attempts = 0
-        while len(cars) < self.num_cars and attempts < self.num_cars*10:
+        while len(cars) < self.num_cars and attempts < self.num_cars * 10:
             attempts += 1
             car = CarAgent(self)
-            if not getattr(car, 'alive', False):
+            if not getattr(car, "alive", False):
                 continue
             too_close = False
             for other in cars:
@@ -31,11 +48,39 @@ class TrafficModel(Model):
                     too_close = True
                     car.remove()
                     break
-
             if not too_close:
                 cars.append(car)
 
     def step(self):
-        # activation : tous les agents font step()
-        self.agents.do('step')
-        self.steps += 1  # incrément automatique géré par Mesa, mais explicité si besoin
+        # update traffic light timers and toggle
+        for node, sig in self.signals.items():
+            sig["timer"] += self.dt
+            if sig["state"] == "green" and sig["timer"] >= sig["green_duration"]:
+                sig["state"] = "red"
+                sig["timer"] = 0.0
+            elif sig["state"] == "red" and sig["timer"] >= sig["red_duration"]:
+                sig["state"] = "green"
+                sig["timer"] = 0.0
+
+        # move all agents
+        self.agents.do("step")
+
+        # collect live cars
+        cars = [c for c in self.agents_by_type[CarAgent] if getattr(c, "alive", False)]
+
+        # assign front_agent per edge
+        for c in cars:
+            c.front_agent = None
+        groups = defaultdict(list)
+        for c in cars:
+            groups[c.current_edge].append(c)
+        for group in groups.values():
+            group.sort(key=lambda c: c.dist_on_edge, reverse=True)
+            for curr, prev in zip(group[1:], group[:-1]):
+                curr.front_agent = prev
+
+        # adjust speeds
+        self.agents_by_type[CarAgent].do("adjust_speed")
+
+        # increment step counter
+        self.steps += 1

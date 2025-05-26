@@ -26,7 +26,7 @@ def main():
         st.session_state.model = TrafficModel(
             osm_file=OSM_FILE,
             num_peds=200,
-            num_cars=200,
+            num_cars=50,
             min_car_gap=10,
             dt=DT,
             seed=42
