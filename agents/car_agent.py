@@ -1,12 +1,11 @@
 # agents/car_agent.py
 
 import random
-import time
 from mesa import Agent
 
 class CarAgent(Agent):
     """Agent representing a car on the directed road graph,
-    tracking real elapsed time per trip between respawns (skipping the initial spawn)."""
+    delegating movement decisions to a RuleEngine."""
 
     def __init__(
         self,
@@ -28,7 +27,7 @@ class CarAgent(Agent):
         self.extra_safety_distance = extra_safety_distance
         self.stop_gap = stop_gap
 
-        # initial placement on a random directed edge
+        # place on a random edge
         start = random.choice(list(self.osm_map.road_graph.nodes))
         succ = list(self.osm_map.road_graph.successors(start))
         if not succ:
@@ -41,18 +40,8 @@ class CarAgent(Agent):
         self.alive = True
         self._update_position()
 
-        # note: we do NOT start timing here to avoid startup overhead
-
     def _respawn(self):
-        # compute and record actual elapsed trip time, but skip initial spawn
-        now = time.perf_counter()
-        if hasattr(self, "trip_start_real"):
-            trip_time = now - self.trip_start_real
-            self.model.completed_trips += 1
-            self.model.total_trip_time += trip_time
-        # start timing for the next trip
-        self.trip_start_real = now
-
+        """Send car to a new source node when it reaches a dead end."""
         G = self.osm_map.road_graph
         sources = [n for n in G.nodes if G.in_degree(n) == 0 and G.out_degree(n) > 0]
         if not sources:
@@ -67,6 +56,7 @@ class CarAgent(Agent):
         self._update_position()
 
     def _update_position(self):
+        """Interpolate lat/lon from dist_on_edge fraction."""
         u, v = self.current_edge
         L = self.osm_map.road_graph[u][v]["weight"]
         frac = self.dist_on_edge / L
@@ -75,59 +65,50 @@ class CarAgent(Agent):
         self.lat = lat1 + (lat2 - lat1) * frac
         self.lon = lon1 + (lon2 - lon1) * frac
 
+    def _advance(self, move: float):
+        """
+        Advance along the current edge by up to `move` meters,
+        handle edge transitions and respawn.
+        """
+        if move <= 0 or not self.alive:
+            return
+        G = self.osm_map.road_graph
+        u, v = self.current_edge
+        L = G[u][v]["weight"]
+        remaining = L - self.dist_on_edge
+
+        if move < remaining:
+            self.dist_on_edge += move
+        else:
+            # move across the node
+            self.dist_on_edge = L
+            # if at end, transition or respawn
+            succ = list(G.successors(v))
+            if not succ:
+                self._respawn()
+                return
+            w = random.choice(succ)
+            self.current_edge = (v, w)
+            leftover = move - remaining
+            # recursively advance leftover on new edge
+            self.dist_on_edge = 0.0
+            self._advance(leftover)
+
+        self._update_position()
+
     def step(self):
+        """Called each tick: compute allowed move via rule engine and advance."""
         if not getattr(self, "alive", False):
             return
-        remain = self.speed_m_s * self.model.dt
-        G = self.osm_map.road_graph
-
-        while remain > 0:
-            u, v = self.current_edge
-            L = G[u][v]["weight"]
-            left = L - self.dist_on_edge
-
-            front = getattr(self, "front_agent", None)
-            if front and getattr(front, "alive", False) and front.current_edge == self.current_edge:
-                max_pos = front.dist_on_edge - self.stop_gap
-                if self.dist_on_edge >= max_pos:
-                    self._update_position()
-                    self.speed_m_s = 0.0
-                    break
-
-            if left <= remain:
-                sig = self.model.signals.get(v)
-                if sig and sig["state"] == "red":
-                    stop_pos = max(0.0, L - self.stop_gap)
-                    if self.dist_on_edge < stop_pos:
-                        self.dist_on_edge = stop_pos
-                    self._update_position()
-                    self.speed_m_s = 0.0
-                    break
-
-            move = min(remain, left)
-            if front and getattr(front, "alive", False) and front.current_edge == self.current_edge:
-                max_move = (front.dist_on_edge - self.stop_gap) - self.dist_on_edge
-                move = min(move, max(0.0, max_move))
-                if move <= 0:
-                    self._update_position()
-                    self.speed_m_s = 0.0
-                    break
-
-            self.dist_on_edge += move
-            remain -= move
-
-            if abs(self.dist_on_edge - L) < 1e-8:
-                succ = list(G.successors(v))
-                if not succ:
-                    self._respawn()
-                    continue
-                w = random.choice(succ)
-                self.current_edge = (v, w)
-                self.dist_on_edge = 0.0
-
-            self._update_position()
+        # desired distance
+        desired = self.speed_m_s * self.model.dt
+        # ask the RuleEngine how far we can go
+        allowed = self.model.rule_engine.compute_move(self, desired)
+        # perform the move
+        self._advance(allowed)
 
     def adjust_speed(self):
+        """Adjust speed based on front agent spacing."""
         front = getattr(self, "front_agent", None)
         v = self.speed_m_s
         dt = self.model.dt
@@ -138,10 +119,7 @@ class CarAgent(Agent):
             braking_dist = v * v / (2 * self.max_deceleration)
             travel_dist = v * dt
             safe_distance = (
-                reaction_dist
-                + braking_dist
-                + travel_dist
-                + self.extra_safety_distance
+                reaction_dist + braking_dist + travel_dist + self.extra_safety_distance
             )
             if dist <= safe_distance:
                 dv = self.max_deceleration * dt

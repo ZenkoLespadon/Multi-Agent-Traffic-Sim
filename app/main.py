@@ -6,7 +6,7 @@ import base64
 
 from agents.car_agent import CarAgent
 from agents.pedestrian_agent import PedestrianAgent
-from agents.traffic_model import TrafficModel
+from model.traffic_model import TrafficModel
 from mapping.map_loader import MapLoader
 from mapping.map_renderer import MapRenderer
 from rendering.renderer import Renderer
