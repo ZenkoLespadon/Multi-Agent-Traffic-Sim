@@ -1,11 +1,9 @@
-# agents/car_agent.py
-
 import random
 from mesa import Agent
 
 class CarAgent(Agent):
     """Agent representing a car on the directed road graph,
-    delegating movement decisions to a RuleEngine."""
+    with projected coordinates for efficient distance calculation."""
 
     def __init__(
         self,
@@ -19,7 +17,8 @@ class CarAgent(Agent):
     ):
         super().__init__(model)
         self.osm_map = model.osm_map
-        self.desired_speed = speed_kmh * 1000 / 3600
+        # speed settings
+        self.desired_speed = speed_kmh * 1000 / 3600  # m/s
         self.speed_m_s = self.desired_speed
         self.reaction_time = reaction_time
         self.max_deceleration = max_deceleration
@@ -35,9 +34,12 @@ class CarAgent(Agent):
             return
         end = random.choice(succ)
         self.current_edge = (start, end)
-        L = self.osm_map.road_graph[start][end]["weight"]
-        self.dist_on_edge = random.random() * L
+
+        # position along the edge
+        length = self.osm_map.road_graph[start][end]["weight"]
+        self.dist_on_edge = random.random() * length
         self.alive = True
+        # compute both geographic and projected positions
         self._update_position()
 
     def _respawn(self):
@@ -56,21 +58,27 @@ class CarAgent(Agent):
         self._update_position()
 
     def _update_position(self):
-        """Interpolate lat/lon from dist_on_edge fraction."""
+        """Interpolate geographic and projected coordinates from dist_on_edge fraction."""
         u, v = self.current_edge
         L = self.osm_map.road_graph[u][v]["weight"]
         frac = self.dist_on_edge / L
+        # geographic coords
         lat1, lon1 = self.osm_map.nodes[u][:2]
         lat2, lon2 = self.osm_map.nodes[v][:2]
         self.lat = lat1 + (lat2 - lat1) * frac
         self.lon = lon1 + (lon2 - lon1) * frac
+        # projected coords (meters)
+        x1, y1 = self.osm_map.xy_nodes[u]
+        x2, y2 = self.osm_map.xy_nodes[v]
+        self.x = x1 + (x2 - x1) * frac
+        self.y = y1 + (y2 - y1) * frac
 
     def _advance(self, move: float):
         """
         Advance along the current edge by up to `move` meters,
         handle edge transitions and respawn.
         """
-        if move <= 0 or not self.alive:
+        if move <= 0 or not getattr(self, 'alive', False):
             return
         G = self.osm_map.road_graph
         u, v = self.current_edge
@@ -80,9 +88,8 @@ class CarAgent(Agent):
         if move < remaining:
             self.dist_on_edge += move
         else:
-            # move across the node
+            # travel to the end node
             self.dist_on_edge = L
-            # if at end, transition or respawn
             succ = list(G.successors(v))
             if not succ:
                 self._respawn()
@@ -90,42 +97,20 @@ class CarAgent(Agent):
             w = random.choice(succ)
             self.current_edge = (v, w)
             leftover = move - remaining
-            # recursively advance leftover on new edge
             self.dist_on_edge = 0.0
+            # recursively advance leftover distance
             self._advance(leftover)
 
+        # update both geographic and projected positions
         self._update_position()
 
     def step(self):
-        """Called each tick: compute allowed move via rule engine and advance."""
+        """Called each tick: compute allowed move via RuleEngine and advance."""
         if not getattr(self, "alive", False):
             return
-        # desired distance
+        # desired distance this tick
         desired = self.speed_m_s * self.model.dt
-        # ask the RuleEngine how far we can go
+        # compute allowed move considering rules
         allowed = self.model.rule_engine.compute_move(self, desired)
         # perform the move
         self._advance(allowed)
-
-    def adjust_speed(self):
-        """Adjust speed based on front agent spacing."""
-        front = getattr(self, "front_agent", None)
-        v = self.speed_m_s
-        dt = self.model.dt
-
-        if front and getattr(front, "alive", False):
-            dist = front.dist_on_edge - self.dist_on_edge
-            reaction_dist = v * self.reaction_time
-            braking_dist = v * v / (2 * self.max_deceleration)
-            travel_dist = v * dt
-            safe_distance = (
-                reaction_dist + braking_dist + travel_dist + self.extra_safety_distance
-            )
-            if dist <= safe_distance:
-                dv = self.max_deceleration * dt
-                self.speed_m_s = max(0.0, v - dv)
-                return
-
-        if v < self.desired_speed:
-            dv = self.max_acceleration * dt
-            self.speed_m_s = min(self.desired_speed, v + dv)

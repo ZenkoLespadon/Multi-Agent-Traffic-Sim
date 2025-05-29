@@ -1,11 +1,14 @@
-import xml.etree.ElementTree as ET
+# mapping/map_loader.py
+
 import math
+import xml.etree.ElementTree as ET
 import networkx as nx
 
 class MapLoader:
     """
     Parse an OSM file: nodes, ways, merge routes, build directed adjacency,
     and extract pedestrian crossings, traffic signals, and give-way signs.
+    Also projects lat/lon to local (x,y) meters for fast Euclidean distance.
     """
     def __init__(self, osm_file: str):
         self.osm_file = osm_file
@@ -14,22 +17,31 @@ class MapLoader:
             'unclassified','residential','service','living_street',
             'primary_link','secondary_link','tertiary_link'
         }
-        self.nodes = {}              # node_id -> (lat, lon, tags)
-        self.routes = []             # lists of node IDs
-        self.sidewalks = []          # lists of node IDs
-        self.crosswalks = []         # lists of (lat, lon) or lists thereof
-        self.signalized_crosswalks = []
-        self.traffic_signals = []    # list of (lat, lon)
-        self.yield_signs = []        # list of (lat, lon) for give-way
 
+        # Raw data
+        self.nodes                 = {}    # node_id -> (lat, lon, tags)
+        self.routes                = []    # lists of node IDs (strings)
+        self.sidewalks             = []    # lists of node IDs
+        self.crosswalks            = []    # lists of (lat, lon) or lists thereof
+        self.signalized_crosswalks = []
+        self.traffic_signals       = []    # list of (lat, lon)
+        self.yield_signs           = []    # list of (lat, lon)
+
+        # Parse and build graphs
         self._parse_osm(osm_file)
         self._merge_routes()
         self._build_directed_adjacency()
         self._build_sidewalk_graph()
         self._build_road_graph()
 
+        # Precompute projection to local meters
+        self._compute_projection()
+
     @staticmethod
     def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        """
+        Legacy haversine; raises if used after projection setup.
+        """
         R = 6_371_000
         phi1, phi2 = math.radians(lat1), math.radians(lat2)
         dphi = math.radians(lat2 - lat1)
@@ -38,10 +50,35 @@ class MapLoader:
         c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
         return R * c
 
+    def _compute_projection(self):
+        """
+        Once all self.nodes are loaded, compute:
+          - base_lat, base_lon = map center
+          - meters-per-degree constants
+          - self.xy_nodes: node_id -> (x, y) in meters
+        """
+        # collect lat/lon arrays
+        lats = [lat for (lat, lon, tags) in self.nodes.values()]
+        lons = [lon for (lat, lon, tags) in self.nodes.values()]
+        self.base_lat = sum(lats) / len(lats)
+        self.base_lon = sum(lons) / len(lons)
+
+        # approximate meters per degree
+        self.m_per_deg_lat = 111_320
+        self.m_per_deg_lon = 111_320 * math.cos(math.radians(self.base_lat))
+
+        # project each node
+        self.xy_nodes = {}
+        for nid, (lat, lon, tags) in self.nodes.items():
+            x = (lon - self.base_lon) * self.m_per_deg_lon
+            y = (lat - self.base_lat) * self.m_per_deg_lat
+            self.xy_nodes[nid] = (x, y)
+
     def _parse_osm(self, osm_file: str):
         tree = ET.parse(osm_file)
         root = tree.getroot()
 
+        # parse nodes
         for node in root.findall('node'):
             nid = node.attrib['id']
             lat = float(node.attrib['lat'])
@@ -60,10 +97,11 @@ class MapLoader:
             if tags.get('highway') == 'traffic_signals':
                 self.traffic_signals.append((lat, lon))
 
-            # give-way signs (cÃ©dez-le-passage)
+            # give-way signs
             if tags.get('traffic_sign') == 'give_way' or tags.get('highway') == 'give_way':
                 self.yield_signs.append((lat, lon))
 
+        # parse ways
         for way in root.findall('way'):
             tags = {t.attrib['k']: t.attrib['v'] for t in way.findall('tag')}
             nds = [nd.attrib['ref'] for nd in way.findall('nd')]
@@ -74,7 +112,7 @@ class MapLoader:
             if tags.get('footway') == 'sidewalk':
                 self.sidewalks.append(nds)
             if h == 'crossing' or tags.get('footway') == 'crossing':
-                coords = [self.nodes[n][0:2] for n in nds if n in self.nodes]
+                coords = [self.nodes[n][:2] for n in nds if n in self.nodes]
                 if tags.get('crossing') == 'traffic_signals':
                     self.signalized_crosswalks.append(coords)
                 else:
@@ -90,100 +128,85 @@ class MapLoader:
                     a, b = paths[i], paths[j]
                     if not a or not b:
                         continue
-                    if a[-1] == b[0]: paths[i] = a + b[1:]
-                    elif a[0] == b[-1]: paths[i] = b + a[1:]
-                    elif a[0] == b[0]: paths[i] = list(reversed(a)) + b[1:]
-                    elif a[-1] == b[-1]: paths[i] = a + list(reversed(b))[1:]
-                    else: continue
+                    if a[-1] == b[0]:
+                        paths[i] = a + b[1:]
+                    elif a[0] == b[-1]:
+                        paths[i] = b + a[1:]
+                    elif a[0] == b[0]:
+                        paths[i] = list(reversed(a)) + b[1:]
+                    elif a[-1] == b[-1]:
+                        paths[i] = a + list(reversed(b))[1:]
+                    else:
+                        continue
                     del paths[j]
                     merged = True
                     break
-                if merged: break
+                if merged:
+                    break
         self.routes = paths
 
     def _build_directed_adjacency(self):
-        self.dir_adj = {}
+        # forward adjacency
+        self.dir_adj = {nid: set() for nid in self.nodes}
         for path in self.routes:
             for u, v in zip(path, path[1:]):
                 if u in self.nodes and v in self.nodes:
-                    self.dir_adj.setdefault(u, set()).add(v)
-        for nid in self.nodes:
-            self.dir_adj.setdefault(nid, set())
+                    self.dir_adj[u].add(v)
 
-        # construire in_adj pour connaître l'in-degree
+        # inverse adjacency
         self.in_adj = {nid: set() for nid in self.nodes}
         for u, vs in self.dir_adj.items():
             for v in vs:
                 self.in_adj[v].add(u)
 
-        # liste des nœuds « démarrant » une route
+        # route_starts = nodes with no predecessors
         self.route_starts = {nid for nid, preds in self.in_adj.items() if not preds}
 
-
     def _build_sidewalk_graph(self):
-        import networkx as nx
         G = nx.Graph()
-
         # sidewalks
         for seq in self.sidewalks:
             for u, v in zip(seq, seq[1:]):
-                if u not in self.nodes or v not in self.nodes:
-                    continue
-                lat1, lon1 = self.nodes[u][:2]
-                lat2, lon2 = self.nodes[v][:2]
-                length = self.haversine(lat1, lon1, lat2, lon2)
-                G.add_edge(u, v, weight=length)
-
-        # crossings & signalized
+                if u in self.nodes and v in self.nodes:
+                    lat1, lon1, _ = self.nodes[u]
+                    lat2, lon2, _ = self.nodes[v]
+                    length = MapLoader.haversine(lat1, lon1, lat2, lon2)
+                    G.add_edge(u, v, weight=length)
+        # crossings
         for segs in (self.crosswalks, self.signalized_crosswalks):
             for seg in segs:
-                if not (isinstance(seg, list) and len(seg) >= 2):
-                    continue
-                first_pt, last_pt = seg[0], seg[-1]
-                if not (isinstance(first_pt, (list, tuple)) and isinstance(last_pt, (list, tuple))):
-                    continue
-                lat1, lon1 = first_pt
-                lat2, lon2 = last_pt
-                u = self._find_nearest_node(lat1, lon1)
-                v = self._find_nearest_node(lat2, lon2)
-                if u not in self.nodes or v not in self.nodes:
-                    continue
-                length = self.haversine(lat1, lon1, lat2, lon2)
-                G.add_edge(u, v, weight=length)
-
+                if isinstance(seg, list) and len(seg) >= 2:
+                    first_pt, last_pt = seg[0], seg[-1]
+                    u = self._find_nearest_node(*first_pt)
+                    v = self._find_nearest_node(*last_pt)
+                    lat1, lon1 = first_pt
+                    lat2, lon2 = last_pt
+                    length = MapLoader.haversine(lat1, lon1, lat2, lon2)
+                    G.add_edge(u, v, weight=length)
         self.sidewalk_graph = G
 
-    def _find_nearest_node(self, lat, lon):
+    def _find_nearest_node(self, lat: float, lon: float):
         closest_id, min_dist = None, float('inf')
-        for node_id, (nlat, nlon, *_ ) in self.nodes.items():
-            d = self.haversine(lat, lon, nlat, nlon)
+        for nid, (nlat, nlon, _ ) in self.nodes.items():
+            d = MapLoader.haversine(lat, lon, nlat, nlon)
             if d < min_dist:
-                closest_id, min_dist = node_id, d
+                closest_id, min_dist = nid, d
         return closest_id
 
     def _build_road_graph(self):
-        """
-        Construit un graphe dirigé pondéré (en mètres) à partir de self.dir_adj.
-        """
         G = nx.DiGraph()
         for u, vs in self.dir_adj.items():
             for v in vs:
-                lat1, lon1 = self.nodes[u][:2]
-                lat2, lon2 = self.nodes[v][:2]
-                length = self.haversine(lat1, lon1, lat2, lon2)
+                lat1, lon1, _ = self.nodes[u]
+                lat2, lon2, _ = self.nodes[v]
+                length = MapLoader.haversine(lat1, lon1, lat2, lon2)
                 G.add_edge(u, v, weight=length)
         self.road_graph = G
-
-        # Dans map_loader.py, classe MapLoader
 
     @staticmethod
     def _angle_between(a: tuple[float,float],
                        b: tuple[float,float],
                        c: tuple[float,float]) -> float:
-        """
-        Compute the angle ABC (in degrees) between segments BA and BC.
-        Coordinates are (lat, lon); for small areas this is a good approximation.
-        """
         (ax, ay), (bx, by), (cx, cy) = a, b, c
         v1 = (bx - ax, by - ay)
         v2 = (cx - bx, cy - by)
@@ -197,32 +220,26 @@ class MapLoader:
 
     def print_yield_sign_priorities(self):
         """
-        For each give-way sign, find the incoming node whose
-        angle with the outgoing node is smallest (priority)
-        and the one whose angle is largest (non-priority).
+        For each give-way sign, print priority vs non-priority incoming nodes.
         """
         for idx, (sign_lat, sign_lon) in enumerate(self.yield_signs, start=1):
             sign_node = self._find_nearest_node(sign_lat, sign_lon)
             incoming = list(self.in_adj.get(sign_node, []))
             outgoing = list(self.dir_adj.get(sign_node, []))
-            if len(incoming) < 1 or len(outgoing) < 1:
+            if not incoming or not outgoing:
                 continue
-
-            # assume exactly one outgoing branch for now
             out_node = outgoing[0]
             sign_coord = self.nodes[sign_node][:2]
             out_coord  = self.nodes[out_node][:2]
 
-            # compute (angle, node_id, coord) for each incoming
             angle_list = []
             for in_node in incoming:
                 in_coord = self.nodes[in_node][:2]
-                ang = self._angle_between(in_coord, sign_coord, out_coord)
+                ang = MapLoader._angle_between(in_coord, sign_coord, out_coord)
                 angle_list.append((ang, in_node, in_coord))
-
-            # sort by angle: first is priority, last is non-priority
             angle_list.sort(key=lambda x: x[0])
-            pri_ang, pri_node, pri_coord = angle_list[0]
+
+            pri_ang, pri_node, pri_coord   = angle_list[0]
             non_ang, non_node, non_coord = angle_list[-1]
 
             print(f"\nYield sign #{idx}:")
@@ -233,4 +250,3 @@ class MapLoader:
             print(f"  non-priority incoming = {non_node} "
                   f"(angle={non_ang:.1f}°, "
                   f"lat={non_coord[0]:.6f}, lon={non_coord[1]:.6f})")
-

@@ -1,4 +1,6 @@
 # traffic/rule_engine.py
+from line_profiler import profile
+
 from model.red_light_rule import RedLightRule
 from model.safety_distance_rule import SafetyDistanceRule
 from model.yield_rule import YieldRule
@@ -8,10 +10,11 @@ class RuleEngine:
     def __init__(self, model):
         self.rules = [
             RedLightRule(model),
-            SafetyDistanceRule(model),
             YieldRule(model),
+            SafetyDistanceRule(model),
         ]
 
+    @profile
     def compute_move(self, agent, desired_move: float) -> float:
         move = desired_move
         for rule in self.rules:
