@@ -173,3 +173,64 @@ class MapLoader:
                 length = self.haversine(lat1, lon1, lat2, lon2)
                 G.add_edge(u, v, weight=length)
         self.road_graph = G
+
+        # Dans map_loader.py, classe MapLoader
+
+    @staticmethod
+    def _angle_between(a: tuple[float,float],
+                       b: tuple[float,float],
+                       c: tuple[float,float]) -> float:
+        """
+        Compute the angle ABC (in degrees) between segments BA and BC.
+        Coordinates are (lat, lon); for small areas this is a good approximation.
+        """
+        (ax, ay), (bx, by), (cx, cy) = a, b, c
+        v1 = (bx - ax, by - ay)
+        v2 = (cx - bx, cy - by)
+        dot = v1[0]*v2[0] + v1[1]*v2[1]
+        norm1 = math.hypot(*v1)
+        norm2 = math.hypot(*v2)
+        if norm1 == 0 or norm2 == 0:
+            return float('inf')
+        cosang = max(-1.0, min(1.0, dot/(norm1*norm2)))
+        return math.degrees(math.acos(cosang))
+
+    def print_yield_sign_priorities(self):
+        """
+        For each give-way sign, find the incoming node whose
+        angle with the outgoing node is smallest (priority)
+        and the one whose angle is largest (non-priority).
+        """
+        for idx, (sign_lat, sign_lon) in enumerate(self.yield_signs, start=1):
+            sign_node = self._find_nearest_node(sign_lat, sign_lon)
+            incoming = list(self.in_adj.get(sign_node, []))
+            outgoing = list(self.dir_adj.get(sign_node, []))
+            if len(incoming) < 1 or len(outgoing) < 1:
+                continue
+
+            # assume exactly one outgoing branch for now
+            out_node = outgoing[0]
+            sign_coord = self.nodes[sign_node][:2]
+            out_coord  = self.nodes[out_node][:2]
+
+            # compute (angle, node_id, coord) for each incoming
+            angle_list = []
+            for in_node in incoming:
+                in_coord = self.nodes[in_node][:2]
+                ang = self._angle_between(in_coord, sign_coord, out_coord)
+                angle_list.append((ang, in_node, in_coord))
+
+            # sort by angle: first is priority, last is non-priority
+            angle_list.sort(key=lambda x: x[0])
+            pri_ang, pri_node, pri_coord = angle_list[0]
+            non_ang, non_node, non_coord = angle_list[-1]
+
+            print(f"\nYield sign #{idx}:")
+            print(f"  sign_node = {sign_node} (lat={sign_lat:.6f}, lon={sign_lon:.6f})")
+            print(f"  priority incoming   = {pri_node} "
+                  f"(angle={pri_ang:.1f}°, "
+                  f"lat={pri_coord[0]:.6f}, lon={pri_coord[1]:.6f})")
+            print(f"  non-priority incoming = {non_node} "
+                  f"(angle={non_ang:.1f}°, "
+                  f"lat={non_coord[0]:.6f}, lon={non_coord[1]:.6f})")
+
