@@ -106,26 +106,3 @@ class CarAgent(Agent):
         allowed = self.model.rule_engine.compute_move(self, desired)
         # perform the move
         self._advance(allowed)
-
-    def adjust_speed(self):
-        """Adjust speed based on front agent spacing."""
-        front = getattr(self, "front_agent", None)
-        v = self.speed_m_s
-        dt = self.model.dt
-
-        if front and getattr(front, "alive", False):
-            dist = front.dist_on_edge - self.dist_on_edge
-            reaction_dist = v * self.reaction_time
-            braking_dist = v * v / (2 * self.max_deceleration)
-            travel_dist = v * dt
-            safe_distance = (
-                reaction_dist + braking_dist + travel_dist + self.extra_safety_distance
-            )
-            if dist <= safe_distance:
-                dv = self.max_deceleration * dt
-                self.speed_m_s = max(0.0, v - dv)
-                return
-
-        if v < self.desired_speed:
-            dv = self.max_acceleration * dt
-            self.speed_m_s = min(self.desired_speed, v + dv)

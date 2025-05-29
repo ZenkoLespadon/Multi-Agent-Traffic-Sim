@@ -1,5 +1,3 @@
-# agents/traffic_model.py
-
 from collections import defaultdict
 from mesa import Model
 
@@ -17,25 +15,27 @@ class TrafficModel(Model):
         num_cars: int = 20,
         min_car_gap: float = 30.0,
         dt: float = 0.1,
-        seed=None
+        seed=None,
     ):
         super().__init__(seed=seed)
-        self.osm_map    = MapLoader(osm_file)
-        self.dt         = dt
-        self.min_gap    = min_car_gap
-        self.num_peds   = num_peds
-        self.num_cars   = num_cars
+
+        # Load map
+        self.osm_map = MapLoader(osm_file)
+
+        # Simulation parameters
+        self.dt = dt
+        self.min_gap = min_car_gap
+        self.num_peds = num_peds
+        self.num_cars = num_cars
 
         # --- Trip-time tracking ---
-        # Count of completed trips (respawns)
         self.completed_trips = 0
-        # Accumulated total trip time in seconds
         self.total_trip_time = 0.0
 
         # --- Traffic signals setup ---
         self.signals = {}
         green_duration = 30.0
-        red_duration   = 30.0
+        red_duration = 30.0
         for lat, lon in self.osm_map.traffic_signals:
             node = self.osm_map._find_nearest_node(lat, lon)
             self.signals[node] = {
@@ -62,7 +62,9 @@ class TrafficModel(Model):
                 continue
             too_close = False
             for other in cars:
-                dist = self.osm_map.haversine(car.lat, car.lon, other.lat, other.lon)
+                dist = self.osm_map.haversine(
+                    car.lat, car.lon, other.lat, other.lon
+                )
                 if dist < self.min_gap:
                     too_close = True
                     car.remove()
@@ -88,7 +90,7 @@ class TrafficModel(Model):
                 sig["state"] = "green"
                 sig["timer"] = 0.0
 
-        # --- 2) Move all agents (cars will consult RuleEngine) ---
+        # --- 2) Move all agents (cars consult RuleEngine) ---
         self.agents.do("step")
 
         # --- 3) Assign front_agent pointers for cars ---
@@ -106,9 +108,6 @@ class TrafficModel(Model):
             group.sort(key=lambda c: c.dist_on_edge, reverse=True)
             for curr, prev in zip(group[1:], group[:-1]):
                 curr.front_agent = prev
-
-        # --- 4) Adjust speeds (following rules) ---
-        self.agents_by_type[CarAgent].do("adjust_speed")
 
         # --- 5) Advance Mesa's internal step counter ---
         self.steps += 1
