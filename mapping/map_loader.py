@@ -1,5 +1,3 @@
-# mapping/map_loader.py
-
 import math
 import xml.etree.ElementTree as ET
 import networkx as nx
@@ -8,7 +6,7 @@ class MapLoader:
     """
     Parse an OSM file: nodes, ways, merge routes, build directed adjacency,
     and extract pedestrian crossings, traffic signals, and give-way signs.
-    Also projects lat/lon to local (x,y) meters for fast Euclidean distance.
+    Also builds sidewalk and road graphs and projects coordinates to local meters.
     """
     def __init__(self, osm_file: str):
         self.osm_file = osm_file
@@ -17,68 +15,50 @@ class MapLoader:
             'unclassified','residential','service','living_street',
             'primary_link','secondary_link','tertiary_link'
         }
-
         # Raw data
         self.nodes                 = {}    # node_id -> (lat, lon, tags)
-        self.routes                = []    # lists of node IDs (strings)
+        self.routes                = []    # lists of node IDs
         self.sidewalks             = []    # lists of node IDs
         self.crosswalks            = []    # lists of (lat, lon) or lists thereof
-        self.signalized_crosswalks = []
+        self.signalized_crosswalks = []    # lists of coords
         self.traffic_signals       = []    # list of (lat, lon)
         self.yield_signs           = []    # list of (lat, lon)
 
-        # Parse and build graphs
+        # Parse OSM and build intermediate structures
         self._parse_osm(osm_file)
         self._merge_routes()
         self._build_directed_adjacency()
         self._build_sidewalk_graph()
         self._build_road_graph()
+        # Compute projection before any use of base_lat/base_lon
+        self._compute_projection()
+        # Build crosswalk nodes (for snapping) and crosswalk points (for detection)
+        self._build_crosswalk_nodes()
+        self._build_crosswalk_points()
 
-        # Precompute projection to local meters
+        # Build crosswalk node index and compute projection
+        self._build_crosswalk_nodes()
+        self._build_crosswalk_segments()
         self._compute_projection()
 
     @staticmethod
     def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
         """
-        Legacy haversine; raises if used after projection setup.
+        Calculate the great-circle distance between two points in meters.
         """
-        R = 6_371_000
-        phi1, phi2 = math.radians(lat1), math.radians(lat2)
+        R = 6_371_000  # Earth radius in meters
+        phi1 = math.radians(lat1)
+        phi2 = math.radians(lat2)
         dphi = math.radians(lat2 - lat1)
         dlambda = math.radians(lon2 - lon1)
-        a = math.sin(dphi/2)**2 + math.cos(phi1)*math.cos(phi2)*math.sin(dlambda/2)**2
+        a = math.sin(dphi/2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda/2)**2
         c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
         return R * c
-
-    def _compute_projection(self):
-        """
-        Once all self.nodes are loaded, compute:
-          - base_lat, base_lon = map center
-          - meters-per-degree constants
-          - self.xy_nodes: node_id -> (x, y) in meters
-        """
-        # collect lat/lon arrays
-        lats = [lat for (lat, lon, tags) in self.nodes.values()]
-        lons = [lon for (lat, lon, tags) in self.nodes.values()]
-        self.base_lat = sum(lats) / len(lats)
-        self.base_lon = sum(lons) / len(lons)
-
-        # approximate meters per degree
-        self.m_per_deg_lat = 111_320
-        self.m_per_deg_lon = 111_320 * math.cos(math.radians(self.base_lat))
-
-        # project each node
-        self.xy_nodes = {}
-        for nid, (lat, lon, tags) in self.nodes.items():
-            x = (lon - self.base_lon) * self.m_per_deg_lon
-            y = (lat - self.base_lat) * self.m_per_deg_lat
-            self.xy_nodes[nid] = (x, y)
 
     def _parse_osm(self, osm_file: str):
         tree = ET.parse(osm_file)
         root = tree.getroot()
-
-        # parse nodes
+        # Nodes
         for node in root.findall('node'):
             nid = node.attrib['id']
             lat = float(node.attrib['lat'])
@@ -92,21 +72,17 @@ class MapLoader:
                     self.signalized_crosswalks.append((lat, lon))
                 else:
                     self.crosswalks.append((lat, lon))
-
             # traffic signals
             if tags.get('highway') == 'traffic_signals':
                 self.traffic_signals.append((lat, lon))
-
             # give-way signs
             if tags.get('traffic_sign') == 'give_way' or tags.get('highway') == 'give_way':
                 self.yield_signs.append((lat, lon))
-
-        # parse ways
+        # Ways
         for way in root.findall('way'):
             tags = {t.attrib['k']: t.attrib['v'] for t in way.findall('tag')}
             nds = [nd.attrib['ref'] for nd in way.findall('nd')]
             h = tags.get('highway')
-
             if h in self.route_types:
                 self.routes.append(nds)
             if tags.get('footway') == 'sidewalk':
@@ -128,43 +104,33 @@ class MapLoader:
                     a, b = paths[i], paths[j]
                     if not a or not b:
                         continue
-                    if a[-1] == b[0]:
-                        paths[i] = a + b[1:]
-                    elif a[0] == b[-1]:
-                        paths[i] = b + a[1:]
-                    elif a[0] == b[0]:
-                        paths[i] = list(reversed(a)) + b[1:]
-                    elif a[-1] == b[-1]:
-                        paths[i] = a + list(reversed(b))[1:]
-                    else:
-                        continue
+                    if a[-1] == b[0]: paths[i] = a + b[1:]
+                    elif a[0] == b[-1]: paths[i] = b + a[1:]
+                    elif a[0] == b[0]: paths[i] = list(reversed(a)) + b[1:]
+                    elif a[-1] == b[-1]: paths[i] = a + list(reversed(b))[1:]
+                    else: continue
                     del paths[j]
                     merged = True
                     break
-                if merged:
-                    break
+                if merged: break
         self.routes = paths
 
     def _build_directed_adjacency(self):
-        # forward adjacency
         self.dir_adj = {nid: set() for nid in self.nodes}
         for path in self.routes:
             for u, v in zip(path, path[1:]):
                 if u in self.nodes and v in self.nodes:
                     self.dir_adj[u].add(v)
-
         # inverse adjacency
         self.in_adj = {nid: set() for nid in self.nodes}
         for u, vs in self.dir_adj.items():
             for v in vs:
                 self.in_adj[v].add(u)
-
-        # route_starts = nodes with no predecessors
+        # start nodes
         self.route_starts = {nid for nid, preds in self.in_adj.items() if not preds}
 
     def _build_sidewalk_graph(self):
         G = nx.Graph()
-        # sidewalks
         for seq in self.sidewalks:
             for u, v in zip(seq, seq[1:]):
                 if u in self.nodes and v in self.nodes:
@@ -172,7 +138,6 @@ class MapLoader:
                     lat2, lon2, _ = self.nodes[v]
                     length = MapLoader.haversine(lat1, lon1, lat2, lon2)
                     G.add_edge(u, v, weight=length)
-        # crossings
         for segs in (self.crosswalks, self.signalized_crosswalks):
             for seg in segs:
                 if isinstance(seg, list) and len(seg) >= 2:
@@ -187,7 +152,7 @@ class MapLoader:
 
     def _find_nearest_node(self, lat: float, lon: float):
         closest_id, min_dist = None, float('inf')
-        for nid, (nlat, nlon, _ ) in self.nodes.items():
+        for nid, (nlat, nlon, _) in self.nodes.items():
             d = MapLoader.haversine(lat, lon, nlat, nlon)
             if d < min_dist:
                 closest_id, min_dist = nid, d
@@ -202,6 +167,49 @@ class MapLoader:
                 length = MapLoader.haversine(lat1, lon1, lat2, lon2)
                 G.add_edge(u, v, weight=length)
         self.road_graph = G
+
+    def _build_crosswalk_nodes(self):
+        """
+        Index all pedestrian crossing points on the road graph.
+        Ensure only numeric (lat, lon) pairs are considered.
+        """
+        self.crosswalk_nodes = set()
+        raw_coords = []
+        # Combine crosswalks and signalized crossings
+        for entry in self.crosswalks + self.signalized_crosswalks:
+            # Single (lat, lon)
+            if isinstance(entry, tuple) and len(entry) == 2 \
+               and isinstance(entry[0], (int, float)) \
+               and isinstance(entry[1], (int, float)):
+                raw_coords.append(entry)
+            # List of coords
+            elif isinstance(entry, list):
+                for coord in entry:
+                    if isinstance(coord, (list, tuple)) and len(coord) == 2 \
+                       and isinstance(coord[0], (int, float)) \
+                       and isinstance(coord[1], (int, float)):
+                        raw_coords.append(tuple(coord))
+        # Snap each coordinate to nearest road-graph node
+        for lat, lon in raw_coords:
+            node = self._find_nearest_node(lat, lon)
+            if node in self.road_graph:
+                self.crosswalk_nodes.add(node)
+
+    def _compute_projection(self):
+        """
+        Compute map center and project all nodes to x,y in meters.
+        """
+        lats = [lat for (lat, lon, _) in self.nodes.values()]
+        lons = [lon for (lat, lon, _) in self.nodes.values()]
+        self.base_lat = sum(lats) / len(lats)
+        self.base_lon = sum(lons) / len(lons)
+        self.m_per_deg_lat = 111_320
+        self.m_per_deg_lon = 111_320 * math.cos(math.radians(self.base_lat))
+        self.xy_nodes = {}
+        for nid, (lat, lon, _) in self.nodes.items():
+            x = (lon - self.base_lon) * self.m_per_deg_lon
+            y = (lat - self.base_lat) * self.m_per_deg_lat
+            self.xy_nodes[nid] = (x, y)
 
     @staticmethod
     def _angle_between(a: tuple[float,float],
@@ -220,7 +228,7 @@ class MapLoader:
 
     def print_yield_sign_priorities(self):
         """
-        For each give-way sign, print priority vs non-priority incoming nodes.
+        Debug helper: print priority vs non-priority incoming nodes for each give-way sign.
         """
         for idx, (sign_lat, sign_lon) in enumerate(self.yield_signs, start=1):
             sign_node = self._find_nearest_node(sign_lat, sign_lon)
@@ -230,23 +238,56 @@ class MapLoader:
                 continue
             out_node = outgoing[0]
             sign_coord = self.nodes[sign_node][:2]
-            out_coord  = self.nodes[out_node][:2]
-
+            out_coord = self.nodes[out_node][:2]
             angle_list = []
             for in_node in incoming:
                 in_coord = self.nodes[in_node][:2]
                 ang = MapLoader._angle_between(in_coord, sign_coord, out_coord)
                 angle_list.append((ang, in_node, in_coord))
             angle_list.sort(key=lambda x: x[0])
-
-            pri_ang, pri_node, pri_coord   = angle_list[0]
+            pri_ang, pri_node, pri_coord = angle_list[0]
             non_ang, non_node, non_coord = angle_list[-1]
-
             print(f"\nYield sign #{idx}:")
             print(f"  sign_node = {sign_node} (lat={sign_lat:.6f}, lon={sign_lon:.6f})")
-            print(f"  priority incoming   = {pri_node} "
-                  f"(angle={pri_ang:.1f}°, "
-                  f"lat={pri_coord[0]:.6f}, lon={pri_coord[1]:.6f})")
-            print(f"  non-priority incoming = {non_node} "
-                  f"(angle={non_ang:.1f}°, "
-                  f"lat={non_coord[0]:.6f}, lon={non_coord[1]:.6f})")
+            print(f"  priority incoming   = {pri_node} (angle={pri_ang:.1f}°, lat={pri_coord[0]:.6f}, lon={pri_coord[1]:.6f})")
+            print(f"  non-priority incoming = {non_node} (angle={non_ang:.1f}°, lat={non_coord[0]:.6f}, lon={non_coord[1]:.6f})")
+
+    def _build_crosswalk_points(self):
+        self.crosswalk_points = []
+        for entry in self.crosswalks + self.signalized_crosswalks:
+            if isinstance(entry, tuple) and len(entry) == 2:
+                lat, lon = entry
+                x = (lon - self.base_lon) * self.m_per_deg_lon
+                y = (lat - self.base_lat) * self.m_per_deg_lat
+                self.crosswalk_points.append((x, y))
+            elif isinstance(entry, list):
+                for lat, lon in entry:
+                    x = (lon - self.base_lon) * self.m_per_deg_lon
+                    y = (lat - self.base_lat) * self.m_per_deg_lat
+                    self.crosswalk_points.append((x, y))
+
+    def _build_crosswalk_segments(self):
+        """
+        For each crossing (node or way), build line-segments in projected x,y
+        to allow distance-to-segment tests anywhere along the crossing.
+        """
+        self.crosswalk_segments = []
+        # combine raw entries
+        for entry in self.crosswalks + self.signalized_crosswalks:
+            # single point → no segment, can skip or treat as tiny degenerate seg
+            if isinstance(entry, tuple) and len(entry) == 2:
+                continue
+            # list of coords → build consecutive segments
+            if isinstance(entry, list):
+                # project each node coord to x,y
+                projected = [
+                    (
+                        (lon - self.base_lon) * self.m_per_deg_lon,
+                        (lat - self.base_lat) * self.m_per_deg_lat
+                    )
+                    for (lat, lon) in entry
+                    if isinstance(lat, (int,float)) and isinstance(lon, (int,float))
+                ]
+                # make segments from consecutive points
+                for (x1,y1),(x2,y2) in zip(projected, projected[1:]):
+                    self.crosswalk_segments.append((x1,y1,x2,y2))

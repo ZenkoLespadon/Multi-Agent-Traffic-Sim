@@ -54,39 +54,39 @@ class SafetyDistanceRule(TrafficRule):
             if agent.current_edge == info['out_edge'] and agent.dist_on_edge <= self.post_threshold:
                 return desired_move
 
-        # 1) Compute safety buffer distances
-        dt = self.model.dt
-        v = agent.speed_m_s
-        reaction = v * agent.reaction_time
-        braking = (v * v) / (2 * agent.max_deceleration) if agent.max_deceleration > 0 else 0.0
-        travel = v * dt
-        safe_buffer = reaction + braking + travel + agent.extra_safety_distance
-
-        # 2) Check front agent
         front = getattr(agent, 'front_agent', None)
-        if front and getattr(front, 'alive', False):
-            # Euclidean gap using projected coords
-            dx = agent.x - front.x
-            dy = agent.y - front.y
-            gap = math.hypot(dx, dy)
+        if front and front.alive:
+            # conversion lat/lon → pixel une seule fois
+            px1, py1 = self.model.renderer.geo_to_pixel(agent.lat, agent.lon)
+            px2, py2 = self.model.renderer.geo_to_pixel(front.lat, front.lon)
 
-            # Adjust speed
+            # distance en pixels
+            dx_px = px1 - px2
+            dy_px = py1 - py2
+
+            # convertit en mètres
+            gap = math.hypot(dx_px, dy_px) * self.model.m_per_px
+
+            # puis le reste de ta logique inchangé
+            dt = self.model.dt
+            v = agent.speed_m_s
+            reaction = v * agent.reaction_time
+            braking = (v * v) / (2 * agent.max_deceleration) if agent.max_deceleration > 0 else 0.0
+            safe_buffer = reaction + braking + v * dt + agent.extra_safety_distance
+
             if gap <= safe_buffer:
-                dv = agent.max_deceleration * dt
-                agent.speed_m_s = max(0.0, v - dv)
+                agent.speed_m_s = max(0.0, v - agent.max_deceleration * dt)
             elif v < agent.desired_speed:
-                dv = agent.max_acceleration * dt
-                agent.speed_m_s = min(agent.desired_speed, v + dv)
+                agent.speed_m_s = min(agent.desired_speed, v + agent.max_acceleration * dt)
 
-            # Enforce minimum stop_gap
             required = max(agent.stop_gap, safe_buffer)
             if gap <= required:
                 return 0.0
             return min(desired_move, gap - required)
 
-        # 3) No front agent: accelerate if below desired
-        if v < agent.desired_speed:
-            dv = agent.max_acceleration * dt
-            agent.speed_m_s = min(agent.desired_speed, v + dv)
+        # sinon accélère si possible
+        if agent.speed_m_s < agent.desired_speed:
+            agent.speed_m_s = min(agent.desired_speed, agent.speed_m_s + agent.max_acceleration * self.model.dt)
 
         return desired_move
+

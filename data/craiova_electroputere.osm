@@ -44,22 +44,22 @@
   <node id='-26057' action='modify' visible='true' lat='44.3136055047' lon='23.83354126379' />
   <node id='-26058' action='modify' visible='true' lat='44.31371495319' lon='23.83357295867' />
   <node id='-26061' action='modify' visible='true' lat='44.31380026006' lon='23.83365762884' />
-  <node id='-26282' action='modify' visible='true' lat='44.31391592849' lon='23.83296865351' />
-  <node id='-26283' action='modify' visible='true' lat='44.31388242849' lon='23.83309745351' />
-  <node id='-26284' action='modify' visible='true' lat='44.3138571285' lon='23.83315995351' />
-  <node id='-26286' action='modify' visible='true' lat='44.31377953708' lon='23.83326358979' />
-  <node id='-26287' action='modify' visible='true' lat='44.31372481292' lon='23.83332835758' />
-  <node id='-26288' action='modify' visible='true' lat='44.31366220053' lon='23.83338830224' />
-  <node id='-26289' action='modify' visible='true' lat='44.31358712853' lon='23.83345525351' />
-  <node id='-26290' action='modify' visible='true' lat='44.31348742854' lon='23.83353865351' />
-  <node id='-26291' action='modify' visible='true' lat='44.31341865249' lon='23.83360809934' />
-  <node id='-26292' action='modify' visible='true' lat='44.31338759265' lon='23.8336645989' />
-  <node id='-26293' action='modify' visible='true' lat='44.31335653279' lon='23.83374590315' />
-  <node id='-26294' action='modify' visible='true' lat='44.31329687809' lon='23.83405458371' />
-  <node id='-26295' action='modify' visible='true' lat='44.31325694367' lon='23.83429642976' />
-  <node id='-26296' action='modify' visible='true' lat='44.31323746959' lon='23.83440598379' />
-  <node id='-26298' action='modify' visible='true' lat='44.31311722859' lon='23.83468355351' />
-  <node id='-26300' action='modify' visible='true' lat='44.31295982861' lon='23.83488695351'>
+  <node id='-26282' action='modify' visible='true' lat='44.31391567539' lon='23.83296794607' />
+  <node id='-26283' action='modify' visible='true' lat='44.31388217539' lon='23.83309674607' />
+  <node id='-26284' action='modify' visible='true' lat='44.3138568754' lon='23.83315924607' />
+  <node id='-26286' action='modify' visible='true' lat='44.31377928398' lon='23.83326288235' />
+  <node id='-26287' action='modify' visible='true' lat='44.31372455982' lon='23.83332765014' />
+  <node id='-26288' action='modify' visible='true' lat='44.31366194743' lon='23.8333875948' />
+  <node id='-26289' action='modify' visible='true' lat='44.31358687543' lon='23.83345454607' />
+  <node id='-26290' action='modify' visible='true' lat='44.31348717544' lon='23.83353794607' />
+  <node id='-26291' action='modify' visible='true' lat='44.31341839939' lon='23.8336073919' />
+  <node id='-26292' action='modify' visible='true' lat='44.31338733955' lon='23.83366389146' />
+  <node id='-26293' action='modify' visible='true' lat='44.31335627969' lon='23.83374519571' />
+  <node id='-26294' action='modify' visible='true' lat='44.31329662499' lon='23.83405387627' />
+  <node id='-26295' action='modify' visible='true' lat='44.31325669057' lon='23.83429572232' />
+  <node id='-26296' action='modify' visible='true' lat='44.31323721649' lon='23.83440527635' />
+  <node id='-26298' action='modify' visible='true' lat='44.31311697549' lon='23.83468284607' />
+  <node id='-26300' action='modify' visible='true' lat='44.31295957551' lon='23.83488624607'>
     <tag k='highway' v='give_way' />
   </node>
   <node id='-26416' action='modify' visible='true' lat='44.3135734564' lon='23.83594027701' />
@@ -91,7 +91,7 @@
   <node id='-26639' action='modify' visible='true' lat='44.313558984' lon='23.83485573023' />
   <node id='-26645' action='modify' visible='true' lat='44.31390704949' lon='23.83478407224' />
   <node id='-26651' action='modify' visible='true' lat='44.31399874912' lon='23.83476477971' />
-  <node id='-26746' action='modify' visible='true' lat='44.31318644279' lon='23.83455412256' />
+  <node id='-26746' action='modify' visible='true' lat='44.31318618969' lon='23.83455341512' />
   <node id='-26896' action='modify' visible='true' lat='44.31266937222' lon='23.83489181464' />
   <node id='-26906' action='modify' visible='true' lat='44.31260871168' lon='23.83490275349' />
   <node id='-27013' action='modify' visible='true' lat='44.3132809999' lon='23.83486028209' />
@@ -105,7 +105,8 @@
   <node id='-27174' action='modify' visible='true' lat='44.31347892066' lon='23.83697525503'>
     <tag k='highway' v='give_way' />
   </node>
-  <node id='-27204' action='modify' visible='true' lat='44.31304345566' lon='23.83479509887' />
+  <node id='-27204' action='modify' visible='true' lat='44.31304320256' lon='23.83479439143' />
+  <node id='-27214' action='modify' visible='true' lat='44.3131883595' lon='23.8345452334' />
   <node id='265886029' action='modify' timestamp='2019-09-05T18:21:23Z' uid='2112541' user='ted3sco' visible='true' version='75' changeset='74147161' lat='44.31377331175' lon='23.83385688628' />
   <node id='307997245' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='32' changeset='85513526' lat='44.3136813' lon='23.8350348' />
   <node id='307997267' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='36' changeset='85513526' lat='44.3137425' lon='23.8353922' />
@@ -123,7 +124,7 @@
   <node id='317729993' timestamp='2015-06-09T20:21:21Z' uid='2112541' user='ted3sco' visible='true' version='13' changeset='31854987' lat='44.3134801' lon='23.8334755' />
   <node id='317729994' timestamp='2019-07-19T19:28:44Z' uid='2112541' user='ted3sco' visible='true' version='13' changeset='72443960' lat='44.3133345' lon='23.8336817' />
   <node id='317729995' timestamp='2019-07-19T19:28:44Z' uid='2112541' user='ted3sco' visible='true' version='13' changeset='72443960' lat='44.3132476' lon='23.8342351' />
-  <node id='317729997' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='15' changeset='105172064' lat='44.313167' lon='23.8345214'>
+  <node id='317729997' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='15' changeset='105172064' lat='44.31316936239' lon='23.83452583919'>
     <tag k='crossing' v='traffic_signals' />
     <tag k='highway' v='crossing' />
   </node>
@@ -436,7 +437,7 @@
   <node id='3584250222' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='105172064' lat='44.3139858' lon='23.8325422'>
     <tag k='railway' v='switch' />
   </node>
-  <node id='3584250223' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='105172064' lat='44.3131921' lon='23.8345424'>
+  <node id='3584250223' action='delete' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='4' changeset='105172064' lat='44.31319121336' lon='23.8345414264'>
     <tag k='crossing' v='marked' />
     <tag k='railway' v='tram_crossing' />
   </node>
@@ -1597,7 +1598,7 @@
     <tag k='surface' v='asphalt' />
     <tag k='surface_survey' v='2020OCT_' />
   </way>
-  <way id='197184378' timestamp='2024-03-14T14:18:42Z' uid='16131251' user='Cătălin Topală' visible='true' version='13' changeset='148644167'>
+  <way id='197184378' action='modify' timestamp='2024-03-14T14:18:42Z' uid='16131251' user='Cătălin Topală' visible='true' version='13' changeset='148644167'>
     <nd ref='3584250222' />
     <nd ref='6632081938' />
     <nd ref='6632081939' />
@@ -1613,7 +1614,7 @@
     <nd ref='6632081946' />
     <nd ref='6632081945' />
     <nd ref='8758087810' />
-    <nd ref='3584250223' />
+    <nd ref='-27214' />
     <nd ref='2074790406' />
     <nd ref='3584250224' />
     <nd ref='2074790419' />
@@ -2121,26 +2122,24 @@
     <tag k='surface' v='paved' />
     <tag k='tram' v='yes' />
   </way>
-  <way id='704282849' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='105172064'>
+  <way id='704282849' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='105172064'>
     <nd ref='2077016511' />
     <nd ref='8758087814' />
     <nd ref='6612849178' />
     <tag k='footway' v='sidewalk' />
     <tag k='highway' v='footway' />
   </way>
-  <way id='704282850' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='72230738'>
+  <way id='704282850' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='72230738'>
     <nd ref='6612849178' />
     <nd ref='2074733685' />
     <tag k='crossing' v='marked' />
-    <tag k='footway' v='crossing' />
-    <tag k='highway' v='footway' />
+    <tag k='highway' v='crossing' />
   </way>
-  <way id='704282851' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='72230738'>
+  <way id='704282851' action='modify' timestamp='2019-07-14T11:50:30Z' uid='2112541' user='ted3sco' visible='true' version='1' changeset='72230738'>
     <nd ref='6612849178' />
     <nd ref='2077008772' />
     <tag k='crossing' v='marked' />
-    <tag k='footway' v='crossing' />
-    <tag k='highway' v='footway' />
+    <tag k='highway' v='crossing' />
   </way>
   <way id='704282852' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='105172064'>
     <nd ref='6612849180' />
@@ -2176,12 +2175,11 @@
     <tag k='incline' v='up' />
     <tag k='surface' v='concrete' />
   </way>
-  <way id='714693092' timestamp='2020-04-15T16:59:36Z' uid='11015062' user='Design your City' visible='true' version='2' changeset='83604026'>
+  <way id='714693092' action='modify' timestamp='2020-04-15T16:59:36Z' uid='11015062' user='Design your City' visible='true' version='2' changeset='83604026'>
     <nd ref='317729866' />
     <nd ref='6717969732' />
-    <tag k='crossing' v='marked' />
-    <tag k='footway' v='crossing' />
-    <tag k='highway' v='footway' />
+    <tag k='crossing' v='traffic_signals' />
+    <tag k='highway' v='crossing' />
   </way>
   <way id='714693093' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='105172064'>
     <nd ref='2077016511' />
@@ -2190,8 +2188,7 @@
     <nd ref='2077016508' />
     <nd ref='7406400896' />
     <tag k='crossing' v='traffic_signals' />
-    <tag k='footway' v='crossing' />
-    <tag k='highway' v='footway' />
+    <tag k='highway' v='crossing' />
     <tag k='kerb' v='raised' />
     <tag k='surface' v='asphalt' />
     <tag k='tactile_paving' v='no' />
@@ -2236,14 +2233,13 @@
     <tag k='highway' v='footway' />
     <tag k='surface' v='paved' />
   </way>
-  <way id='792232933' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='85513526'>
+  <way id='792232933' action='modify' timestamp='2020-05-20T18:16:10Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='85513526'>
     <nd ref='1909171171' />
     <nd ref='6632081936' />
     <nd ref='7541991094' />
     <nd ref='2074766665' />
     <tag k='crossing' v='marked' />
-    <tag k='footway' v='crossing' />
-    <tag k='highway' v='footway' />
+    <tag k='highway' v='crossing' />
   </way>
   <way id='792232936' timestamp='2024-03-14T14:18:42Z' uid='16131251' user='Cătălin Topală' visible='true' version='4' changeset='148644167'>
     <nd ref='2074766681' />
@@ -2259,15 +2255,14 @@
     <tag k='railway' v='tram' />
     <tag k='voltage' v='600' />
   </way>
-  <way id='792232937' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='105172064'>
+  <way id='792232937' action='modify' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='3' changeset='105172064'>
     <nd ref='6717969732' />
     <nd ref='8758087811' />
     <nd ref='7406400898' />
     <nd ref='6612849184' />
-    <nd ref='3584250223' />
     <nd ref='317729997' />
-    <tag k='footway' v='sidewalk' />
-    <tag k='highway' v='footway' />
+    <tag k='crossing' v='traffic_signals' />
+    <tag k='highway' v='crossing' />
   </way>
   <way id='792232940' timestamp='2021-05-23T15:22:42Z' uid='2112541' user='ted3sco' visible='true' version='2' changeset='105172064'>
     <nd ref='7406400898' />

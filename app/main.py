@@ -21,11 +21,10 @@ def load_map_loader(path: str) -> MapLoader:
 def init_sim(map_renderer):
     st.session_state.model = TrafficModel(
         osm_file=OSM_FILE,
-        num_peds=200,
-        num_cars=150,
+        num_peds=20,
+        num_cars=50,
         min_car_gap=10,
         dt=DT,
-        seed=42
     )
     st.session_state.renderer = Renderer(map_renderer)
 

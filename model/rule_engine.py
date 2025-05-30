@@ -1,6 +1,7 @@
 # traffic/rule_engine.py
 from line_profiler import profile
 
+from model.pedestrian_crossing_rule import PedestrianCrossingRule
 from model.red_light_rule import RedLightRule
 from model.safety_distance_rule import SafetyDistanceRule
 from model.yield_rule import YieldRule
@@ -10,8 +11,9 @@ class RuleEngine:
     def __init__(self, model):
         self.rules = [
             RedLightRule(model),
-            YieldRule(model),
+            PedestrianCrossingRule(model),
             SafetyDistanceRule(model),
+            YieldRule(model),
         ]
 
     @profile

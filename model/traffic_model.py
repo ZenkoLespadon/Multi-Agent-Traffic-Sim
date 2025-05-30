@@ -1,13 +1,14 @@
 # agents/traffic_model.py
-
 import math
+
+import numpy as np
 from mesa import Model
 from agents.pedestrian_agent import PedestrianAgent
 from agents.car_agent import CarAgent
 from mapping.map_loader import MapLoader
+from mapping.map_renderer import MapRenderer
 from model.rule_engine import RuleEngine
-from model.safety_distance_rule import calculate_bearing, angle_difference, ANGLE_THRESHOLD
-import numpy as np
+from model.safety_distance_rule import calculate_bearing, ANGLE_THRESHOLD
 
 class TrafficModel(Model):
     """Mesa model for pedestrians, cars, traffic lights, and trip-time tracking."""
@@ -22,6 +23,8 @@ class TrafficModel(Model):
     ):
         super().__init__(seed=seed)
         self.osm_map         = MapLoader(osm_file)
+        self.renderer = MapRenderer(self.osm_map, figsize=(8,6), dpi=100)
+        self.m_per_px = self.renderer.m_per_px
         self.dt              = dt
         self.min_gap         = min_car_gap
         self.num_peds        = num_peds
