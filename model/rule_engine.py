@@ -1,4 +1,5 @@
-# traffic/rule_engine.py
+# model/rule_engine.py
+
 from line_profiler import profile
 
 from model.pedestrian_crossing_rule import PedestrianCrossingRule
@@ -8,6 +9,8 @@ from model.yield_rule import YieldRule
 
 
 class RuleEngine:
+    """Apply each traffic rule in sequence to determine max allowed move."""
+
     def __init__(self, model):
         self.rules = [
             RedLightRule(model),
@@ -21,6 +24,6 @@ class RuleEngine:
         move = desired_move
         for rule in self.rules:
             move = rule.max_advance(agent, move)
-            if move <= 0:
+            if move <= 0.0:
                 break
         return move

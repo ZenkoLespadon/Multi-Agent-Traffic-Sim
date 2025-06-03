@@ -1,6 +1,6 @@
-# agents/traffic_model.py
-import math
+# model/traffic_model.py
 
+import math
 import numpy as np
 from mesa import Model
 from agents.pedestrian_agent import PedestrianAgent
@@ -10,8 +10,10 @@ from mapping.map_renderer import MapRenderer
 from model.rule_engine import RuleEngine
 from model.safety_distance_rule import calculate_bearing, ANGLE_THRESHOLD
 
+
 class TrafficModel(Model):
     """Mesa model for pedestrians, cars, traffic lights, and trip-time tracking."""
+
     def __init__(
         self,
         osm_file: str,
@@ -19,16 +21,16 @@ class TrafficModel(Model):
         num_cars: int = 20,
         min_car_gap: float = 30.0,
         dt: float = 0.1,
-        seed=None
+        seed=None,
     ):
         super().__init__(seed=seed)
-        self.osm_map         = MapLoader(osm_file)
-        self.renderer = MapRenderer(self.osm_map, figsize=(8,6), dpi=100)
+        self.osm_map = MapLoader(osm_file)
+        self.renderer = MapRenderer(self.osm_map, figsize=(8, 6), dpi=100)
         self.m_per_px = self.renderer.m_per_px
-        self.dt              = dt
-        self.min_gap         = min_car_gap
-        self.num_peds        = num_peds
-        self.num_cars        = num_cars
+        self.dt = dt
+        self.min_gap = min_car_gap
+        self.num_peds = num_peds
+        self.num_cars = num_cars
         self.completed_trips = 0
         self.total_trip_time = 0.0
 
@@ -38,26 +40,29 @@ class TrafficModel(Model):
         lons = np.array([coord[1] for coord in nodes])
         self._base_lat = float(lats.mean())
         self._base_lon = float(lons.mean())
-        self._m_per_deg_lat = 111_320
-        self._m_per_deg_lon = 111_320 * math.cos(math.radians(self._base_lat))
+        self._m_per_deg_lat = 111_320.0
+        self._m_per_deg_lon = 111_320.0 * math.cos(math.radians(self._base_lat))
 
-        # Traffic signals
+        # Setup traffic signals (green/red cycles)
         self.signals = {}
         green_duration, red_duration = 30.0, 30.0
         for lat, lon in self.osm_map.traffic_signals:
             node = self.osm_map._find_nearest_node(lat, lon)
             self.signals[node] = {
-                "state": "green", "timer": 0.0,
+                "state": "green",
+                "timer": 0.0,
                 "green_duration": green_duration,
                 "red_duration": red_duration,
             }
 
-        # Rule engine and spawn pedestrians
+        # Instantiate RuleEngine
         self.rule_engine = RuleEngine(self)
+
+        # Spawn pedestrians
         for _ in range(self.num_peds):
             PedestrianAgent(self)
 
-        # Spawn cars with minimal spacing
+        # Spawn cars, ensuring minimum spacing at spawn
         cars = []
         attempts = 0
         while len(cars) < self.num_cars and attempts < self.num_cars * 10:
@@ -65,9 +70,13 @@ class TrafficModel(Model):
             car = CarAgent(self)
             if not getattr(car, "alive", False):
                 continue
+
             too_close = False
             for other in cars:
-                if self.osm_map.haversine(car.lat, car.lon, other.lat, other.lon) < self.min_gap:
+                if (
+                    self.osm_map.haversine(car.lat, car.lon, other.lat, other.lon)
+                    < self.min_gap
+                ):
                     too_close = True
                     car.remove()
                     break
@@ -89,10 +98,10 @@ class TrafficModel(Model):
             elif sig["state"] == "red" and sig["timer"] >= sig["red_duration"]:
                 sig.update(state="green", timer=0.0)
 
-        # 2) Move all agents (cars consult RuleEngine internally)
+        # 2) Move all agents (cars now handle braking/acceleration in their step())
         self.agents.do("step")
 
-        # 3) Vectorized front_agent assignment
+        # 3) Assign front_agent to each car via vectorized computation
         cars = [c for c in self.agents_by_type[CarAgent] if getattr(c, "alive", False)]
         n = len(cars)
         if n < 2:
@@ -105,34 +114,37 @@ class TrafficModel(Model):
         xs = (lon_arr - self._base_lon) * self._m_per_deg_lon
         ys = (lat_arr - self._base_lat) * self._m_per_deg_lat
 
-        # 3b) Compute edge bearings
-        edge_bear = np.array([
-            calculate_bearing(
-                *self.osm_map.nodes[c.current_edge[0]][:2],
-                *self.osm_map.nodes[c.current_edge[1]][:2]
-            ) for c in cars
-        ])
+        # 3b) Compute bearings of each car's current edge
+        edge_bear = np.array(
+            [
+                calculate_bearing(
+                    *self.osm_map.nodes[c.current_edge[0]][:2],
+                    *self.osm_map.nodes[c.current_edge[1]][:2],
+                )
+                for c in cars
+            ]
+        )
 
-        # 3c) Pairwise differences
+        # 3c) Pairwise differences in x/y
         dx = xs[np.newaxis, :] - xs[:, np.newaxis]
         dy = ys[np.newaxis, :] - ys[:, np.newaxis]
 
         # 3d) Edge alignment mask
         eb_diff = np.abs(edge_bear[:, None] - edge_bear[None, :])
-        eb_diff = np.minimum(eb_diff, 360 - eb_diff)
+        eb_diff = np.minimum(eb_diff, 360.0 - eb_diff)
         mask_edge = eb_diff <= ANGLE_THRESHOLD
 
         # 3e) Direction alignment mask
-        dir_bear = (np.degrees(np.arctan2(dx, dy)) + 360) % 360
+        dir_bear = (np.degrees(np.arctan2(dx, dy)) + 360.0) % 360.0
         db_diff = np.abs(dir_bear - edge_bear[:, None])
-        db_diff = np.minimum(db_diff, 360 - db_diff)
+        db_diff = np.minimum(db_diff, 360.0 - db_diff)
         mask_dir = db_diff <= ANGLE_THRESHOLD
 
-        # exclude self
+        # Exclude self
         mask = mask_edge & mask_dir
         np.fill_diagonal(mask, False)
 
-        # 3f) Compute distances squared
+        # 3f) Compute squared distances
         dist_sq = dx * dx + dy * dy
         dist_sq[~mask] = np.inf
 

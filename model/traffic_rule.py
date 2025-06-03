@@ -1,10 +1,12 @@
-# traffic/rules/base.py
+# model/traffic_rule.py
 
 from abc import ABC, abstractmethod
 from agents.car_agent import CarAgent
 
+
 class TrafficRule(ABC):
     """Abstract base for a traffic rule."""
+
     def __init__(self, model):
         self.model = model
 
