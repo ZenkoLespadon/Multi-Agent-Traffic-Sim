@@ -63,15 +63,7 @@ class SafetyDistanceRule(TrafficRule):
             braking = (v * v) / (2.0 * agent.max_deceleration) if agent.max_deceleration > 0 else 0.0
             safe_buffer = reaction + braking + v * dt + agent.extra_safety_distance
 
-            # Required distance before we must be fully stopped
-            required = max(agent.stop_gap, safe_buffer)
-
-            # If the actual gap is too small, we cannot move forward
-            if gap <= required:
-                return 0.0
-
-            # Otherwise, allow up to gap - required
-            return min(desired_move, gap - required)
+            return min(desired_move, gap - safe_buffer)
 
         # 3) No car in front => free to go at desired_move
         return desired_move

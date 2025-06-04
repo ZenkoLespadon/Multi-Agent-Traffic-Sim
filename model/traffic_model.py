@@ -45,7 +45,7 @@ class TrafficModel(Model):
 
         # Setup traffic signals (green/red cycles)
         self.signals = {}
-        green_duration, red_duration = 30.0, 30.0
+        green_duration, red_duration = 5.0, 30.0
         for lat, lon in self.osm_map.traffic_signals:
             node = self.osm_map._find_nearest_node(lat, lon)
             self.signals[node] = {

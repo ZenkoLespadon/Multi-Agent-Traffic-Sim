@@ -16,8 +16,7 @@ class CarAgent(Agent):
         reaction_time: float = 0.0,
         max_deceleration: float = 10.0,
         max_acceleration: float = 5.0,
-        extra_safety_distance: float = 2.0,
-        stop_gap: float = 5.5,
+        extra_safety_distance: float = 5.5,
     ):
         super().__init__(model)
         self.osm_map = model.osm_map
@@ -30,7 +29,6 @@ class CarAgent(Agent):
         self.max_deceleration = max_deceleration
         self.max_acceleration = max_acceleration
         self.extra_safety_distance = extra_safety_distance
-        self.stop_gap = stop_gap
 
         # Counter for consecutive acceleration ticks to ramp up smoothly
         self.accel_ticks = 0
@@ -172,12 +170,6 @@ class CarAgent(Agent):
         # Compute how far we could move this tick at DESIRED_SPEED
         max_desired_move = self.desired_speed * self.model.dt
         allowed_move = self.model.rule_engine.compute_move(self, max_desired_move)
-
-        if allowed_move <= 0.0:
-            # Must stay stopped; reset speed and accel counter
-            self.speed_m_s = 0.0
-            self.accel_ticks = 0
-            return
 
         # Compute actual desired move based on current speed
         desired_move = self.speed_m_s * self.model.dt

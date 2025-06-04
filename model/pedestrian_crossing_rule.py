@@ -9,7 +9,7 @@ class PedestrianCrossingRule(TrafficRule):
     """
     Cars must yield to pedestrians on crosswalks:
       - If a pedestrian’s `on_crosswalk` is True and within YIELD_DIST meters,
-        then the car must come to a stop `stop_gap` meters before that pedestrian.
+        then the car must come to a stop `extra_safety_gap` meters before that pedestrian.
     """
 
     YIELD_DIST = 20.0  # meters detection range
@@ -30,7 +30,7 @@ class PedestrianCrossingRule(TrafficRule):
             dy = agent.y - ped.y
             if dx*dx + dy*dy <= self.YIELD_DIST ** 2:
                 dist = math.hypot(dx, dy)
-                stop_distance = max(0.0, dist - agent.stop_gap)
+                stop_distance = max(0.0, dist - agent.extra_safety_distance)
                 return min(desired_move, stop_distance)
 
         return desired_move
