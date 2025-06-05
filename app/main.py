@@ -23,8 +23,9 @@ def init_sim(map_renderer):
         osm_file=OSM_FILE,
         num_peds=20,
         num_cars=50,
-        min_car_gap=10,
+        min_car_gap=20,
         dt=DT,
+        scenario="icy_road",
     )
     st.session_state.renderer = Renderer(map_renderer)
 

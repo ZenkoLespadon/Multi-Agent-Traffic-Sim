@@ -7,7 +7,7 @@ class PedestrianAgent(Agent):
     """Agent piéton sur le graphe de trottoirs, avec projection pour x, y,
     suivant un trajet aléatoire renouvelé à chaque arrivée sans téléportation,"""
 
-    DETECT_RADIUS = 1.5  # meters
+    DETECT_RADIUS = 2  # meters
 
     def __init__(self, model, speed_kmh: float = 5.0):
         super().__init__(model)

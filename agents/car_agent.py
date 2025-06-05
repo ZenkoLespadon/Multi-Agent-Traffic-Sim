@@ -13,7 +13,7 @@ class CarAgent(Agent):
         self,
         model,
         speed_kmh: float = 50,
-        reaction_time: float = 0.0,
+        reaction_time: float = 1.0,
         max_deceleration: float = 10.0,
         max_acceleration: float = 5.0,
         extra_safety_distance: float = 5.5,
@@ -29,6 +29,9 @@ class CarAgent(Agent):
         self.max_deceleration = max_deceleration
         self.max_acceleration = max_acceleration
         self.extra_safety_distance = extra_safety_distance
+
+        # Awareness of ice (set by model if scenario icy_road)
+        self.aware_of_ice = False
 
         # Counter for consecutive acceleration ticks to ramp up smoothly
         self.accel_ticks = 0
@@ -118,6 +121,7 @@ class CarAgent(Agent):
         """
         Brake so that the car moves exactly `allowed_distance` this tick,
         applying up to max_deceleration. Updates speed and advances position.
+        In icy_road scenario, 10% chance to reduce braking power by 70%.
         """
         dt = self.model.dt
         v_old = self.speed_m_s
@@ -128,7 +132,16 @@ class CarAgent(Agent):
         # Solve for required deceleration:
         #   v_old * dt + 0.5 * a * dt^2 = allowed_distance
         a_needed = 2.0 * (allowed_distance - v_old * dt) / (dt * dt)
-        a = max(a_needed, -self.max_deceleration)  # cap deceleration
+
+        # Determine deceleration cap
+        decel_cap = self.max_deceleration
+        if self.model.scenario == "icy_road":
+            # 10% chance to lose braking power
+            if random.random() < 0.1:
+                decel_cap = self.max_deceleration * 0.3
+
+        # Cap deceleration
+        a = max(a_needed, -decel_cap)
 
         # Compute new speed
         v_new = max(0.0, v_old + a * dt)

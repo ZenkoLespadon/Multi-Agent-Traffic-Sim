@@ -2,6 +2,7 @@
 
 import math
 import numpy as np
+import random
 from mesa import Model
 from agents.pedestrian_agent import PedestrianAgent
 from agents.car_agent import CarAgent
@@ -12,7 +13,9 @@ from model.safety_distance_rule import calculate_bearing, ANGLE_THRESHOLD
 
 
 class TrafficModel(Model):
-    """Mesa model for pedestrians, cars, traffic lights, and trip-time tracking."""
+    """Mesa model for pedestrians, cars, traffic lights, and trip-time tracking.
+    Supports two scenarios: "default" and "icy_road".
+    """
 
     def __init__(
         self,
@@ -21,6 +24,7 @@ class TrafficModel(Model):
         num_cars: int = 20,
         min_car_gap: float = 30.0,
         dt: float = 0.1,
+        scenario: str = "default",
         seed=None,
     ):
         super().__init__(seed=seed)
@@ -34,6 +38,9 @@ class TrafficModel(Model):
         self.completed_trips = 0
         self.total_trip_time = 0.0
 
+        # Scenario selection
+        self.scenario = scenario
+
         # Precompute projection parameters (fixed map center)
         nodes = list(self.osm_map.nodes.values())
         lats = np.array([coord[0] for coord in nodes])
@@ -45,7 +52,7 @@ class TrafficModel(Model):
 
         # Setup traffic signals (green/red cycles)
         self.signals = {}
-        green_duration, red_duration = 5.0, 30.0
+        green_duration, red_duration = 30.0, 30.0
         for lat, lon in self.osm_map.traffic_signals:
             node = self.osm_map._find_nearest_node(lat, lon)
             self.signals[node] = {
@@ -70,6 +77,10 @@ class TrafficModel(Model):
             car = CarAgent(self)
             if not getattr(car, "alive", False):
                 continue
+
+            # Assign ice awareness if in icy_road scenario
+            if self.scenario == "icy_road":
+                car.aware_of_ice = random.random() < 0.5
 
             too_close = False
             for other in cars:

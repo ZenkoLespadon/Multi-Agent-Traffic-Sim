@@ -27,6 +27,7 @@ class SafetyDistanceRule(TrafficRule):
     Enforces minimum safety distances between cars,
     using projected coordinates for efficient computations,
     with exceptions for priority edges.
+    Takes into account icy_road scenario: aware drivers increase extra safety distance.
     """
 
     def __init__(self, model):
@@ -61,9 +62,24 @@ class SafetyDistanceRule(TrafficRule):
             v = agent.speed_m_s
             reaction = v * agent.reaction_time
             braking = (v * v) / (2.0 * agent.max_deceleration) if agent.max_deceleration > 0 else 0.0
-            safe_buffer = reaction + braking + v * dt + agent.extra_safety_distance
 
-            return min(desired_move, gap - safe_buffer)
+            # Determine extra safety distance:
+            extra = agent.extra_safety_distance
+            if self.model.scenario == "icy_road" and getattr(agent, "aware_of_ice", False):
+                # Aware drivers double their extra safety distance on ice
+                extra = extra * 2.0
+
+            safe_buffer = reaction + braking + v * dt + extra
+
+            # Required distance before we must be fully stopped
+            required = safe_buffer
+
+            # If actual gap is too small, cannot move forward
+            if gap <= required:
+                return 0.0
+
+            # Otherwise, allow up to gap - required
+            return min(desired_move, gap - required)
 
         # 3) No car in front => free to go at desired_move
         return desired_move

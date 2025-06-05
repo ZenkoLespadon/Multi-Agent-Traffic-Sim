@@ -1,3 +1,5 @@
+# mapping/map_renderer.py
+
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 import io
@@ -24,7 +26,8 @@ class MapRenderer:
         for path in self.data.routes:
             seg = [(self.data.nodes[n][1], self.data.nodes[n][0])
                    for n in path if n in self.data.nodes]
-            if len(seg) >= 2: route_segs.append(seg)
+            if len(seg) >= 2:
+                route_segs.append(seg)
         ax.add_collection(LineCollection(route_segs, colors='black', linewidths=1.5))
 
         # sidewalks
@@ -32,36 +35,43 @@ class MapRenderer:
         for nds in self.data.sidewalks:
             seg = [(self.data.nodes[n][1], self.data.nodes[n][0])
                    for n in nds if n in self.data.nodes]
-            if len(seg) >= 2: sw_segs.append(seg)
-        ax.add_collection(LineCollection(sw_segs,
-                                         colors='purple',
-                                         linewidths=1.5,
-                                         linestyles='dashed'))
+            if len(seg) >= 2:
+                sw_segs.append(seg)
+        ax.add_collection(LineCollection(
+            sw_segs,
+            colors='purple',
+            linewidths=1.5,
+            linestyles='dashed'
+        ))
 
-        # crossings & signalized
-        for coords, color in ((self.data.crosswalks, 'deepskyblue'),
-                              (self.data.signalized_crosswalks, 'limegreen')):
+        # crossings & signalized crosswalks
+        for coords, color in (
+            (self.data.crosswalks, 'deepskyblue'),
+            (self.data.signalized_crosswalks, 'limegreen')
+        ):
             segs = [
                 [(lon, lat) for lat, lon in seg]
-                for seg in coords if isinstance(seg, list) and len(seg) >= 2
+                for seg in coords
+                if isinstance(seg, list) and len(seg) >= 2
             ]
             ax.add_collection(LineCollection(segs, colors=color, linewidths=2))
-            pts = [(lon, lat) for item in coords if isinstance(item, tuple) for lat, lon in [item]]
+            pts = [
+                (lon, lat)
+                for item in coords
+                if isinstance(item, tuple)
+                for lat, lon in [item]
+            ]
             if pts:
                 xs, ys = zip(*pts)
                 ax.scatter(xs, ys, s=30, color=color, zorder=5)
-
-        # traffic signals
-        ts = [(lon, lat) for lat, lon in self.data.traffic_signals]
-        if ts:
-            xs, ys = zip(*ts)
-            ax.scatter(xs, ys, s=80, color='red', marker='o', zorder=10)
 
         # give-way signs as red upward triangles
         yield_pts = [(lon, lat) for lat, lon in self.data.yield_signs]
         if yield_pts:
             xs, ys = zip(*yield_pts)
             ax.scatter(xs, ys, s=100, color='red', marker='^', zorder=15)
+
+        # NOTE: traffic signals removed from the static background
 
         ax.axis('off')
         fig.canvas.draw()
@@ -82,7 +92,7 @@ class MapRenderer:
         h_m = self.data.haversine(lat_min, lon_min, lat_max, lon_min)
         self.m_per_px_x = w_m / self._width
         self.m_per_px_y = h_m / self._height
-        self.m_per_px   = (self.m_per_px_x + self.m_per_px_y) / 2
+        self.m_per_px = (self.m_per_px_x + self.m_per_px_y) / 2
 
     def get_background(self) -> bytes:
         return self._background_png
