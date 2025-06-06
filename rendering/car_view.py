@@ -5,8 +5,8 @@ import math
 class CarView:
     """
     Draws vehicles with real-world dimensions on the map,
-    oriented along the road direction. Vehicles aware of ice are light blue,
-    unaware vehicles are dark blue.
+    oriented along the road direction. Vehicles slipping on ice are colored #7a92c1,
+    vehicles aware of ice are light blue, unaware vehicles are dark blue.
     """
     def __init__(self, map_renderer, width_m: float = 4.2, length_m: float = 1.8):
         """
@@ -18,13 +18,18 @@ class CarView:
         self.width_m = width_m
         self.length_m = length_m
 
-        # Define colors for ice awareness
-        self.color_aware = "#068bff"   # light blue
-        self.color_unaware = "#064aff" # dark blue
+        # Define colors
+        self.color_slipping = "#7a92c1"   # color when slipping
+        self.color_aware = "#068bff"      # light blue for ice-aware
+        self.color_unaware = "#064aff"    # dark blue for ice-unaware
 
     def draw(self, draw, vehicle):
-        # Choose color based on ice awareness
-        color = self.color_aware if getattr(vehicle, "aware_of_ice", False) else self.color_unaware
+        # If the vehicle is currently slipping, override color
+        if getattr(vehicle, "slip_ticks_remaining", 0) > 0:
+            color = self.color_slipping
+        else:
+            # Choose color based on ice awareness
+            color = self.color_aware if getattr(vehicle, "aware_of_ice", False) else self.color_unaware
 
         # Center position of the vehicle in pixels
         x, y = self.map_renderer.geo_to_pixel(vehicle.lat, vehicle.lon)

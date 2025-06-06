@@ -1,11 +1,12 @@
+# agents/pedestrian_agent.py
+
 import math
 import random
 from mesa import Agent
 from networkx import NetworkXNoPath, shortest_path
 
 class PedestrianAgent(Agent):
-    """Agent piéton sur le graphe de trottoirs, avec projection pour x, y,
-    suivant un trajet aléatoire renouvelé à chaque arrivée sans téléportation,"""
+    """Pedestrian on a sidewalk graph with random paths, now subject to traffic rules."""
 
     DETECT_RADIUS = 2  # meters
 
@@ -15,31 +16,23 @@ class PedestrianAgent(Agent):
         self.speed_m_s    = speed_kmh * 1000 / 3600
         self.on_crosswalk = False
 
-        # Génère un trajet aléatoire initial depuis un noeud random
         self._generate_random_path()
         self.dist_on_edge = 0.0
         self.alive        = True
         self._update_position()
 
     def _generate_random_path(self, start_node=None):
-        """
-        Sélectionne un nœud de départ (start_node ou aléatoire) et un nœud d'arrivée aléatoire,
-        puis calcule le plus court chemin sans se téléporter.
-        """
         G = self.osm_map.sidewalk_graph
         nodes = list(G.nodes)
-        # Choisir le point de départ
         if start_node is None or start_node not in nodes:
             src = random.choice(nodes)
         else:
             src = start_node
 
-        # Choisir destination différente
         dst = src
         while dst == src:
             dst = random.choice(nodes)
 
-        # Calcul du chemin
         try:
             path = shortest_path(G, src, dst)
         except NetworkXNoPath:
@@ -53,7 +46,6 @@ class PedestrianAgent(Agent):
         self.current_edge = (path[0], path[1])
 
     def _update_position(self):
-        """Interpole lat/lon et x/y projeté selon dist_on_edge."""
         u, v = self.current_edge
         G = self.osm_map.sidewalk_graph
         L = G[u][v]['weight']
@@ -72,7 +64,7 @@ class PedestrianAgent(Agent):
         self.y = y1 + (y2 - y1) * frac
 
     def _advance(self, distance: float):
-        """Avance le piéton le long du trottoir de `distance` mètres."""
+        """Move the pedestrian along the sidewalk by `distance` meters."""
         G = self.osm_map.sidewalk_graph
         d = distance
         while d > 0 and self.alive:
@@ -99,23 +91,33 @@ class PedestrianAgent(Agent):
 
     @staticmethod
     def _point_to_segment_dist_sq(px, py, x1, y1, x2, y2):
-        """Renvoie le carré de la distance du point (px,py) au segment [(x1,y1),(x2,y2)]."""
         dx, dy = x2 - x1, y2 - y1
         if dx == 0 and dy == 0:
-            return (px - x1)**2 + (py - y1)**2
-        t = ((px - x1)*dx + (py - y1)*dy) / (dx*dx + dy*dy)
+            return (px - x1) ** 2 + (py - y1) ** 2
+        t = ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)
         t = max(0.0, min(1.0, t))
         qx = x1 + t * dx
         qy = y1 + t * dy
-        return (px - qx)**2 + (py - qy)**2
+        return (px - qx) ** 2 + (py - qy) ** 2
 
     def step(self):
-        """Avance et détecte si le piéton est sur un passage piéton."""
-        # 1) Avance
+        """Advance and detect if the pedestrian is on a crosswalk, but first
+        ask every traffic rule how far this agent is allowed to move."""
         dt = self.model.dt
-        self._advance(self.speed_m_s * dt)
+        desired_move = self.speed_m_s * dt
 
-        # 2) Détection crossing via segments projetés
+        # 1) Ask each rule for its allowed advance
+        #    We assume model.rule_engine.rules is a list of rule instances
+        #    and each rule implements max_advance(agent, desired_move).
+        allowed_move = desired_move
+        for rule in self.model.rule_engine.rules:
+            allowed_move = rule.max_advance(self, allowed_move)
+
+        # If allowed_move is zero, the rule has blocked movement (e.g. waiting on a crosswalk)
+        if allowed_move > 0:
+            self._advance(allowed_move)
+
+        # 2) After moving (or being blocked), re‐compute on_crosswalk status
         self.on_crosswalk = False
         rad_sq = self.DETECT_RADIUS ** 2
         for x1, y1, x2, y2 in self.osm_map.crosswalk_segments:

@@ -1,5 +1,3 @@
-# mapping/map_renderer.py
-
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 import io
@@ -21,7 +19,7 @@ class MapRenderer:
         fig, ax = plt.subplots(figsize=self.figsize, dpi=self.dpi)
         ax.set_position([0, 0, 1, 1])
 
-        # routes
+        # 1) Draw all road routes in black
         route_segs = []
         for path in self.data.routes:
             seg = [(self.data.nodes[n][1], self.data.nodes[n][0])
@@ -30,7 +28,7 @@ class MapRenderer:
                 route_segs.append(seg)
         ax.add_collection(LineCollection(route_segs, colors='black', linewidths=1.5))
 
-        # sidewalks
+        # 2) Draw sidewalks as dashed purple lines
         sw_segs = []
         for nds in self.data.sidewalks:
             seg = [(self.data.nodes[n][1], self.data.nodes[n][0])
@@ -44,34 +42,42 @@ class MapRenderer:
             linestyles='dashed'
         ))
 
-        # crossings & signalized crosswalks
+        # 3) Draw all crosswalks (non-signaled) in deepskyblue and
+        #    all signalized crosswalk segments in limegreen.
         for coords, color in (
             (self.data.crosswalks, 'deepskyblue'),
             (self.data.signalized_crosswalks, 'limegreen')
         ):
+            # Build line segments from lists of coords
             segs = [
                 [(lon, lat) for lat, lon in seg]
                 for seg in coords
                 if isinstance(seg, list) and len(seg) >= 2
             ]
-            ax.add_collection(LineCollection(segs, colors=color, linewidths=2))
-            pts = [
-                (lon, lat)
-                for item in coords
-                if isinstance(item, tuple)
-                for lat, lon in [item]
-            ]
-            if pts:
-                xs, ys = zip(*pts)
-                ax.scatter(xs, ys, s=30, color=color, zorder=5)
+            if segs:
+                ax.add_collection(LineCollection(segs, colors=color, linewidths=2))
 
-        # give-way signs as red upward triangles
+            # Scatter only for non-signaled crosswalks (deepskyblue),
+            # skip scattering for 'signalized_crosswalks' to let dynamic renderer
+            # handle the pedestrian-light indicator.
+            if color == 'deepskyblue':
+                pts = [
+                    (lon, lat)
+                    for item in coords
+                    if isinstance(item, tuple) for lat, lon in [item]
+                ]
+                if pts:
+                    xs, ys = zip(*pts)
+                    ax.scatter(xs, ys, s=30, color=color, zorder=5)
+            # If color == 'limegreen', on ne fait pas de scatter pour les points.
+
+        # 4) Draw give-way (yield) signs as red upward triangles
         yield_pts = [(lon, lat) for lat, lon in self.data.yield_signs]
         if yield_pts:
             xs, ys = zip(*yield_pts)
             ax.scatter(xs, ys, s=100, color='red', marker='^', zorder=15)
 
-        # NOTE: traffic signals removed from the static background
+        # NOTE: traffic signals are not drawn here (will be drawn dynamically).
 
         ax.axis('off')
         fig.canvas.draw()

@@ -1,5 +1,3 @@
-# rendering/renderer.py
-
 import io
 import streamlit as st
 from PIL import Image, ImageDraw
@@ -9,6 +7,7 @@ from rendering.car_view import CarView
 class Renderer:
     """
     Renders simulation frames by overlaying pedestrian, vehicle, and traffic-signal views on the map background.
+    Now shows, pour chaque feu, la couleur du feu piéton (red/green) à côté du feu voiture.
     """
 
     def __init__(self, map_renderer,
@@ -23,50 +22,57 @@ class Renderer:
             map_renderer,
             width_m=vehicle_width_m, length_m=vehicle_length_m
         )
-        # Increase default size for diamonds
+        # Taille du losange pour le feu voiture
         self.signal_size = signal_size
+        # Rayon du cercle du feu piéton (1/3 de la taille du losange)
+        self.ped_signal_radius = signal_size / 3
 
     def draw(self, background_bytes: bytes, pedestrians: list, cars: list, signals: dict = None) -> bytes:
         """
-        Draw all agents and traffic signals on the background and return new PNG bytes.
-        If `signals` is not provided, attempt to retrieve from Streamlit session_state model.
+        Draw all agents, vehicle signals (diamonds) et pedestrian signals (cercles) on the background.
+        If `signals` is None, on récupère dans st.session_state.model.signals.
         """
-        # If no signals passed, try to get from st.session_state.model.signals
         if signals is None:
             model = getattr(st.session_state, "model", None)
-            if model is not None:
-                signals = model.signals
-            else:
-                signals = {}
+            signals = model.signals if model is not None else {}
 
         img = Image.open(io.BytesIO(background_bytes))
         draw = ImageDraw.Draw(img)
 
-        # Draw pedestrians
+        # 1) Draw pedestrians
         for p in pedestrians:
             self.pedestrian_view.draw(draw, p)
 
-        # Draw vehicles
+        # 2) Draw vehicles
         for c in cars:
             self.vehicle_view.draw(draw, c)
 
-        # Draw traffic signals as larger solid-color diamonds
+        # 3) Draw traffic signals (voiture) as diamonds, puis pedestrian signals comme petits cercles
         if signals:
             half = self.signal_size / 2
             for node_id, sig in signals.items():
+                # Récupérer les coordonnées géographiques
                 lat, lon = self.map_renderer.data.nodes[node_id][:2]
                 px, py = self.map_renderer.geo_to_pixel(lat, lon)
-                color = 'green' if sig["state"] == "green" else 'red'
 
-                # Diamond corners: top, right, bottom, left
-                corners = [
+                # --- Dessin du feu voiture (diamond plein) ---
+                color_car = 'green' if sig["state"] == "green" else 'red'
+                diamond_corners = [
                     (px,         py - half),
                     (px + half,  py      ),
                     (px,         py + half),
                     (px - half,  py      )
                 ]
-                # Fill only, no outline for uniform solid color
-                draw.polygon(corners, fill=color)
+                draw.polygon(diamond_corners, fill=color_car)
+
+                # --- Dessin du feu piéton (small circle) ---
+                color_ped = 'green' if sig.get("pedestrian_state", "green") == "green" else 'red'
+                r = self.ped_signal_radius
+                # On centre le petit cercle exactement au même px, py
+                draw.ellipse(
+                    (px - r, py - r, px + r, py + r),
+                    fill=color_ped
+                )
 
         buf = io.BytesIO()
         img.save(buf, format="PNG")

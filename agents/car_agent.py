@@ -32,6 +32,8 @@ class CarAgent(Agent):
 
         # Awareness of ice (set by model if scenario icy_road)
         self.aware_of_ice = False
+        # Number of ticks remaining during which braking power is reduced
+        self.slip_ticks_remaining = 0
 
         # Counter for consecutive acceleration ticks to ramp up smoothly
         self.accel_ticks = 0
@@ -121,7 +123,7 @@ class CarAgent(Agent):
         """
         Brake so that the car moves exactly `allowed_distance` this tick,
         applying up to max_deceleration. Updates speed and advances position.
-        In icy_road scenario, 10% chance to reduce braking power by 70%.
+        In icy_road scenario, slipping lasts between 1 and 5 ticks with reduced braking.
         """
         dt = self.model.dt
         v_old = self.speed_m_s
@@ -136,11 +138,20 @@ class CarAgent(Agent):
         # Determine deceleration cap
         decel_cap = self.max_deceleration
         if self.model.scenario == "icy_road":
-            # 10% chance to lose braking power
-            if random.random() < 0.1:
+            if self.slip_ticks_remaining > 0:
+                # Currently slipping: reduced deceleration
                 decel_cap = self.max_deceleration * 0.3
+                self.slip_ticks_remaining -= 1
+            else:
+                # Chance to start slipping for a random duration between 1 and 5 ticks
+                if random.random() < 0.1:
+                    # Choose slip duration (in ticks) and include current tick
+                    slip_duration = random.randint(1, 5)
+                    # Subtract 1 because current tick uses reduced decel
+                    self.slip_ticks_remaining = slip_duration - 1
+                    decel_cap = self.max_deceleration * 0.3
 
-        # Cap deceleration
+        # Cap actual deceleration
         a = max(a_needed, -decel_cap)
 
         # Compute new speed

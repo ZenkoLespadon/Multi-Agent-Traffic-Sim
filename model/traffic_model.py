@@ -38,6 +38,8 @@ class TrafficModel(Model):
         self.completed_trips = 0
         self.total_trip_time = 0.0
 
+        self.signal_timer = 0.0
+
         # Scenario selection
         self.scenario = scenario
 
@@ -56,10 +58,11 @@ class TrafficModel(Model):
         for lat, lon in self.osm_map.traffic_signals:
             node = self.osm_map._find_nearest_node(lat, lon)
             self.signals[node] = {
-                "state": "green",
+                "state": "green",  # voiture
                 "timer": 0.0,
                 "green_duration": green_duration,
                 "red_duration": red_duration,
+                "pedestrian_state": "red"  # piéton
             }
 
         # Instantiate RuleEngine
@@ -102,12 +105,26 @@ class TrafficModel(Model):
 
     def step(self):
         # 1) Update traffic lights
+        # 1) Update traffic lights (car and pedestrian)
+        self.signal_timer += self.dt
+        cycle_time = self.signals[next(iter(self.signals))]["green_duration"] + \
+                     self.signals[next(iter(self.signals))]["red_duration"]
+
         for sig in self.signals.values():
-            sig["timer"] += self.dt
-            if sig["state"] == "green" and sig["timer"] >= sig["green_duration"]:
-                sig.update(state="red", timer=0.0)
-            elif sig["state"] == "red" and sig["timer"] >= sig["red_duration"]:
-                sig.update(state="green", timer=0.0)
+            t = self.signal_timer % cycle_time
+
+            if t < sig["green_duration"]:
+                sig["state"] = "green"
+                sig["pedestrian_state"] = "red"
+            elif t < sig["green_duration"] + 3.0:
+                sig["state"] = "red"
+                sig["pedestrian_state"] = "red"
+            elif t < sig["green_duration"] + sig["red_duration"] - 3.0:
+                sig["state"] = "red"
+                sig["pedestrian_state"] = "green"
+            else:
+                sig["state"] = "red"
+                sig["pedestrian_state"] = "red"
 
         # 2) Move all agents (cars now handle braking/acceleration in their step())
         self.agents.do("step")

@@ -268,26 +268,30 @@ class MapLoader:
 
     def _build_crosswalk_segments(self):
         """
-        For each crossing (node or way), build line-segments in projected x,y
-        to allow distance-to-segment tests anywhere along the crossing.
+        Pour chaque traversée (nœud ou manière), construire des segments projetés
+        en (x,y) afin de permettre les tests de distance au segment.
         """
         self.crosswalk_segments = []
         # combine raw entries
         for entry in self.crosswalks + self.signalized_crosswalks:
-            # single point → no segment, can skip or treat as tiny degenerate seg
+            # Cas tuple (lat, lon) → créer un segment dégénéré
             if isinstance(entry, tuple) and len(entry) == 2:
+                lat, lon = entry
+                x = (lon - self.base_lon) * self.m_per_deg_lon
+                y = (lat - self.base_lat) * self.m_per_deg_lat
+                # segment de longueur zéro
+                self.crosswalk_segments.append((x, y, x, y))
                 continue
-            # list of coords → build consecutive segments
-            if isinstance(entry, list):
-                # project each node coord to x,y
-                projected = [
-                    (
-                        (lon - self.base_lon) * self.m_per_deg_lon,
-                        (lat - self.base_lat) * self.m_per_deg_lat
-                    )
-                    for (lat, lon) in entry
-                    if isinstance(lat, (int,float)) and isinstance(lon, (int,float))
-                ]
-                # make segments from consecutive points
-                for (x1,y1),(x2,y2) in zip(projected, projected[1:]):
-                    self.crosswalk_segments.append((x1,y1,x2,y2))
+
+            # Cas liste de coords → construire des segments consécutifs
+            if isinstance(entry, list) and len(entry) >= 2:
+                projected = []
+                for (lat, lon) in entry:
+                    if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+                        x = (lon - self.base_lon) * self.m_per_deg_lon
+                        y = (lat - self.base_lat) * self.m_per_deg_lat
+                        projected.append((x, y))
+                # faire des segments pour chaque paire consécutive
+                for (x1, y1), (x2, y2) in zip(projected, projected[1:]):
+                    self.crosswalk_segments.append((x1, y1, x2, y2))
+

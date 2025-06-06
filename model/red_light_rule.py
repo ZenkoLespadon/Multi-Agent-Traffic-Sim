@@ -17,7 +17,11 @@ class RedLightRule(TrafficRule):
     """
 
     def max_advance(self, agent: CarAgent, desired_move: float) -> float:
-        # 1) Compute bearing of the agent's current edge
+        # Only cars are subject to red-light stopping. Pedestrians and others are unaffected.
+        if not isinstance(agent, CarAgent):
+            return desired_move
+
+        # 1) Compute bearing of the car's current edge
         u, v = agent.current_edge
         coord_u = self.model.osm_map.nodes[u]
         coord_v = self.model.osm_map.nodes[v]
@@ -37,7 +41,7 @@ class RedLightRule(TrafficRule):
             coord_s = self.model.osm_map.nodes[node_id]
             lat_s, lon_s = coord_s[0], coord_s[1]
 
-            # 3a) Compute bearing from agent to signal
+            # 3a) Compute bearing from car to signal
             bear_to_sig = calculate_bearing(agent.lat, agent.lon, lat_s, lon_s)
 
             # 3b) Compute smallest angular difference
@@ -46,7 +50,7 @@ class RedLightRule(TrafficRule):
 
             # 3c) If the signal is roughly ahead (within ANGLE_MARGIN):
             if diff <= ANGLE_MARGIN:
-                # Project agent and signal to pixel coordinates
+                # Project car and signal to pixel coordinates
                 px_agent, py_agent = self.model.renderer.geo_to_pixel(agent.lat, agent.lon)
                 px_sig, py_sig = self.model.renderer.geo_to_pixel(lat_s, lon_s)
 
@@ -55,7 +59,7 @@ class RedLightRule(TrafficRule):
                 dy_px = py_agent - py_sig
                 gap_m = math.hypot(dx_px, dy_px) * self.model.m_per_px
 
-                # Compute how far we must stop: extra_safety_distance before the signal
+                # Compute stop distance: stop extra_safety_distance before the signal
                 stop_distance = gap_m - agent.extra_safety_distance
                 if stop_distance <= 0:
                     allowed_move = 0.0
