@@ -135,19 +135,14 @@ class CarAgent(Agent):
         #   v_old * dt + 0.5 * a * dt^2 = allowed_distance
         a_needed = 2.0 * (allowed_distance - v_old * dt) / (dt * dt)
 
-        # Determine deceleration cap
         decel_cap = self.max_deceleration
         if self.model.scenario == "icy_road":
             if self.slip_ticks_remaining > 0:
-                # Currently slipping: reduced deceleration
                 decel_cap = self.max_deceleration * 0.3
                 self.slip_ticks_remaining -= 1
             else:
-                # Chance to start slipping for a random duration between 1 and 5 ticks
                 if random.random() < 0.1:
-                    # Choose slip duration (in ticks) and include current tick
                     slip_duration = random.randint(1, 5)
-                    # Subtract 1 because current tick uses reduced decel
                     self.slip_ticks_remaining = slip_duration - 1
                     decel_cap = self.max_deceleration * 0.3
 
@@ -183,24 +178,13 @@ class CarAgent(Agent):
         self._advance(move)
 
     def step(self):
-        """
-        Called each tick: determine how far we could move if we accelerated,
-        then compare current speed to that limit. This ensures that even
-        a fully stopped car will check its rules against desired_speed.
-        """
-        if not getattr(self, "alive", False):
-            return
 
-        # Compute how far we could move this tick at DESIRED_SPEED
-        max_desired_move = self.desired_speed * self.model.dt
-        allowed_move = self.model.rule_engine.compute_move(self, max_desired_move)
+        max_move = self.desired_speed * self.model.dt
+        allowed_move = self.model.rule_engine.compute_move(self, max_move)
 
-        # Compute actual desired move based on current speed
-        desired_move = self.speed_m_s * self.model.dt
+        actuel_move = self.speed_m_s * self.model.dt
 
-        if desired_move > allowed_move:
-            # Need to brake
+        if actuel_move > allowed_move:
             self.brake(allowed_move)
         else:
-            # Safe to accelerate
             self.accelerate()

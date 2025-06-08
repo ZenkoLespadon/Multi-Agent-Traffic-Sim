@@ -12,8 +12,4 @@ class TrafficRule(ABC):
 
     @abstractmethod
     def max_advance(self, agent: CarAgent, desired_move: float) -> float:
-        """
-        Return the maximal allowed advance distance (<= desired_move)
-        for this agent this tick according to this rule.
-        """
         pass

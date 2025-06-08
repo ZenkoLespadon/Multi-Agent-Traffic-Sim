@@ -9,7 +9,6 @@ from model.yield_rule import YieldRule
 
 
 class RuleEngine:
-    """Apply each traffic rule in sequence to determine max allowed move."""
 
     def __init__(self, model):
         self.rules = [
@@ -19,11 +18,12 @@ class RuleEngine:
             YieldRule(model),
         ]
 
-    @profile
+
     def compute_move(self, agent, desired_move: float) -> float:
         move = desired_move
-        for rule in self.rules:
-            move = rule.max_advance(agent, move)
-            if move <= 0.0:
-                break
+        i = 0
+        while i < len(self.rules) and move > 0.0:
+            move = self.rules[i].max_advance(agent, move)
+            i += 1
         return move
+
