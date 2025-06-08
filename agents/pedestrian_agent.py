@@ -21,6 +21,8 @@ class PedestrianAgent(Agent):
         self.alive        = True
         self._update_position()
 
+        self.slip_ticks_remaining = 0
+
     def _generate_random_path(self, start_node=None):
         G = self.osm_map.sidewalk_graph
         nodes = list(G.nodes)
@@ -101,23 +103,31 @@ class PedestrianAgent(Agent):
         return (px - qx) ** 2 + (py - qy) ** 2
 
     def step(self):
-        """Advance and detect if the pedestrian is on a crosswalk, but first
-        ask every traffic rule how far this agent is allowed to move."""
+        """Advance and detect if the pedestrian is on a crosswalk,
+        with possible slipping in the 'icy_road' scenario."""
+
+        # Cas d'une glissade en cours
+        if self.model.scenario == "icy_road":
+            if getattr(self, "slip_ticks_remaining", 0) > 0:
+                self.slip_ticks_remaining -= 1
+                return
+            else:
+                if random.random() < 0.1:
+                    self.slip_ticks_remaining = random.randint(1, 5) - 1
+                    return
+
         dt = self.model.dt
         desired_move = self.speed_m_s * dt
 
         # 1) Ask each rule for its allowed advance
-        #    We assume model.rule_engine.rules is a list of rule instances
-        #    and each rule implements max_advance(agent, desired_move).
         allowed_move = desired_move
         for rule in self.model.rule_engine.rules:
             allowed_move = rule.max_advance(self, allowed_move)
 
-        # If allowed_move is zero, the rule has blocked movement (e.g. waiting on a crosswalk)
         if allowed_move > 0:
             self._advance(allowed_move)
 
-        # 2) After moving (or being blocked), re‐compute on_crosswalk status
+        # 2) Recompute on_crosswalk status
         self.on_crosswalk = False
         rad_sq = self.DETECT_RADIUS ** 2
         for x1, y1, x2, y2 in self.osm_map.crosswalk_segments:
