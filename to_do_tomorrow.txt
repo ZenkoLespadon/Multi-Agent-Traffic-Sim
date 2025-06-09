@@ -1,3 +1,3 @@
 Personnalité des agents
 Système de communication (peut-être après le rapport)
-Statistiques d'accidents, longueur de la queue, etc.
+Statistiques d'accidents (de collision plutôt), longueur de la queue, etc.

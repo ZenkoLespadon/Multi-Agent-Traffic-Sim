@@ -103,12 +103,9 @@ class PedestrianAgent(Agent):
         return (px - qx) ** 2 + (py - qy) ** 2
 
     def step(self):
-        """Advance and detect if the pedestrian is on a crosswalk,
-        with possible slipping in the 'icy_road' scenario."""
 
-        # Cas d'une glissade en cours
         if self.model.scenario == "icy_road":
-            if getattr(self, "slip_ticks_remaining", 0) > 0:
+            if self.slip_ticks_remaining > 0:
                 self.slip_ticks_remaining -= 1
                 return
             else:

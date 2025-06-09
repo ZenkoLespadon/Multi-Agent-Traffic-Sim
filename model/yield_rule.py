@@ -71,11 +71,12 @@ class YieldRule(TrafficRule):
             rem = L - agent.dist_on_edge
 
             if rem <= self.PRE_THRESHOLD:
-                for other in self.model.agents_by_type[CarAgent]:
+                # itérer sur **tous** les CarAgent (et sous-classes)
+                for other in self.model.agents.select(lambda a: isinstance(a, CarAgent)):
                     if not getattr(other, "alive", False):
                         continue
 
-                    # Priority incoming within PRE_THRESHOLD before sign
+                    # incoming priority
                     if other.current_edge == info["pri_edge"]:
                         up, vp = info["pri_edge"]
                         Lp = self.osm_map.road_graph[up][vp]["weight"]
@@ -83,7 +84,7 @@ class YieldRule(TrafficRule):
                         if remp <= self.PRE_THRESHOLD:
                             return 0.0
 
-                    # Outgoing within POST_THRESHOLD after sign
+                    # outgoing after sign
                     if other.current_edge == info["out_edge"]:
                         dout = other.dist_on_edge
                         if dout <= self.POST_THRESHOLD:

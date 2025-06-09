@@ -1,14 +1,12 @@
-# agents/car_agent.py
-
 import random
 from mesa import Agent
 
 
 class CarAgent(Agent):
-    """Agent representing a car on the directed road graph.
-    Handles braking and acceleration logic inside the agent.
     """
-
+    Base car class: handles placement, kinematics, braking/acceleration,
+    slipping on ice, etc.
+    """
     def __init__(
         self,
         model,
@@ -21,24 +19,26 @@ class CarAgent(Agent):
         super().__init__(model)
         self.osm_map = model.osm_map
 
-        # Convert desired speed from km/h to m/s
+        # Desired and current speed
         self.desired_speed = speed_kmh * 1000.0 / 3600.0
-        # Current speed (m/s)
         self.speed_m_s = self.desired_speed
+
+        # Personality parameters (defaults for “ResponsibleCar”)
         self.reaction_time = reaction_time
         self.max_deceleration = max_deceleration
         self.max_acceleration = max_acceleration
         self.extra_safety_distance = extra_safety_distance
 
-        # Awareness of ice (set by model if scenario icy_road)
+        # Ice awareness (set later by model using ice_awareness_chance)
         self.aware_of_ice = False
-        # Number of ticks remaining during which braking power is reduced
-        self.slip_ticks_remaining = 0
 
-        # Counter for consecutive acceleration ticks to ramp up smoothly
+        # Internal state
+        self.slip_ticks_remaining = 0
         self.accel_ticks = 0
 
-        # Place the car on a random edge of the road graph
+        self.impatient_prob = 0.0
+
+        # Place on a random edge
         start = random.choice(list(self.osm_map.road_graph.nodes))
         succ = list(self.osm_map.road_graph.successors(start))
         if not succ:
@@ -46,17 +46,12 @@ class CarAgent(Agent):
             return
         end = random.choice(succ)
         self.current_edge = (start, end)
-
-        # Random initial position along that edge
         length = self.osm_map.road_graph[start][end]["weight"]
         self.dist_on_edge = random.random() * length
         self.alive = True
-
-        # Compute initial geographic and projected coordinates
         self._update_position()
 
     def _respawn(self):
-        """Send car to a new source node when it reaches a dead end."""
         G = self.osm_map.road_graph
         sources = [n for n in G.nodes if G.in_degree(n) == 0 and G.out_degree(n) > 0]
         if not sources:
@@ -72,28 +67,21 @@ class CarAgent(Agent):
         self._update_position()
 
     def _update_position(self):
-        """Interpolate geographic and projected coordinates from dist_on_edge fraction."""
         u, v = self.current_edge
         L = self.osm_map.road_graph[u][v]["weight"]
         frac = self.dist_on_edge / L
 
-        # Geographic coordinates (latitude, longitude)
         lat1, lon1 = self.osm_map.nodes[u][:2]
         lat2, lon2 = self.osm_map.nodes[v][:2]
         self.lat = lat1 + (lat2 - lat1) * frac
         self.lon = lon1 + (lon2 - lon1) * frac
 
-        # Projected coordinates (meters)
         x1, y1 = self.osm_map.xy_nodes[u]
         x2, y2 = self.osm_map.xy_nodes[v]
         self.x = x1 + (x2 - x1) * frac
         self.y = y1 + (y2 - y1) * frac
 
     def _advance(self, move: float):
-        """
-        Advance along the current edge by up to `move` meters,
-        handle edge transitions and respawn at dead ends.
-        """
         if move <= 0 or not getattr(self, "alive", False):
             return
 
@@ -105,7 +93,6 @@ class CarAgent(Agent):
         if move < remaining:
             self.dist_on_edge += move
         else:
-            # Travel to the end node
             self.dist_on_edge = L
             succ = list(G.successors(v))
             if not succ:
@@ -120,19 +107,11 @@ class CarAgent(Agent):
         self._update_position()
 
     def brake(self, allowed_distance: float):
-        """
-        Brake so that the car moves exactly `allowed_distance` this tick,
-        applying up to max_deceleration. Updates speed and advances position.
-        In icy_road scenario, slipping lasts between 1 and 5 ticks with reduced braking.
-        """
         dt = self.model.dt
         v_old = self.speed_m_s
-
         if dt <= 0:
             return
 
-        # Solve for required deceleration:
-        #   v_old * dt + 0.5 * a * dt^2 = allowed_distance
         a_needed = 2.0 * (allowed_distance - v_old * dt) / (dt * dt)
 
         decel_cap = self.max_deceleration
@@ -146,23 +125,15 @@ class CarAgent(Agent):
                     self.slip_ticks_remaining = slip_duration - 1
                     decel_cap = self.max_deceleration * 0.3
 
-        # Cap actual deceleration
         a = max(a_needed, -decel_cap)
-
-        # Compute new speed
         v_new = max(0.0, v_old + a * dt)
-        # Compute distance traveled under deceleration
         move = v_old * dt + 0.5 * a * dt * dt
 
         self.speed_m_s = v_new
-        self.accel_ticks = 0  # reset ramp if braking
+        self.accel_ticks = 0
         self._advance(move)
 
     def accelerate(self):
-        """
-        Accelerate with a ramp: first tick gentle, then ramp up to max_acceleration.
-        Updates speed and advances position based on kinematic equations.
-        """
         dt = self.model.dt
         v_old = self.speed_m_s
 
@@ -178,13 +149,98 @@ class CarAgent(Agent):
         self._advance(move)
 
     def step(self):
+        """Default step: brake or accelerate according to rules."""
+        if not getattr(self, "alive", False):
+            return
+        max_desired_move = self.desired_speed * self.model.dt
+        allowed_move = self.model.rule_engine.compute_move(self, max_desired_move)
+        desired_move = self.speed_m_s * self.model.dt
 
-        max_move = self.desired_speed * self.model.dt
-        allowed_move = self.model.rule_engine.compute_move(self, max_move)
-
-        actuel_move = self.speed_m_s * self.model.dt
-
-        if actuel_move > allowed_move:
+        if desired_move > allowed_move:
             self.brake(allowed_move)
         else:
             self.accelerate()
+
+        # Impatient overshoot
+        if random.random() < self.impatient_prob:
+            overshoot = 0.1 * self.desired_speed * self.model.dt
+            self._advance(overshoot)
+
+class ResponsibleCar(CarAgent):
+    """
+    “Normal” driving: hérite sans changement.
+    """
+    # Ice awareness: 50% chance to notice ice
+    ice_awareness_chance = 0.5
+    pass
+
+class HurriedCar(CarAgent):
+    """
+    Drives faster, brakes less, more slipping, occasional overspeed.
+    """
+    ice_awareness_chance = 0.2
+    slip_probability = 0.2
+    overspeed_chance = 0.05
+    safety_buffer_multiplier = 1.5
+
+    def __init__(self, model):
+        # initialize with 60 km/h, keep default max_acceleration for l’instant
+        super().__init__(model, speed_kmh=60)
+        # now self.max_acceleration existe, on l’augmente de 50%
+        self.max_acceleration *= 1.5
+
+    def brake(self, allowed_distance: float):
+        """Copy of CarAgent.brake but with higher slip_probability."""
+        dt = self.model.dt
+        v_old = self.speed_m_s
+        if dt <= 0:
+            return
+
+        a_needed = 2.0 * (allowed_distance - v_old * dt) / (dt * dt)
+        decel_cap = self.max_deceleration
+
+        if self.model.scenario == "icy_road":
+            if self.slip_ticks_remaining > 0:
+                decel_cap *= 0.3
+                self.slip_ticks_remaining -= 1
+            else:
+                if random.random() < self.slip_probability:
+                    slip_duration = random.randint(1, 5)
+                    self.slip_ticks_remaining = slip_duration - 1
+                    decel_cap *= 0.3
+
+        a = max(a_needed, -decel_cap)
+        v_new = max(0.0, v_old + a * dt)
+        move = v_old * dt + 0.5 * a * dt * dt
+
+        self.speed_m_s = v_new
+        self.accel_ticks = 0
+        self._advance(move)
+
+    def accelerate(self):
+        """Use base ramp-up, then occasionally overspeed."""
+        super().accelerate()
+        if random.random() < self.overspeed_chance:
+            self.speed_m_s *= 1.1
+
+class DistractedCar(CarAgent):
+    """
+    Delays actual braking by 3 ticks, then brakes normally.
+    """
+    ice_awareness_chance = 0.3
+    brake_delay_ticks = 0
+
+    def __init__(self, model):
+        super().__init__(model)
+        self._brake_delay_counter = 3
+
+    def brake(self, allowed_distance: float):
+        # If we haven't waited brake_delay_ticks yet, skip braking
+        if self._brake_delay_counter < self.brake_delay_ticks:
+            self._brake_delay_counter += 1
+            self.accelerate()
+        else:
+            # now actually brake, then reset counter
+            super().brake(allowed_distance)
+            self._brake_delay_counter = 0
+
