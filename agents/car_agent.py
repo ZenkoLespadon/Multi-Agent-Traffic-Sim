@@ -1,3 +1,4 @@
+import math
 import random
 from mesa import Agent
 
@@ -52,19 +53,39 @@ class CarAgent(Agent):
         self._update_position()
 
     def _respawn(self):
+        """
+        Send car to a new source node when it reaches a dead end.
+        If none found, the agent is removed.
+        """
         G = self.osm_map.road_graph
+        # Collect all source nodes (no incoming, at least one outgoing)
         sources = [n for n in G.nodes if G.in_degree(n) == 0 and G.out_degree(n) > 0]
         if not sources:
             self.alive = False
             return
 
-        start = random.choice(sources)
-        succ = list(G.successors(start))
-        end = random.choice(succ)
-        self.current_edge = (start, end)
-        self.dist_on_edge = 0.0
-        self.alive = True
-        self._update_position()
+        # Shuffle sources for randomness
+        random.shuffle(sources)
+
+        for start in sources:
+            successors = list(G.successors(start))
+            random.shuffle(successors)
+            # Try each outgoing edge
+            for end in successors:
+                # Compute spawn position at start node
+                self.current_edge = (start, end)
+                self.dist_on_edge = 0.0
+                self._update_position()
+
+                # Found a free edge: mark alive and exit
+                self.alive = True
+                self.model.collision_analysis.register_respawn(self)
+                # Record respawn step for any future logic
+                self.respawn_step = self.model.steps
+                return
+
+        # If no eligible edge found, remove agent permanently
+        self.alive = False
 
     def _update_position(self):
         u, v = self.current_edge
@@ -120,7 +141,7 @@ class CarAgent(Agent):
                 decel_cap = self.max_deceleration * 0.3
                 self.slip_ticks_remaining -= 1
             else:
-                if random.random() < 0.1:
+                if random.random() < 1:
                     slip_duration = random.randint(1, 5)
                     self.slip_ticks_remaining = slip_duration - 1
                     decel_cap = self.max_deceleration * 0.3
@@ -171,15 +192,16 @@ class ResponsibleCar(CarAgent):
     “Normal” driving: hérite sans changement.
     """
     # Ice awareness: 50% chance to notice ice
-    ice_awareness_chance = 0.5
+    ice_awareness_chance = 0
     pass
 
 class HurriedCar(CarAgent):
     """
     Drives faster, brakes less, more slipping, occasional overspeed.
     """
-    ice_awareness_chance = 0.2
-    slip_probability = 0.2
+    ice_awareness_chance = 0
+    slip_probability = 1
+
     overspeed_chance = 0.05
     safety_buffer_multiplier = 1.5
 

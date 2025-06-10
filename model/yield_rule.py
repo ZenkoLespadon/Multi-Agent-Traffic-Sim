@@ -13,7 +13,7 @@ class YieldRule(TrafficRule):
         after the sign.
     """
 
-    PRE_THRESHOLD = 25.0    # meters before sign
+    PRE_THRESHOLD = 30.0    # meters before sign
     POST_THRESHOLD = 1.0    # meters after sign
 
     def __init__(self, model):

@@ -1,5 +1,3 @@
-# rendering/car_view.py
-
 import math
 from agents.car_agent import ResponsibleCar, HurriedCar, DistractedCar
 
@@ -12,9 +10,13 @@ class CarView:
       - HurriedCar: red
       - DistractedCar: #18d9ff
     Slipping override: #7a92c1
+
+    Uses correct width (side-to-side) and length (front-to-back).
     """
-    def __init__(self, map_renderer, width_m: float = 4.2, length_m: float = 1.8):
+    def __init__(self, map_renderer, width_m: float = 1.8, length_m: float = 4.2):
         self.map_renderer = map_renderer
+        # width_m: distance across vehicle (side-to-side)
+        # length_m: distance along vehicle (front-to-back)
         self.width_m = width_m
         self.length_m = length_m
 
@@ -44,8 +46,9 @@ class CarView:
         x, y = self.map_renderer.geo_to_pixel(vehicle.lat, vehicle.lon)
 
         # 4) Vehicle dimensions in pixels
+        # width perpendicular to motion, length along motion
         w_px = self.width_m / self.map_renderer.m_per_px
-        h_px = self.length_m / self.map_renderer.m_per_px
+        l_px = self.length_m / self.map_renderer.m_per_px
 
         # 5) Compute orientation angle
         u, v = vehicle.current_edge
@@ -55,10 +58,10 @@ class CarView:
         x_v, y_v = self.map_renderer.geo_to_pixel(lat_v, lon_v)
         angle = math.atan2(y_v - y_u, x_v - x_u)
 
-        # 6) Build rotated rectangle
-        half_w, half_h = w_px / 2, h_px / 2
-        corners = [(-half_w, -half_h), (half_w, -half_h),
-                   (half_w, half_h), (-half_w, half_h)]
+        # 6) Build rotated rectangle corners
+        half_w, half_l = w_px / 2, l_px / 2
+        corners = [(-half_w, -half_l), (half_w, -half_l),
+                   (half_w, half_l), (-half_w, half_l)]
         cos_a = math.cos(angle)
         sin_a = math.sin(angle)
         rotated = [

@@ -1,21 +1,21 @@
-# model/traffic_model.py
-
 import math
 import random
 
 import numpy as np
 from mesa import Model
 
+from analysis.collision_analysis import CollisionAnalysis
 from agents.pedestrian_agent import PedestrianAgent
-from agents.car_agent import ResponsibleCar, HurriedCar, DistractedCar
+from agents.car_agent import CarAgent, ResponsibleCar, HurriedCar, DistractedCar
 from mapping.map_loader import MapLoader
 from mapping.map_renderer import MapRenderer
 from model.rule_engine import RuleEngine
 from model.safety_distance_rule import calculate_bearing, ANGLE_THRESHOLD
 
+CAR_LENGTH_M = 4.2  # Vehicle length threshold for collisions
 
 class TrafficModel(Model):
-    """Mesa model for pedestrians, cars, traffic signals, and trip-time tracking."""
+    """Mesa model for pedestrians, cars, traffic signals, trips, and collisions."""
 
     def __init__(
         self,
@@ -36,13 +36,18 @@ class TrafficModel(Model):
         self.min_gap = min_car_gap
         self.num_peds = num_peds
         self.num_cars = num_cars
-
         self.scenario = scenario
+
         self.completed_trips = 0
         self.total_trip_time = 0.0
         self.signal_timer = 0.0
 
-        # compute map center projection
+        # collision tracking
+        self.collision_history = []
+        self._collision_count = 0
+        self.collision_analysis = CollisionAnalysis(self)
+
+        # projection parameters
         nodes = list(self.osm_map.nodes.values())
         lats = np.array([coord[0] for coord in nodes])
         lons = np.array([coord[1] for coord in nodes])
@@ -51,7 +56,7 @@ class TrafficModel(Model):
         self._m_per_deg_lat = 111_320.0
         self._m_per_deg_lon = 111_320.0 * math.cos(math.radians(self._base_lat))
 
-        # setup traffic signals
+        # traffic signals
         self.signals = {}
         green_dur, red_dur = 30.0, 30.0
         for lat, lon in self.osm_map.traffic_signals:
@@ -64,14 +69,13 @@ class TrafficModel(Model):
                 "red_duration": red_dur,
             }
 
-        # rule engine
         self.rule_engine = RuleEngine(self)
 
         # spawn pedestrians
         for _ in range(self.num_peds):
             PedestrianAgent(self)
 
-        # spawn cars with personalities
+        # spawn cars
         cars = []
         attempts = 0
         car_types = [ResponsibleCar, HurriedCar, DistractedCar]
@@ -81,16 +85,15 @@ class TrafficModel(Model):
             car = cls(self)
             if not getattr(car, "alive", False):
                 continue
-
-            # ice awareness for icy_road scenario
+            # tag respawn step
+            car.respawn_step = self.steps
+            # ice awareness
             if self.scenario == "icy_road":
                 car.aware_of_ice = random.random() < getattr(cls, "ice_awareness_chance", 0.5)
-
-            # enforce minimum spawn gap
+            # enforce spacing
             too_close = False
             for other in cars:
-                dist = self.osm_map.haversine(car.lat, car.lon, other.lat, other.lon)
-                if dist < self.min_gap:
+                if self.osm_map.haversine(car.lat, car.lon, other.lat, other.lon) < self.min_gap:
                     car.remove()
                     too_close = True
                     break
@@ -104,7 +107,11 @@ class TrafficModel(Model):
         return 0.0
 
     def step(self):
-        # update traffic signals
+        """
+        Advance model one step: update signals, move agents,
+        collect collisions via safety rule, assign front agents, increment counter.
+        """
+        # 1) Update traffic signals
         self.signal_timer += self.dt
         cycle = (
             self.signals[next(iter(self.signals))]["green_duration"]
@@ -121,64 +128,53 @@ class TrafficModel(Model):
             else:
                 sig["state"], sig["pedestrian_state"] = "red", "red"
 
-        # move all agents
+        # 2) Reset collision counter for this tick
+        self._collision_count = 0
+
+        # 3) Move all agents (safety rule will record collisions)
         self.agents.do("step")
 
-        # assign front_agent to each car
+        # 4) Save collision count
+        self.collision_history.append(self._collision_count)
+
+        # 5) Assign front_agent for each car
         cars = [
-            c
-            for c in self.agents_by_type[ResponsibleCar]
-            if getattr(c, "alive", False)
-        ] + [
-            c
-            for c in self.agents_by_type[HurriedCar]
-            if getattr(c, "alive", False)
-        ] + [
-            c
-            for c in self.agents_by_type[DistractedCar]
-            if getattr(c, "alive", False)
+            a for a in self.agents
+            if isinstance(a, CarAgent) and getattr(a, "alive", False)
         ]
-        n = len(cars)
-        if n < 2:
-            self.steps += 1
-            return
+        if len(cars) >= 2:
+            lat_arr = np.array([c.lat for c in cars])
+            lon_arr = np.array([c.lon for c in cars])
+            xs = (lon_arr - self._base_lon) * self._m_per_deg_lon
+            ys = (lat_arr - self._base_lat) * self._m_per_deg_lat
 
-        lat_arr = np.array([c.lat for c in cars])
-        lon_arr = np.array([c.lon for c in cars])
-        xs = (lon_arr - self._base_lon) * self._m_per_deg_lon
-        ys = (lat_arr - self._base_lat) * self._m_per_deg_lat
-
-        edge_bear = np.array(
-            [
+            bearings = np.array([
                 calculate_bearing(
                     *self.osm_map.nodes[c.current_edge[0]][:2],
-                    *self.osm_map.nodes[c.current_edge[1]][:2],
-                )
-                for c in cars
-            ]
-        )
+                    *self.osm_map.nodes[c.current_edge[1]][:2]
+                ) for c in cars
+            ])
+            dx = xs[np.newaxis, :] - xs[:, np.newaxis]
+            dy = ys[np.newaxis, :] - ys[:, np.newaxis]
 
-        dx = xs[np.newaxis, :] - xs[:, np.newaxis]
-        dy = ys[np.newaxis, :] - ys[:, np.newaxis]
+            eb_diff = np.abs(bearings[:, None] - bearings[None, :])
+            eb_diff = np.minimum(eb_diff, 360.0 - eb_diff)
+            mask_edge = eb_diff <= ANGLE_THRESHOLD
 
-        eb_diff = np.abs(edge_bear[:, None] - edge_bear[None, :])
-        eb_diff = np.minimum(eb_diff, 360.0 - eb_diff)
-        mask_edge = eb_diff <= ANGLE_THRESHOLD
+            dir_bear = (np.degrees(np.arctan2(dx, dy)) + 360.0) % 360.0
+            db_diff = np.abs(dir_bear - bearings[:, None])
+            db_diff = np.minimum(db_diff, 360.0 - db_diff)
+            mask_dir = db_diff <= ANGLE_THRESHOLD
 
-        dir_bear = (np.degrees(np.arctan2(dx, dy)) + 360.0) % 360.0
-        db_diff = np.abs(dir_bear - edge_bear[:, None])
-        db_diff = np.minimum(db_diff, 360.0 - db_diff)
-        mask_dir = db_diff <= ANGLE_THRESHOLD
+            mask = mask_edge & mask_dir
+            np.fill_diagonal(mask, False)
 
-        mask = mask_edge & mask_dir
-        np.fill_diagonal(mask, False)
+            dist_sq = dx * dx + dy * dy
+            dist_sq[~mask] = np.inf
+            jmin = np.argmin(dist_sq, axis=1)
 
-        dist_sq = dx * dx + dy * dy
-        dist_sq[~mask] = np.inf
+            for i, c in enumerate(cars):
+                c.front_agent = cars[jmin[i]] if dist_sq[i, jmin[i]] < np.inf else None
 
-        jmin = np.argmin(dist_sq, axis=1)
-        for i, c in enumerate(cars):
-            c.front_agent = cars[jmin[i]] if dist_sq[i, jmin[i]] < np.inf else None
-
-        # advance Mesa internal counter
+        # 6) Increment step counter
         self.steps += 1
