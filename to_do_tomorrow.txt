@@ -1,2 +1,0 @@
-Système de communication (peut-être après le rapport)
-Statistiques d'accidents (de collision plutôt), longueur de la queue, temps de trajet pour tous les trajets effectués, etc.
