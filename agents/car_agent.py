@@ -136,7 +136,7 @@ class CarAgent(Agent):
         a_needed = 2.0 * (allowed_distance - v_old * dt) / (dt * dt)
 
         decel_cap = self.max_deceleration
-        if self.model.scenario == "icy_road":
+        if self.model.traffic_scenario == "icy_road":
             if self.slip_ticks_remaining > 0:
                 decel_cap = self.max_deceleration * 0.3
                 self.slip_ticks_remaining -= 1
@@ -221,7 +221,7 @@ class HurriedCar(CarAgent):
         a_needed = 2.0 * (allowed_distance - v_old * dt) / (dt * dt)
         decel_cap = self.max_deceleration
 
-        if self.model.scenario == "icy_road":
+        if self.model.traffic_scenario == "icy_road":
             if self.slip_ticks_remaining > 0:
                 decel_cap *= 0.3
                 self.slip_ticks_remaining -= 1

@@ -65,7 +65,7 @@ class SafetyDistanceRule(TrafficRule):
 
             # Determine extra safety distance:
             extra = agent.extra_safety_distance
-            if self.model.scenario == "icy_road" and getattr(agent, "aware_of_ice", False):
+            if self.model.traffic_scenario == "icy_road" and getattr(agent, "aware_of_ice", False):
                 # Aware drivers double their extra safety distance on ice
                 extra = extra * 2.0
 

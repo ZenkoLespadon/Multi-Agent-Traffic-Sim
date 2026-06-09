@@ -36,7 +36,7 @@ class TrafficModel(Model):
         self.min_gap = min_car_gap
         self.num_peds = num_peds
         self.num_cars = num_cars
-        self.scenario = scenario
+        self.traffic_scenario = scenario
 
         self.completed_trips = 0
         self.total_trip_time = 0.0
@@ -88,7 +88,7 @@ class TrafficModel(Model):
             # tag respawn step
             car.respawn_step = self.steps
             # ice awareness
-            if self.scenario == "icy_road":
+            if self.traffic_scenario == "icy_road":
                 car.aware_of_ice = random.random() < getattr(cls, "ice_awareness_chance", 0.5)
             # enforce spacing
             too_close = False

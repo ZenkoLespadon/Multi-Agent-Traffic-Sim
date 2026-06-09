@@ -104,7 +104,7 @@ class PedestrianAgent(Agent):
 
     def step(self):
 
-        if self.model.scenario == "icy_road":
+        if self.model.traffic_scenario == "icy_road":
             if self.slip_ticks_remaining > 0:
                 self.slip_ticks_remaining -= 1
                 return
